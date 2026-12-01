@@ -142,7 +142,15 @@ export function HamkorBronKartasi({ bron, ixcham, bugun }: { bron: HamkorBronT; 
             </button>
           </>
         )}
-        {holat === "TASDIQLANDI" && (
+        {holat === "TASDIQLANDI" && bron.sana > bugun && (
+          <>
+            <span className="text-sm text-xira">Bron kuni &quot;Mijoz keldi&quot; tugmasi chiqadi</span>
+            <button disabled={kutish} onClick={() => setRejim(rejim === "bekor" ? "" : "bekor")} className={tugma("shaffof", "sm")}>
+              Bekor qilish
+            </button>
+          </>
+        )}
+        {holat === "TASDIQLANDI" && bron.sana <= bugun && (
           <>
             <button disabled={kutish} onClick={() => bajar(() => bronHolatiniYangila(bron.id, "JARAYONDA"))} className={tugma("asosiy", "sm")}>
               <Play size={14} /> Mijoz keldi

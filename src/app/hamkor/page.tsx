@@ -98,9 +98,9 @@ export default async function HamkorBoshPanel() {
       {kunlar.size > 0 && (
         <section>
           <BolimSarlavha havola="/hamkor/bronlar?tab=tasdiqlangan">Yaqin kunlar</BolimSarlavha>
-          <div className="grid gap-3 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             {[...kunlar.entries()].map(([sana, ro]) => (
-              <Karta key={sana} className="p-4">
+              <Karta key={sana} className="min-w-0 p-4">
                 <div className="flex items-center justify-between">
                   <p className="font-semibold">{sanaMatn(sana)}</p>
                   <span className="text-sm text-xira">{ro.length} ta bron</span>
@@ -111,7 +111,7 @@ export default async function HamkorBoshPanel() {
                     <li key={b.id} className="flex items-center gap-3">
                       <span className="w-12 font-semibold tabular-nums">{b.vaqt}</span>
                       <span className="min-w-0 flex-1 truncate">{b.xizmat.nom}</span>
-                      <span className="truncate text-xira">{b.mijozIsm}</span>
+                      <span className="max-w-[40%] truncate text-xira">{b.mijozIsm}</span>
                     </li>
                   ))}
                 </ul>

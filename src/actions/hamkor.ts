@@ -71,9 +71,17 @@ export async function vaqtTaklifQil(bronId: string, sana: string, vaqt: string, 
 /** Tasdiqlangan bron bo'yicha: mijoz keldi / yakunlandi / kelmadi / bekor */
 export async function bronHolatiniYangila(bronId: string, yangi: Holat, izoh?: string) {
   return bajar(async () => {
-    const { kim } = await bronVaEgasi(bronId);
+    const { bron, kim } = await bronVaEgasi(bronId);
     if (!["JARAYONDA", "YAKUNLANDI", "KELMADI", "BEKOR_QILINDI"].includes(yangi)) {
       throw new AmalXatosi("Noto'g'ri holat");
+    }
+    // Keldi / yakunlandi / kelmadi faqat bron kuni yoki undan keyin belgilanadi
+    const hozir = toshkentHozir();
+    if (yangi !== "BEKOR_QILINDI" && bron.sana > hozir.sana) {
+      throw new AmalXatosi("Bu holatni bron kuni belgilash mumkin");
+    }
+    if (yangi === "KELMADI" && bron.sana === hozir.sana && vaqtDaqiqa(bron.vaqt) > vaqtDaqiqa(hozir.vaqt)) {
+      throw new AmalXatosi("Bron vaqti hali kelmagan");
     }
     const iz = izoh?.trim().slice(0, 200);
     if (yangi === "BEKOR_QILINDI" && !iz) throw new AmalXatosi("Bekor qilish sababini yozing — mijoz uni ko'radi");
