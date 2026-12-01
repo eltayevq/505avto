@@ -13,6 +13,7 @@ const ALMASH = {
   "@/actions/bron": d("amallar/bron.ts"),
   "@/actions/hamkor": d("amallar/hamkor.ts"),
   "@/actions/admin": d("amallar/admin.ts"),
+  "@/actions/profil": d("amallar/profil.ts"),
   "@/lib/sorovlar/joylar": d("sorovlar.ts"),
 };
 const TAQIQ = ["@/lib/db", "@/lib/testRejim", "@prisma/client", "next/headers", "next/cache"];

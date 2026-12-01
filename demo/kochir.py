@@ -108,6 +108,14 @@ s = al(s, "export default async function TaqqoslashSahifasi({ searchParams }: { 
 s = al(s, "const hammasi = sluglar.length ? await joylarRoyxati() : [];", "const hammasi = sluglar.length ? joylarRoyxati() : [];", n)
 yoz(n, s)
 
+n = "Profil.tsx"
+s = metasiz(oq("src/app/(sayt)/profil/page.tsx"))
+s = al(s, 'import { profilOl } from "@/lib/sorovlar/profil";\nimport { mijozBronlari } from "@/lib/sorovlar/bronlar";\nimport { joriyFoydalanuvchi } from "@/lib/testRejim";',
+       'import { mijozBronlari, profilOl } from "../sorovlar";\nimport { useFoydalanuvchi } from "../foydalanuvchi";\nimport { useOmbor } from "../store";', n)
+s = al(s, "export default async function Profil() {\n  const f = await joriyFoydalanuvchi();", "export function Profil() {\n  useOmbor();\n  const f = useFoydalanuvchi();", n)
+s = al(s, "  const [profil, bronlar] = await Promise.all([profilOl(f.mijozTelefon), mijozBronlari(f.mijozTelefon)]);", "  const profil = profilOl(f.mijozTelefon);\n  const bronlar = mijozBronlari(f.mijozTelefon);", n)
+yoz(n, s)
+
 # ---------------- Hamkor ----------------
 n = "HamkorLayout.tsx"
 s = oq("src/app/hamkor/layout.tsx")

@@ -18,6 +18,7 @@ import { JoySahifasi } from "./sahifalar/JoySahifasi";
 import { BronSahifasi } from "./sahifalar/BronSahifasi";
 import { MeningBronlarim } from "./sahifalar/MeningBronlarim";
 import { TaqqoslashSahifasi } from "./sahifalar/TaqqoslashSahifasi";
+import { Profil } from "./sahifalar/Profil";
 import { HamkorLayout } from "./sahifalar/HamkorLayout";
 import { HamkorBoshPanel } from "./sahifalar/HamkorBoshPanel";
 import { HamkorBronlar } from "./sahifalar/HamkorBronlar";
@@ -105,6 +106,7 @@ const SARLAVHALAR: [RegExp, string][] = [
   [/^\/bron/, "Bron"],
   [/^\/mening-bronlarim/, "Bronlarim"],
   [/^\/taqqoslash/, "Taqqoslash"],
+  [/^\/profil/, "Profil"],
 ];
 
 function TestRejimPaneli() {
@@ -158,7 +160,8 @@ function Sahifa({ url }: { url: string }) {
     qism[0] === "joylar" ? <JoySahifasi slug={qism[1]} sp={q} /> :
     qism[0] === "bron" ? <BronSahifasi kod={qism[1]} sp={q} /> :
     qism[0] === "mening-bronlarim" ? <MeningBronlarim tab={q.tab} /> :
-    qism[0] === "taqqoslash" ? <TaqqoslashSahifasi j={q.j} /> : <Topilmadi />;
+    qism[0] === "taqqoslash" ? <TaqqoslashSahifasi j={q.j} /> :
+    qism[0] === "profil" ? <Profil /> : <Topilmadi />;
   return <Sayt>{ichki}</Sayt>;
 }
 

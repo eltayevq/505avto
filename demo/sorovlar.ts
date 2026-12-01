@@ -4,6 +4,7 @@ import { vaqtVariantlari } from "@/lib/bron/vaqtlar";
 import { BAND_HOLATLAR, isTur, type Daraja, type Holat, type Tur } from "@/lib/turlar";
 import { lahzaToshkent, sanaQosh, toshkentHozir, toshkentLahza } from "@/lib/vaqt";
 import { ombor, type BronD, type JoyD } from "./store";
+import { bronlardanMashinalar, STANDART_BILDIRISHNOMA, type ProfilT } from "@/lib/profil";
 
 export const SARALASH = [
   { qiymat: "tavsiya", nom: "Tavsiya etilgan" },
@@ -388,4 +389,24 @@ export function keyingiBoshVaqtlar(limit = 6) {
     }
   }
   return natija.sort((a, b) => (a.sana + a.vaqt).localeCompare(b.sana + b.vaqt)).slice(0, limit);
+}
+
+// ---------------- Profil ----------------
+
+export function profilOl(telefon: string): ProfilT {
+  const p = ombor().profillar.find((x) => x.telefon === telefon);
+  if (p) return { ...p, saqlangan: true };
+  const bronlar = ombor()
+    .bronlar.filter((b) => b.mijozTelefon === telefon)
+    .sort((a, b) => +b.yaratilgan - +a.yaratilgan);
+  return {
+    telefon,
+    ism: bronlar[0]?.mijozIsm ?? "",
+    mashinalar: bronlardanMashinalar(bronlar),
+    kartalar: [],
+    obuna: "ODDIY",
+    obunaTugash: null,
+    bildirishnomalar: STANDART_BILDIRISHNOMA,
+    saqlangan: false,
+  };
 }

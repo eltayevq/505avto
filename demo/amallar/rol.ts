@@ -28,7 +28,8 @@ export async function mijozTelefoniniSaqla(_: unknown, fd: FormData) {
   const tel = telefonNormal(String(fd.get("telefon") || ""));
   if (!tel) return { xato: "Telefon raqami noto'g'ri. Masalan: +998 90 123 45 67" };
   ornat({ mijozTelefon: tel });
-  navigate("/mening-bronlarim");
+  const qayerga = String(fd.get("qayerga") || "");
+  navigate(qayerga.startsWith("/") ? qayerga : "/mening-bronlarim");
   return {};
 }
 

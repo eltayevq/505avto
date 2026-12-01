@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarCheck2, Home, LayoutList, Scale, Search } from "lucide-react";
+import { CalendarCheck2, Home, LayoutList, Scale, UserRound } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { tugma } from "@/components/ui";
 import { useTaqqoslash } from "@/lib/taqqoslashStore";
@@ -13,7 +13,10 @@ const BANDLAR = [
   { href: "/joylar", nom: "Joylar", belgi: LayoutList },
   { href: "/taqqoslash", nom: "Taqqoslash", belgi: Scale },
   { href: "/mening-bronlarim", nom: "Bronlarim", belgi: CalendarCheck2 },
+  { href: "/profil", nom: "Profil", belgi: UserRound },
 ];
+// Telefonda 4 ta: taqqoslash yuqori menyuda va joy kartalarida qoladi
+const PASTKI = BANDLAR.filter((b) => b.href !== "/profil");
 
 function faolmi(yol: string, href: string) {
   if (href === "/") return yol === "/";
@@ -40,8 +43,12 @@ export function SaytHeader() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <Link href="/joylar" className="grid size-10 place-items-center rounded-full bg-sirt md:hidden" aria-label="Qidirish">
-            <Search size={18} />
+          <Link
+            href="/profil"
+            aria-label="Profil"
+            className={cn("grid size-10 place-items-center rounded-full md:hidden", faolmi(yol, "/profil") ? "bg-siyoh text-white" : "bg-sirt")}
+          >
+            <UserRound size={18} />
           </Link>
           <Link href="/joylar" className={tugma("asosiy", "sm", "max-md:hidden")}>
             Bron qilish
@@ -59,7 +66,7 @@ export function PastkiMenyu() {
   return (
     <nav className="fixed inset-x-0 bottom-0 z-40 px-4 pb-[max(12px,env(safe-area-inset-bottom))] md:hidden" aria-label="Pastki menyu">
       <div className="mx-auto grid max-w-sm grid-cols-4 gap-1 rounded-[22px] bg-sirt/95 p-1.5 backdrop-blur">
-        {BANDLAR.map((b) => {
+        {PASTKI.map((b) => {
           const faol = faolmi(yol, b.href);
           const B = b.belgi;
           return (

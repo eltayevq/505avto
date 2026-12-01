@@ -45,7 +45,8 @@ export async function mijozTelefoniniSaqla(_: unknown, formData: FormData) {
   if (!tel) return { xato: "Telefon raqami noto'g'ri. Masalan: +998 90 123 45 67" };
   const c = await cookies();
   c.set(MIJOZ_TEL_COOKIE, tel, { path: "/", maxAge: YIL, sameSite: "lax" });
-  redirect("/mening-bronlarim");
+  const qayerga = String(formData.get("qayerga") || "");
+  redirect(qayerga.startsWith("/") ? qayerga : "/mening-bronlarim");
 }
 
 export async function mijozTelefoniniUnut() {

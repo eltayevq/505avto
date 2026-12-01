@@ -175,3 +175,17 @@ model Tashrif {
   @@index([joyId])
   @@index([mehmonId])
 }
+
+/// Mijoz profili (telefon raqami bo'yicha). Ro'yxatlar JSON satr sifatida saqlanadi.
+model Profil {
+  id               String    @id @default(cuid())
+  telefon          String    @unique
+  ism              String
+  mashinalar       String    @default("[]") // [{id, model, raqam}]
+  kartalar         String    @default("[]") // [{id, turi, oxirgi4, muddat, asosiy}] — to'liq raqam saqlanmaydi
+  obuna            String    @default("ODDIY") // ODDIY | PLUS
+  obunaTugash      DateTime?
+  bildirishnomalar String    @default("{\"sms\":true,\"telegram\":false,\"eslatma\":true}")
+  yaratilgan       DateTime  @default(now())
+  yangilangan      DateTime  @updatedAt
+}

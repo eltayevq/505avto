@@ -29,6 +29,9 @@ export interface TashrifD { id: string; mehmonId: string; yol: string; joyId: st
 /** Seed paytidagi tashriflar kunlik jamlanmasi: sana -> {m: mehmonlar, k: ko'rishlar, jk: joy ko'rgan mehmonlar, j: {joyId: [ko'rish, noyob]}, s: {yol: soni}} */
 export type StatAsos = Record<string, { m: number; k: number; jk: number; j: Record<string, [number, number]>; s: Record<string, number> }>;
 
+import type { ProfilT } from "@/lib/profil";
+export type ProfilD = Omit<ProfilT, "saqlangan">;
+
 export interface OmborHolat {
   holat: "yuklanmoqda" | "tayyor" | "kirish_kerak" | "xato";
   xato?: string;
@@ -37,9 +40,10 @@ export interface OmborHolat {
   sharhlar: SharhD[];
   tashriflar: TashrifD[];
   statAsos: StatAsos;
+  profillar: ProfilD[];
 }
 
-let s: OmborHolat = { holat: "yuklanmoqda", joylar: [], bronlar: [], sharhlar: [], tashriflar: [], statAsos: {} };
+let s: OmborHolat = { holat: "yuklanmoqda", joylar: [], bronlar: [], sharhlar: [], tashriflar: [], statAsos: {}, profillar: [] };
 const tinglovchilar = new Set<() => void>();
 const xabarBer = () => tinglovchilar.forEach((t) => t());
 
@@ -114,7 +118,7 @@ export async function ulanish() {
   const kelgan = new Set<string>();
   const tayyor = (k: string) => {
     kelgan.add(k);
-    if (kelgan.size >= 5 && s.holat === "yuklanmoqda") {
+    if (kelgan.size >= 6 && s.holat === "yuklanmoqda") {
       clearTimeout(vaqtTugadi);
       s = { ...s, holat: "tayyor" };
     }
@@ -140,6 +144,10 @@ export async function ulanish() {
   db.collection("tashriflar").onSnapshot((q) => {
     s = { ...s, tashriflar: q.docs.map((d) => dateGa<TashrifD>({ ...d.data(), id: d.id }, ["yaratilgan"])) };
     tayyor("tashriflar");
+  }, xato);
+  db.collection("profillar").onSnapshot((q) => {
+    s = { ...s, profillar: q.docs.map((d) => d.data() as unknown as ProfilD) };
+    tayyor("profillar");
   }, xato);
   db.doc("stat/asos").onSnapshot((d) => {
     s = { ...s, statAsos: ((d.data()?.kunlar as StatAsos) ?? {}) };
@@ -206,4 +214,12 @@ export async function tashrifYozD(t: TashrifD) {
   } catch {
     /* statistika yozuvi yo'qolsa ham sahifa ishlaydi */
   }
+}
+
+export async function profilSaqlaD(p: ProfilD) {
+  const bor = s.profillar.some((x) => x.telefon === p.telefon);
+  s = { ...s, profillar: bor ? s.profillar.map((x) => (x.telefon === p.telefon ? p : x)) : [...s.profillar, p] };
+  xabarBer();
+  if (!db) throw new Error("Baza ulanmagan");
+  await db.collection("profillar").doc(p.telefon.replace(/\D/g, "")).set(jsonGa(p));
 }
