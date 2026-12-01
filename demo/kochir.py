@@ -107,7 +107,7 @@ s = metasiz(oq("src/app/(sayt)/taqqoslash/page.tsx"))
 s = al(s, 'import { joylarRoyxati } from "@/lib/sorovlar/joylar";', 'import { joylarRoyxati } from "../sorovlar";\nimport { useOmbor } from "../store";', n)
 s = al(s, "export default async function TaqqoslashSahifasi({ searchParams }: { searchParams: Promise<{ j?: string }> }) {\n  const { j } = await searchParams;",
        "export function TaqqoslashSahifasi({ j }: { j?: string }) {\n  useOmbor();", n)
-s = al(s, "const hammasi = sluglar.length ? await joylarRoyxati() : [];", "const hammasi = sluglar.length ? joylarRoyxati() : [];", n)
+s = al(s, "const hammasi = await joylarRoyxati();", "const hammasi = joylarRoyxati();", n)
 yoz(n, s)
 
 n = "Profil.tsx"

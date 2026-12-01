@@ -1,5 +1,6 @@
 "use client";
 
+import { saqlabYubor } from "@/lib/forma";
 import { useActionState, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, CalendarX2, ChevronDown, Clock3, Info, Loader2, Wrench, Zap } from "lucide-react";
 import { bronYarat, type FormHolat } from "@/actions/bron";
@@ -261,7 +262,7 @@ export function BronFormasi({
               {!mijozRolida ? (
                 <p className="max-w-[45%] text-right text-sm text-xira">Bron uchun test panelida «Mijoz» rolini tanlang</p>
               ) : profil ? (
-                <form action={amal}>
+                <form onSubmit={saqlabYubor(amal)}>
                   <input type="hidden" name="joyId" value={joyId} />
                   <input type="hidden" name="xizmatId" value={xizmatId} />
                   <input type="hidden" name="sana" value={sana} />

@@ -1,5 +1,6 @@
 "use client";
 
+import { saqlabYubor } from "@/lib/forma";
 import { useActionState, useState, useTransition } from "react";
 import { Check, Loader2, Star, X } from "lucide-react";
 import { bronniBekorQil, sharhQoldir, taklifniQabulQil, taklifniRadEt, type FormHolat } from "@/actions/bron";
@@ -80,7 +81,7 @@ export function SharhFormasi({ kod }: { kod: string }) {
   const [baho, setBaho] = useState(0);
   const [ustida, setUstida] = useState(0);
   return (
-    <form action={amal} className="space-y-3">
+    <form onSubmit={saqlabYubor(amal)} className="space-y-3">
       <input type="hidden" name="kod" value={kod} />
       <input type="hidden" name="baho" value={baho} />
       <div className="flex items-center gap-3">

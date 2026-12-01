@@ -40,3 +40,26 @@ export function slugYasash(matn: string): string {
     .replace(/^-+|-+$/g, "")
     .slice(0, 60);
 }
+
+/**
+ * O'zbekiston davlat raqami. Taniqli formatlar chiroyli ko'rinishga keltiriladi:
+ *  - "01 A 123 BC" (jismoniy shaxs), "01 123 ABC" (yuridik shaxs)
+ *  - uzun, 6 raqamli (yashil/sariq va boshqa maxsus raqamlar): "01 H 123456", "01 123456"
+ * Boshqa formatlar: viloyat kodi (2 raqam) + 5–8 belgi (kamida 4 tasi raqam) qabul qilinadi.
+ */
+export function davlatRaqamiNormal(kirish: string): string | null {
+  const r = kirish.toUpperCase().replace(/[^0-9A-Z]/g, "");
+  let m = r.match(/^(\d{2})([A-Z])(\d{3})([A-Z]{2})$/);
+  if (m) return `${m[1]} ${m[2]} ${m[3]} ${m[4]}`;
+  m = r.match(/^(\d{2})(\d{3})([A-Z]{3})$/);
+  if (m) return `${m[1]} ${m[2]} ${m[3]}`;
+  m = r.match(/^(\d{2})([A-Z]{1,2})(\d{6})$/);
+  if (m) return `${m[1]} ${m[2]} ${m[3]}`;
+  m = r.match(/^(\d{2})(\d{6})$/);
+  if (m) return `${m[1]} ${m[2]}`;
+  // Zaxira: viloyat kodi + 5–8 belgi, ulardan kamida 4 tasi raqam (bitta raqami tushib qolgan oddiy raqam o'tmasin)
+  if (/^\d{2}[0-9A-Z]{5,8}$/.test(r) && (r.slice(2).match(/\d/g)?.length ?? 0) >= 4) {
+    return kirish.toUpperCase().replace(/[^0-9A-Z ]/g, "").replace(/\s+/g, " ").trim();
+  }
+  return null;
+}

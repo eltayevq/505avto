@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState } from "react";
+import { saqlabYubor } from "@/lib/forma";
+import { useActionState, useState } from "react";
 import Link from "next/link";
 import { ChevronLeft, Loader2 } from "lucide-react";
 import { bronYarat, type FormHolat } from "@/actions/bron";
@@ -26,6 +27,9 @@ export function BronKontaktFormasi({
 }) {
   const [holat, amal, yuborilmoqda] = useActionState<FormHolat, FormData>(bronYarat, {});
   const x = holat.maydonXatolari ?? {};
+  // Boshqariladigan maydonlar: xato qaytganda kiritilgan ma'lumot o'chib ketmaydi
+  const [q, setQ] = useState({ ...boshlangich, izoh: "" });
+  const ozgar = (k: keyof typeof q) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setQ({ ...q, [k]: e.target.value });
   return (
     <div className="mx-auto max-w-xl px-4 pb-32 pt-4 md:pt-8">
       <Link href={`/joylar/${joy.slug}#bron`} aria-label="Orqaga" className="-ml-2 grid size-10 place-items-center rounded-full hover:bg-sirt">
@@ -58,27 +62,27 @@ export function BronKontaktFormasi({
         </div>
       </div>
 
-      <form id="bron-forma" action={amal} className="mt-8 space-y-4 border-t border-chiziq pt-6">
+      <form id="bron-forma" onSubmit={saqlabYubor(amal)} className="mt-8 space-y-4 border-t border-chiziq pt-6">
         <input type="hidden" name="joyId" value={joy.id} />
         <input type="hidden" name="xizmatId" value={xizmat.id} />
         <input type="hidden" name="sana" value={sana} />
         <input type="hidden" name="vaqt" value={vaqt} />
         <Maydon label="Ismingiz" xato={x.ism}>
-          <input name="ism" required defaultValue={boshlangich.ism} autoComplete="name" placeholder="Aziz" className={inputKlass} />
+          <input name="ism" required value={q.ism} onChange={ozgar("ism")} autoComplete="name" placeholder="Aziz" className={inputKlass} />
         </Maydon>
         <Maydon label="Telefon" xato={x.telefon}>
-          <input name="telefon" required type="tel" inputMode="tel" defaultValue={boshlangich.telefon} autoComplete="tel" placeholder="+998 90 123 45 67" className={inputKlass} />
+          <input name="telefon" required type="tel" inputMode="tel" value={q.telefon} onChange={ozgar("telefon")} autoComplete="tel" placeholder="+998 90 123 45 67" className={inputKlass} />
         </Maydon>
         <div className="grid grid-cols-[1fr_9rem] gap-3">
           <Maydon label="Mashina" xato={x.mashina}>
-            <input name="mashina" required defaultValue={boshlangich.mashina} placeholder="Chevrolet Cobalt" className={inputKlass} />
+            <input name="mashina" required value={q.mashina} onChange={ozgar("mashina")} placeholder="Chevrolet Cobalt" className={inputKlass} />
           </Maydon>
-          <Maydon label="Raqami (ixtiyoriy)">
-            <input name="davlatRaqami" defaultValue={boshlangich.davlatRaqami} placeholder="01 A 123 BC" className={inputKlass} />
+          <Maydon label="Davlat raqami" xato={x.davlatRaqami}>
+            <input name="davlatRaqami" required value={q.davlatRaqami} onChange={ozgar("davlatRaqami")} placeholder="01 A 123 BC" autoCapitalize="characters" className={inputKlass} />
           </Maydon>
         </div>
         <Maydon label="Izoh (ixtiyoriy)" xato={x.izoh}>
-          <textarea name="izoh" rows={2} maxLength={300} placeholder="Masalan: motor taqillayapti" className={textareaKlass} />
+          <textarea name="izoh" value={q.izoh} onChange={ozgar("izoh")} rows={2} maxLength={300} placeholder="Masalan: motor taqillayapti" className={textareaKlass} />
         </Maydon>
         <p className="text-sm text-xira">Ma&apos;lumotlar profilingizga saqlanadi — keyingi bron bir bosishda bo&apos;ladi. To&apos;lov joyida, xizmatdan keyin.</p>
         {holat.xato && <p className="rounded-xl bg-qizil-och p-3 text-sm text-qizil">{holat.xato}</p>}

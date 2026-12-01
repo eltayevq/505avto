@@ -33,9 +33,10 @@ export default async function JoySahifasi({ params, searchParams }: Props) {
   const hozir = toshkentHozir();
   // Profil to'ldirilgan bo'lsa (ism va mashina bor) — bron bir bosishda
   const profil = f.mijozTelefon ? await profilOl(f.mijozTelefon) : null;
+  const mashina = profil?.mashinalar.find((m) => m.raqam);
   const tayyorProfil =
-    profil && profil.ism && profil.mashinalar[0]
-      ? { ism: profil.ism, telefon: profil.telefon, mashina: profil.mashinalar[0].model, davlatRaqami: profil.mashinalar[0].raqam }
+    profil && profil.ism && mashina
+      ? { ism: profil.ism, telefon: profil.telefon, mashina: mashina.model, davlatRaqami: mashina.raqam }
       : null;
   const bugunKuni = haftaKuni(hozir.sana);
   const bugungi = joy.ishVaqtlari.find((i) => i.haftaKuni === bugunKuni);

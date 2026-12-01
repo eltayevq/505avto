@@ -1,7 +1,7 @@
 import { SOROV_JAVOB_DAQIQA } from "@/config/brand";
 import { bronKodi } from "@/lib/bron/kod";
 import { tugashVaqti } from "@/lib/bron/vaqtlar";
-import { telefonNormal } from "@/lib/format";
+import { davlatRaqamiNormal, telefonNormal } from "@/lib/format";
 import { isSana, isVaqt, toshkentHozir } from "@/lib/vaqt";
 import { joriy, ornat } from "../foydalanuvchi";
 import { navigate } from "../router";
@@ -17,12 +17,13 @@ export async function bronYarat(_: FormHolat, fd: FormData): Promise<FormHolat> 
   if (joriy().rol !== "MIJOZ") return { xato: "Bron qilish uchun test rejimida «Mijoz» rolini tanlang." };
   const joyId = m(fd, "joyId"), xizmatId = m(fd, "xizmatId"), sana = m(fd, "sana"), vaqt = m(fd, "vaqt");
   const ism = m(fd, "ism"), telefon = telefonNormal(m(fd, "telefon")), mashina = m(fd, "mashina");
-  const davlatRaqami = m(fd, "davlatRaqami").toUpperCase() || null;
+  const davlatRaqami = davlatRaqamiNormal(m(fd, "davlatRaqami"));
   const izoh = m(fd, "izoh") || null;
   const mx: Record<string, string> = {};
   if (ism.length < 2) mx.ism = "Ismingizni kiriting";
   if (!telefon) mx.telefon = "Telefon raqami noto'g'ri";
   if (mashina.length < 2) mx.mashina = "Mashina modelini kiriting";
+  if (!davlatRaqami) mx.davlatRaqami = "Davlat raqamini to'liq kiriting, masalan: 01 A 123 BC yoki 01 H 123456";
   if (izoh && izoh.length > 300) mx.izoh = "Izoh 300 belgidan oshmasin";
   if (!isSana(sana) || !isVaqt(vaqt)) return { xato: "Sana va vaqtni tanlang" };
   if (Object.keys(mx).length) return { maydonXatolari: mx };
@@ -65,7 +66,9 @@ export async function bronYarat(_: FormHolat, fd: FormData): Promise<FormHolat> 
     await profilSaqlaD({
       ...p,
       ism: p.ism || ism,
-      mashinalar: bor ? p.mashinalar : [{ id: yangiId("m"), model: mashina, raqam: davlatRaqami }, ...p.mashinalar].slice(0, 5),
+      mashinalar: bor
+        ? p.mashinalar.map((m) => (m.model.toLowerCase() === mashina.toLowerCase() && !m.raqam ? { ...m, raqam: davlatRaqami } : m))
+        : [{ id: yangiId("m"), model: mashina, raqam: davlatRaqami }, ...p.mashinalar].slice(0, 5),
     });
   } catch {
     /* profil saqlanmasa ham bron yaratilgan */

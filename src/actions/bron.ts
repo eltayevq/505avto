@@ -9,7 +9,7 @@ import { bronKodi } from "@/lib/bron/kod";
 import { tugashVaqti } from "@/lib/bron/vaqtlar";
 import { AmalXatosi, boshVaqtlarniHisobla, holatniOzgartir, xatoMatni } from "@/lib/sorovlar/bronlar";
 import { joriyFoydalanuvchi, MIJOZ_TEL_COOKIE } from "@/lib/testRejim";
-import { telefonNormal } from "@/lib/format";
+import { davlatRaqamiNormal, telefonNormal } from "@/lib/format";
 import { profilOl, profilYangila } from "@/lib/sorovlar/profil";
 import { isSana, isVaqt, toshkentHozir } from "@/lib/vaqt";
 import type { Daraja } from "@/lib/turlar";
@@ -34,13 +34,14 @@ export async function bronYarat(_: FormHolat, fd: FormData): Promise<FormHolat> 
   const ism = matn(fd, "ism");
   const telefon = telefonNormal(matn(fd, "telefon"));
   const mashina = matn(fd, "mashina");
-  const davlatRaqami = matn(fd, "davlatRaqami").toUpperCase() || null;
+  const davlatRaqami = davlatRaqamiNormal(matn(fd, "davlatRaqami"));
   const izoh = matn(fd, "izoh") || null;
 
   const mx: Record<string, string> = {};
   if (ism.length < 2) mx.ism = "Ismingizni kiriting";
   if (!telefon) mx.telefon = "Telefon raqami noto'g'ri";
   if (mashina.length < 2) mx.mashina = "Mashina modelini kiriting";
+  if (!davlatRaqami) mx.davlatRaqami = "Davlat raqamini to'liq kiriting, masalan: 01 A 123 BC yoki 01 H 123456";
   if (izoh && izoh.length > 300) mx.izoh = "Izoh 300 belgidan oshmasin";
   if (!isSana(sana) || !isVaqt(vaqt)) return { xato: "Sana va vaqtni tanlang" };
   if (Object.keys(mx).length) return { maydonXatolari: mx };
@@ -99,7 +100,9 @@ export async function bronYarat(_: FormHolat, fd: FormData): Promise<FormHolat> 
     const bor = p.mashinalar.some((m) => m.model.toLowerCase() === mashina.toLowerCase());
     await profilYangila(telefon!, {
       ism: p.ism || ism,
-      mashinalar: bor ? p.mashinalar : [{ id: Math.random().toString(36).slice(2, 10), model: mashina, raqam: davlatRaqami }, ...p.mashinalar].slice(0, 5),
+      mashinalar: bor
+        ? p.mashinalar.map((m) => (m.model.toLowerCase() === mashina.toLowerCase() && !m.raqam ? { ...m, raqam: davlatRaqami } : m))
+        : [{ id: Math.random().toString(36).slice(2, 10), model: mashina, raqam: davlatRaqami }, ...p.mashinalar].slice(0, 5),
     });
   } catch (e) {
     console.error("Profilni yangilab bo'lmadi", e);

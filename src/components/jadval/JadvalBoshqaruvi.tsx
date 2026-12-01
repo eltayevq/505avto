@@ -1,5 +1,6 @@
 "use client";
 
+import { saqlabYubor } from "@/lib/forma";
 import { useActionState, useState, useTransition } from "react";
 import { Loader2, Plus, Trash2 } from "lucide-react";
 import {
@@ -40,7 +41,7 @@ export function IshVaqtiFormasi({
     setQatorlar((r) => r.map((x, j) => (j === i ? { ...x, ...q } : x)));
 
   return (
-    <form action={amal} className="space-y-2">
+    <form onSubmit={saqlabYubor(amal)} className="space-y-2">
       {qatorlar.map((q, i) => (
         <div key={i} className="flex flex-wrap items-center gap-3 rounded-xl px-1 py-1">
           <label className="flex w-36 items-center gap-2.5 text-sm">

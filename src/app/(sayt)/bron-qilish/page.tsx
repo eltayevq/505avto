@@ -24,8 +24,8 @@ export default async function BronQilish({ searchParams }: { searchParams: Promi
       boshlangich={{
         ism: profil?.ism ?? "",
         telefon: f.mijozTelefon ?? "",
-        mashina: profil?.mashinalar[0]?.model ?? "",
-        davlatRaqami: profil?.mashinalar[0]?.raqam ?? "",
+        mashina: (profil?.mashinalar.find((m) => m.raqam) ?? profil?.mashinalar[0])?.model ?? "",
+        davlatRaqami: (profil?.mashinalar.find((m) => m.raqam) ?? profil?.mashinalar[0])?.raqam ?? "",
       }}
       mijozRolida={f.rol === "MIJOZ"}
     />

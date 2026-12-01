@@ -4,6 +4,7 @@ import { profilSaqlaD } from "../store";
 import type { ProfilT } from "@/lib/profil";
 import { kartaTogrimi, kartaTuri, muddatTogrimi, type BildirishnomaT, type ObunaT } from "@/lib/profil";
 import type { FormHolat } from "./umumiy";
+import { davlatRaqamiNormal } from "@/lib/format";
 
 async function profilYangila(tel: string, o: Partial<Omit<ProfilT, "telefon" | "saqlangan">>) {
   const { saqlangan: _, ...joriy } = profilOl(tel);
@@ -41,9 +42,11 @@ export async function mashinaQosh(model: string, raqam: string) {
   return bajar(async (tel) => {
     const m = model.trim().slice(0, 60);
     if (m.length < 2) throw new Error("Mashina modelini kiriting");
+    const r = davlatRaqamiNormal(raqam);
+    if (!r) throw new Error("Davlat raqamini to'liq kiriting, masalan: 01 A 123 BC yoki 01 H 123456");
     const p = profilOl(tel);
     if (p.mashinalar.length >= 5) throw new Error("Ko'pi bilan 5 ta mashina");
-    await profilYangila(tel, { mashinalar: [...p.mashinalar, { id: yangiId(), model: m, raqam: raqam.trim().toUpperCase().slice(0, 15) || null }] });
+    await profilYangila(tel, { mashinalar: [...p.mashinalar, { id: yangiId(), model: m, raqam: r }] });
   });
 }
 

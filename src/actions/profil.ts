@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { joriyFoydalanuvchi } from "@/lib/testRejim";
 import { profilOl, profilYangila } from "@/lib/sorovlar/profil";
 import { kartaTogrimi, kartaTuri, muddatTogrimi, type BildirishnomaT, type ObunaT } from "@/lib/profil";
+import { davlatRaqamiNormal } from "@/lib/format";
 import type { FormHolat } from "./bron";
 
 async function mijoz() {
@@ -37,9 +38,11 @@ export async function mashinaQosh(model: string, raqam: string) {
   return bajar(async (tel) => {
     const m = model.trim().slice(0, 60);
     if (m.length < 2) throw new Error("Mashina modelini kiriting");
+    const r = davlatRaqamiNormal(raqam);
+    if (!r) throw new Error("Davlat raqamini to'liq kiriting, masalan: 01 A 123 BC yoki 01 H 123456");
     const p = await profilOl(tel);
     if (p.mashinalar.length >= 5) throw new Error("Ko'pi bilan 5 ta mashina");
-    await profilYangila(tel, { mashinalar: [...p.mashinalar, { id: yangiId(), model: m, raqam: raqam.trim().toUpperCase().slice(0, 15) || null }] });
+    await profilYangila(tel, { mashinalar: [...p.mashinalar, { id: yangiId(), model: m, raqam: r }] });
   });
 }
 

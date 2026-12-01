@@ -1,5 +1,6 @@
 "use client";
 
+import { saqlabYubor } from "@/lib/forma";
 import { useActionState, useState, useTransition } from "react";
 import { Eye, EyeOff, Loader2, Pencil, Plus, Trash2 } from "lucide-react";
 import {
@@ -59,7 +60,7 @@ export function JoyFormasi({ joy }: { joy?: JoyFormaT }) {
   const [daraja, setDaraja] = useState(joy?.bronDarajasi ?? "SOROV");
   const x = h.maydonXatolari ?? {};
   return (
-    <form action={amal} className="space-y-5">
+    <form onSubmit={saqlabYubor(amal)} className="space-y-5">
       {joy?.id && <input type="hidden" name="id" value={joy.id} />}
       <div className="grid gap-4 md:grid-cols-2">
         <Maydon label="Nomi" xato={x.nom}>
@@ -214,7 +215,7 @@ function XizmatQatorFormasi({ joyId, x, yopish }: { joyId: string; x?: XizmatT; 
     return r;
   }, {});
   return (
-    <form action={amal} className="grid gap-2 rounded-xl bg-fon p-3 md:grid-cols-[2fr_1fr_1fr_1fr_auto] md:items-end">
+    <form onSubmit={saqlabYubor(amal)} className="grid gap-2 rounded-xl bg-fon p-3 md:grid-cols-[2fr_1fr_1fr_1fr_auto] md:items-end">
       {x && <input type="hidden" name="id" value={x.id} />}
       <Maydon label="Xizmat nomi">
         <input name="nom" defaultValue={x?.nom} required className={inputKlass} />
@@ -314,7 +315,7 @@ export interface BronFormaT {
 export function BronTahrirFormasi({ bron }: { bron: BronFormaT }) {
   const [h, amal, kutish] = useActionState<FormHolat, FormData>(bronniTahrirla, {});
   return (
-    <form action={amal} className="space-y-4">
+    <form onSubmit={saqlabYubor(amal)} className="space-y-4">
       <input type="hidden" name="id" value={bron.id} />
       <div className="grid gap-3 sm:grid-cols-2">
         <Maydon label="Sana">

@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { taqqoslashOrnat, taqqoslashAlmashtir, useTaqqoslash } from "@/lib/taqqoslashStore";
 import { X } from "lucide-react";
+import { tanlovniYop } from "./TaqqoslashTanlovi";
 
 /** URL va brauzerdagi taqqoslash ro'yxatini moslashtiradi */
 export function TaqqoslashSinxron({ urlSluglar }: { urlSluglar: string[] }) {
@@ -23,11 +24,14 @@ export function TaqqoslashSinxron({ urlSluglar }: { urlSluglar: string[] }) {
   }, [urlKalit]);
 
   useEffect(() => {
-    if (urlKalit && saqlanganKalit !== urlKalit) {
+    if (saqlanganKalit !== urlKalit) {
       router.replace(saqlanganKalit ? `/taqqoslash?j=${saqlanganKalit}` : "/taqqoslash");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [saqlanganKalit]);
+
+  // sahifadan chiqilganda tanlov oynasi ochiq qolib ketmasin
+  useEffect(() => tanlovniYop, []);
 
   return null;
 }
