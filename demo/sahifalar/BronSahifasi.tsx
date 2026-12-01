@@ -20,7 +20,7 @@ import { AvtoYangilash, NusxaTugmasi, Taymer } from "@/components/bron/kichik";
 import { BekorQilish, SharhFormasi, TaklifJavobi } from "@/components/bron/MijozAmallari";
 import { bronKodBoyicha } from "../sorovlar";
 import { useOmbor } from "../store";
-import { Topilmadi } from "./Topilmadi";
+import { Topilmadi } from "@/components/sayt/Topilmadi";
 import { bosqichlar, kechikkanmi } from "@/lib/bron/holat";
 import { useFoydalanuvchi } from "../foydalanuvchi";
 import { davomiylik, narxOraligi } from "@/lib/format";

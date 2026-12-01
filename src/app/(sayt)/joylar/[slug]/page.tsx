@@ -8,6 +8,7 @@ import { TekshirilganBelgi } from "@/components/sayt/TekshirilganBelgi";
 import { BronFormasi } from "@/components/bron/BronFormasi";
 import { joyBatafsil } from "@/lib/sorovlar/joylar";
 import { joriyFoydalanuvchi } from "@/lib/testRejim";
+import { profilOl } from "@/lib/sorovlar/profil";
 import { davomiylik, narxOraligi } from "@/lib/format";
 import { HAFTA_KUNLARI, TUR_NOMI } from "@/lib/matnlar";
 import { haftaKuni, qanchaOldin, toshkentHozir, vaqtDaqiqa } from "@/lib/vaqt";
@@ -30,6 +31,12 @@ export default async function JoySahifasi({ params, searchParams }: Props) {
   if (!joy || (!joy.faol && f.rol !== "ADMIN")) notFound();
 
   const hozir = toshkentHozir();
+  // Profil to'ldirilgan bo'lsa (ism va mashina bor) — bron bir bosishda
+  const profil = f.mijozTelefon ? await profilOl(f.mijozTelefon) : null;
+  const tayyorProfil =
+    profil && profil.ism && profil.mashinalar[0]
+      ? { ism: profil.ism, telefon: profil.telefon, mashina: profil.mashinalar[0].model, davlatRaqami: profil.mashinalar[0].raqam }
+      : null;
   const bugunKuni = haftaKuni(hozir.sana);
   const bugungi = joy.ishVaqtlari.find((i) => i.haftaKuni === bugunKuni);
   const hozirOchiq =
@@ -145,6 +152,8 @@ export default async function JoySahifasi({ params, searchParams }: Props) {
                 oldingaKun={BRON_OLDINGA_KUN}
                 boshlangichXizmat={sp.xizmat}
                 mijozRolida={f.rol === "MIJOZ"}
+                joySlug={joy.slug}
+                profil={tayyorProfil}
               />
             ) : (
               <p className="text-sm text-xira">Bu joy hozir bron qabul qilmaydi.</p>

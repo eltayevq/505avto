@@ -19,6 +19,7 @@ import { BronSahifasi } from "./sahifalar/BronSahifasi";
 import { MeningBronlarim } from "./sahifalar/MeningBronlarim";
 import { TaqqoslashSahifasi } from "./sahifalar/TaqqoslashSahifasi";
 import { Profil } from "./sahifalar/Profil";
+import { BronQilish } from "./sahifalar/BronQilish";
 import { HamkorLayout } from "./sahifalar/HamkorLayout";
 import { HamkorBoshPanel } from "./sahifalar/HamkorBoshPanel";
 import { HamkorBronlar } from "./sahifalar/HamkorBronlar";
@@ -33,7 +34,7 @@ import { AdminBronlar } from "./sahifalar/AdminBronlar";
 import { AdminBron } from "./sahifalar/AdminBron";
 import { AdminSharhlar } from "./sahifalar/AdminSharhlar";
 import { AdminMijozlar } from "./sahifalar/AdminMijozlar";
-import { Topilmadi } from "./sahifalar/Topilmadi";
+import { Topilmadi } from "@/components/sayt/Topilmadi";
 
 // ---- Next.js API marshrutlarining brauzerdagi o'rinbosarlari ----
 function tashrifQabul(matn: string) {
@@ -103,6 +104,7 @@ const SARLAVHALAR: [RegExp, string][] = [
   [/^\/hamkor/, "Hamkor paneli"],
   [/^\/joylar\/./, "Joy"],
   [/^\/joylar/, "Joylar"],
+  [/^\/bron-qilish/, "Bron qilish"],
   [/^\/bron/, "Bron"],
   [/^\/mening-bronlarim/, "Bronlarim"],
   [/^\/taqqoslash/, "Taqqoslash"],
@@ -161,7 +163,8 @@ function Sahifa({ url }: { url: string }) {
     qism[0] === "bron" ? <BronSahifasi kod={qism[1]} sp={q} /> :
     qism[0] === "mening-bronlarim" ? <MeningBronlarim tab={q.tab} /> :
     qism[0] === "taqqoslash" ? <TaqqoslashSahifasi j={q.j} /> :
-    qism[0] === "profil" ? <Profil bolim={qism[1]} /> : <Topilmadi />;
+    qism[0] === "profil" ? <Profil bolim={qism[1]} /> :
+    qism[0] === "bron-qilish" ? <BronQilish sp={q} /> : <Topilmadi />;
   return <Sayt>{ichki}</Sayt>;
 }
 

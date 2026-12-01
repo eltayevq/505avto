@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { joyKunlikStatistika, joyTop, reytinglar, toliq } from "../sorovlar";
 import { ombor, useOmbor } from "../store";
-import { Topilmadi } from "./Topilmadi";
+import { Topilmadi } from "@/components/sayt/Topilmadi";
 import { Belgi, HolatBelgisi, Karta, Reyting, tugma } from "@/components/ui";
 import { JoyFormasi, OchirishTugmasi, XizmatlarBoshqaruvi } from "@/components/admin/AdminFormalar";
 import { JadvalSozlamalari } from "./JadvalSozlamalari";

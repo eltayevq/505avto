@@ -5,8 +5,8 @@ import { telefonNormal } from "@/lib/format";
 import { isSana, isVaqt, toshkentHozir } from "@/lib/vaqt";
 import { joriy, ornat } from "../foydalanuvchi";
 import { navigate } from "../router";
-import { boshVaqtlarniHisobla, joyTop } from "../sorovlar";
-import { bronSaqlaD, ombor, sharhSaqlaD, yangiId } from "../store";
+import { boshVaqtlarniHisobla, joyTop, profilOl } from "../sorovlar";
+import { bronSaqlaD, ombor, profilSaqlaD, sharhSaqlaD, yangiId } from "../store";
 import { AmalXatosi, bajar, holatniOzgartir, xatoMatni, type FormHolat } from "./umumiy";
 
 export type { FormHolat };
@@ -58,6 +58,18 @@ export async function bronYarat(_: FormHolat, fd: FormData): Promise<FormHolat> 
     return { xato: xatoMatni(e) };
   }
   ornat({ mijozTelefon: telefon });
+  try {
+    const { saqlangan: _, ...p } = profilOl(telefon!);
+    void _;
+    const bor = p.mashinalar.some((m) => m.model.toLowerCase() === mashina.toLowerCase());
+    await profilSaqlaD({
+      ...p,
+      ism: p.ism || ism,
+      mashinalar: bor ? p.mashinalar : [{ id: yangiId("m"), model: mashina, raqam: davlatRaqami }, ...p.mashinalar].slice(0, 5),
+    });
+  } catch {
+    /* profil saqlanmasa ham bron yaratilgan */
+  }
   navigate(`/bron/${kod}?yangi=1`);
   return {};
 }

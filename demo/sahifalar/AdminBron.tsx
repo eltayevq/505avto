@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { toliq } from "../sorovlar";
 import { useOmbor } from "../store";
-import { Topilmadi } from "./Topilmadi";
+import { Topilmadi } from "@/components/sayt/Topilmadi";
 import { HolatBelgisi, Karta, MalumotQator, tugma, Yulduzlar } from "@/components/ui";
 import { BronTahrirFormasi, HolatOrnatish, OchirishTugmasi } from "@/components/admin/AdminFormalar";
 import { HOLAT_NOMI, KIM_NOMI } from "@/lib/matnlar";

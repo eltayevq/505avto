@@ -76,7 +76,9 @@ n = "JoySahifasi.tsx"
 s = metasiz(oq("src/app/(sayt)/joylar/[slug]/page.tsx"))
 s = al(s, 'import { notFound } from "next/navigation";\n', "", n)
 s = al(s, 'import { joyBatafsil } from "@/lib/sorovlar/joylar";\nimport { joriyFoydalanuvchi } from "@/lib/testRejim";',
-       'import { joyBatafsil } from "../sorovlar";\nimport { useFoydalanuvchi } from "../foydalanuvchi";\nimport { useOmbor } from "../store";\nimport { Topilmadi } from "./Topilmadi";', n)
+       'import { joyBatafsil } from "../sorovlar";\nimport { useFoydalanuvchi } from "../foydalanuvchi";\nimport { useOmbor } from "../store";\nimport { Topilmadi } from "@/components/sayt/Topilmadi";', n)
+s = al(s, 'import { profilOl } from "@/lib/sorovlar/profil";', 'import { profilOl } from "../sorovlar";', n)
+s = al(s, "const profil = f.mijozTelefon ? await profilOl(f.mijozTelefon) : null;", "const profil = f.mijozTelefon ? profilOl(f.mijozTelefon) : null;", n)
 s = kesib_al(s, "type Props", "export default async function JoySahifasi", "", n)
 s = al(s, "export default async function JoySahifasi({ params, searchParams }: Props) {\n  const { slug } = await params;\n  const sp = await searchParams;\n  const [joy, f] = await Promise.all([joyBatafsil(slug), joriyFoydalanuvchi()]);\n  if (!joy || (!joy.faol && f.rol !== \"ADMIN\")) notFound();",
        "export function JoySahifasi({ slug, sp }: { slug: string; sp: Record<string, string | undefined> }) {\n  useOmbor();\n  const f = useFoydalanuvchi();\n  const joy = joyBatafsil(slug);\n  if (!joy || (!joy.faol && f.rol !== \"ADMIN\")) return <Topilmadi />;", n)
@@ -85,7 +87,7 @@ yoz(n, s)
 n = "BronSahifasi.tsx"
 s = metasiz(oq("src/app/(sayt)/bron/[kod]/page.tsx"))
 s = al(s, 'import { notFound } from "next/navigation";\n', "", n)
-s = al(s, 'import { bronKodBoyicha } from "@/lib/sorovlar/bronlar";', 'import { bronKodBoyicha } from "../sorovlar";\nimport { useOmbor } from "../store";\nimport { Topilmadi } from "./Topilmadi";', n)
+s = al(s, 'import { bronKodBoyicha } from "@/lib/sorovlar/bronlar";', 'import { bronKodBoyicha } from "../sorovlar";\nimport { useOmbor } from "../store";\nimport { Topilmadi } from "@/components/sayt/Topilmadi";', n)
 s = al(s, 'import { joriyFoydalanuvchi } from "@/lib/testRejim";', 'import { useFoydalanuvchi } from "../foydalanuvchi";', n)
 s = kesib_al(s, "type Props", "export default async function BronSahifasi", "", n)
 s = al(s, "export default async function BronSahifasi({ params, searchParams }: Props) {\n  const { kod } = await params;\n  const sp = await searchParams;\n  const [bron, f] = await Promise.all([bronKodBoyicha(decodeURIComponent(kod)), joriyFoydalanuvchi()]);\n  if (!bron) notFound();",
@@ -114,6 +116,15 @@ s = al(s, 'import { profilOl } from "@/lib/sorovlar/profil";\nimport { mijozBron
        'import { mijozBronlari, profilOl } from "../sorovlar";\nimport { useFoydalanuvchi } from "../foydalanuvchi";\nimport { useOmbor } from "../store";', n)
 s = al(s, "export default async function Profil({ params }: { params: Promise<{ bolim?: string[] }> }) {\n  const bolim = (await params).bolim?.[0];\n  const f = await joriyFoydalanuvchi();", "export function Profil({ bolim }: { bolim?: string }) {\n  useOmbor();\n  const f = useFoydalanuvchi();", n)
 s = al(s, "  const [profil, bronlar] = await Promise.all([profilOl(f.mijozTelefon), mijozBronlari(f.mijozTelefon)]);", "  const profil = profilOl(f.mijozTelefon);\n  const bronlar = mijozBronlari(f.mijozTelefon);", n)
+yoz(n, s)
+
+n = "BronQilish.tsx"
+s = metasiz(oq("src/app/(sayt)/bron-qilish/page.tsx"))
+s = al(s, 'import { joyBatafsil } from "@/lib/sorovlar/joylar";\nimport { profilOl } from "@/lib/sorovlar/profil";\nimport { joriyFoydalanuvchi } from "@/lib/testRejim";',
+       'import { joyBatafsil, profilOl } from "../sorovlar";\nimport { useFoydalanuvchi } from "../foydalanuvchi";\nimport { useOmbor } from "../store";', n)
+s = al(s, "export default async function BronQilish({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {\n  const sp = await searchParams;\n  const f = await joriyFoydalanuvchi();\n  const joy = sp.joy ? await joyBatafsil(sp.joy) : null;",
+       "export function BronQilish({ sp }: { sp: Record<string, string | undefined> }) {\n  useOmbor();\n  const f = useFoydalanuvchi();\n  const joy = sp.joy ? joyBatafsil(sp.joy) : null;", n)
+s = al(s, "const profil = f.mijozTelefon ? await profilOl(f.mijozTelefon) : null;", "const profil = f.mijozTelefon ? profilOl(f.mijozTelefon) : null;", n)
 yoz(n, s)
 
 # ---------------- Hamkor ----------------
@@ -251,7 +262,7 @@ n = "AdminJoy.tsx"
 s = oq("src/app/admin/joylar/[id]/page.tsx")
 s = al(s, 'import { notFound } from "next/navigation";\n', "", n)
 s = al(s, 'import { db } from "@/lib/db";\nimport { joyKunlikStatistika } from "@/lib/sorovlar/statistika";\nimport { reytinglar } from "@/lib/sorovlar/joylar";',
-       'import { joyKunlikStatistika, joyTop, reytinglar, toliq } from "../sorovlar";\nimport { ombor, useOmbor } from "../store";\nimport { Topilmadi } from "./Topilmadi";', n)
+       'import { joyKunlikStatistika, joyTop, reytinglar, toliq } from "../sorovlar";\nimport { ombor, useOmbor } from "../store";\nimport { Topilmadi } from "@/components/sayt/Topilmadi";', n)
 s = al(s, 'import { JadvalSozlamalari } from "@/components/jadval/JadvalSozlamalari";', 'import { JadvalSozlamalari } from "./JadvalSozlamalari";', n)
 s = kesib_al(s, "type Props", "export default async function AdminJoy", "", n)
 s = kesib_al(s, "export default async function AdminJoy", "\n  return (", '''export function AdminJoy({ id, sp }: { id: string; sp: { tab?: string; yangi?: string } }) {
@@ -299,7 +310,7 @@ yoz(n, s)
 n = "AdminBron.tsx"
 s = oq("src/app/admin/bronlar/[id]/page.tsx")
 s = al(s, 'import { notFound } from "next/navigation";\n', "", n)
-s = al(s, 'import { db } from "@/lib/db";\n', 'import { toliq } from "../sorovlar";\nimport { useOmbor } from "../store";\nimport { Topilmadi } from "./Topilmadi";\n', n)
+s = al(s, 'import { db } from "@/lib/db";\n', 'import { toliq } from "../sorovlar";\nimport { useOmbor } from "../store";\nimport { Topilmadi } from "@/components/sayt/Topilmadi";\n', n)
 s = re.sub(r"export const metadata = \{[^\n]*\};\n\n", "", s)
 s = kesib_al(s, "export default async function AdminBron", "  const javobDaq", '''export function AdminBron({ id }: { id: string }) {
   const o = useOmbor();

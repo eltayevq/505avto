@@ -10,6 +10,7 @@ import { tugashVaqti } from "@/lib/bron/vaqtlar";
 import { AmalXatosi, boshVaqtlarniHisobla, holatniOzgartir, xatoMatni } from "@/lib/sorovlar/bronlar";
 import { joriyFoydalanuvchi, MIJOZ_TEL_COOKIE } from "@/lib/testRejim";
 import { telefonNormal } from "@/lib/format";
+import { profilOl, profilYangila } from "@/lib/sorovlar/profil";
 import { isSana, isVaqt, toshkentHozir } from "@/lib/vaqt";
 import type { Daraja } from "@/lib/turlar";
 
@@ -92,6 +93,17 @@ export async function bronYarat(_: FormHolat, fd: FormData): Promise<FormHolat> 
   }
 
   (await cookies()).set(MIJOZ_TEL_COOKIE, telefon!, { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
+  // Keyingi bron bir bosishda bo'lishi uchun ism va mashina profilga yoziladi
+  try {
+    const p = await profilOl(telefon!);
+    const bor = p.mashinalar.some((m) => m.model.toLowerCase() === mashina.toLowerCase());
+    await profilYangila(telefon!, {
+      ism: p.ism || ism,
+      mashinalar: bor ? p.mashinalar : [{ id: Math.random().toString(36).slice(2, 10), model: mashina, raqam: davlatRaqami }, ...p.mashinalar].slice(0, 5),
+    });
+  } catch (e) {
+    console.error("Profilni yangilab bo'lmadi", e);
+  }
   revalidatePath("/", "layout");
   redirect(`/bron/${kod}?yangi=1`);
 }

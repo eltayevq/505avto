@@ -9,7 +9,8 @@ import { DARAJA_BELGI } from "@/lib/matnlar";
 import type { Daraja } from "@/lib/turlar";
 import { haftaKuni, sanaQismlar, sanaQosh, sanaMatn } from "@/lib/vaqt";
 import { kunBolagi, type VaqtVarianti } from "@/lib/bron/vaqtlar";
-import { inputKlass, labelKlass, textareaKlass, tugma } from "@/components/ui";
+import Link from "next/link";
+import { tugma } from "@/components/ui";
 
 interface XizmatT {
   id: string;
@@ -20,7 +21,6 @@ interface XizmatT {
 }
 
 const BOLAK_NOMI = { ERTALAB: "Ertalab", KUNDUZI: "Kunduzi", KECHQURUN: "Kechqurun" } as const;
-const KONTAKT_KALIT = "bron_kontakt";
 
 export function BronFormasi({
   joyId,
@@ -31,6 +31,8 @@ export function BronFormasi({
   oldingaKun,
   boshlangichXizmat,
   mijozRolida,
+  joySlug,
+  profil,
 }: {
   joyId: string;
   daraja: Daraja;
@@ -40,6 +42,9 @@ export function BronFormasi({
   oldingaKun: number;
   boshlangichXizmat?: string;
   mijozRolida: boolean;
+  joySlug: string;
+  /** To'ldirilgan profil bo'lsa — bron bir bosishda; aks holda alohida sahifaga o'tiladi */
+  profil: { ism: string; telefon: string; mashina: string; davlatRaqami: string | null } | null;
 }) {
   const [xizmatId, setXizmatId] = useState(
     xizmatlar.find((x) => x.id === boshlangichXizmat)?.id ?? xizmatlar[0]?.id ?? "",
@@ -55,23 +60,11 @@ export function BronFormasi({
   const [yuklanmoqda, setYuklanmoqda] = useState(false);
   const [holat, amal, yuborilmoqda] = useActionState<FormHolat, FormData>(bronYarat, {});
   const kunlarRef = useRef<HTMLDivElement>(null);
-  const formaRef = useRef<HTMLDivElement>(null);
-  const [kontakt, setKontakt] = useState<Record<string, string>>({});
 
   const xizmat = xizmatlar.find((x) => x.id === xizmatId);
   const darhol = daraja !== "SOROV";
   // Umumiy xato (masalan, vaqt band bo'lib qolgan) bo'lsa vaqtlar qayta yuklanadi
   const qaytaYuklash = holat.xato ? holat : null;
-
-  // Oldingi bronda kiritilgan ism/telefon/mashinani eslab qolamiz
-  useEffect(() => {
-    try {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage faqat brauzerda o'qiladi
-      setKontakt(JSON.parse(localStorage.getItem(KONTAKT_KALIT) || "{}"));
-    } catch {
-      /* bo'sh qoladi */
-    }
-  }, []);
 
   useEffect(() => {
     if (!xizmatId || !sana) return;
@@ -89,9 +82,6 @@ export function BronFormasi({
     };
   }, [joyId, xizmatId, sana, qaytaYuklash]);
 
-  useEffect(() => {
-    if (vaqt) formaRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }, [vaqt]);
 
   const guruhlar = useMemo(() => {
     const g: Record<keyof typeof BOLAK_NOMI, VaqtVarianti[]> = { ERTALAB: [], KUNDUZI: [], KECHQURUN: [] };
@@ -253,93 +243,50 @@ export function BronFormasi({
         <p className="rounded-xl bg-qizil-och p-3 text-sm text-qizil">{holat.xato}</p>
       )}
 
-      {/* Kontakt ma'lumotlari */}
+      {/* Vaqt tanlangach: pastda qotib turuvchi panel */}
       {vaqt && xizmat && (
-        <div ref={formaRef} className="scroll-mt-24">
-          <form action={amal} className="space-y-3 border-t border-chiziq pt-5">
-            <input type="hidden" name="joyId" value={joyId} />
-            <input type="hidden" name="xizmatId" value={xizmatId} />
-            <input type="hidden" name="sana" value={sana} />
-            <input type="hidden" name="vaqt" value={vaqt} />
-            <div className="text-[15px]">
-              <p>
-                {sanaMatn(sana)}, {vaqt}
-              </p>
-              <p className="text-xira">
-                {xizmat.nom} · {narxOraligi(xizmat.narxDan, xizmat.narxGacha)}
-              </p>
+        <>
+          <div className="h-24 lg:hidden" aria-hidden />
+          <div className="fixed inset-x-0 bottom-0 z-50 border-t border-chiziq bg-fon/95 px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 backdrop-blur">
+            <div className="mx-auto flex max-w-6xl items-center gap-4">
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-[15px]">
+                  {sanaMatn(sana, false)}, <span className="font-medium">{vaqt}</span>
+                </p>
+                <p className="truncate text-sm text-xira">
+                  {xizmat.nom}
+                  {profil && ` · ${profil.mashina}`}
+                </p>
+              </div>
+              {!mijozRolida ? (
+                <p className="max-w-[45%] text-right text-sm text-xira">Bron uchun test panelida «Mijoz» rolini tanlang</p>
+              ) : profil ? (
+                <form action={amal}>
+                  <input type="hidden" name="joyId" value={joyId} />
+                  <input type="hidden" name="xizmatId" value={xizmatId} />
+                  <input type="hidden" name="sana" value={sana} />
+                  <input type="hidden" name="vaqt" value={vaqt} />
+                  <input type="hidden" name="ism" value={profil.ism} />
+                  <input type="hidden" name="telefon" value={profil.telefon} />
+                  <input type="hidden" name="mashina" value={profil.mashina} />
+                  <input type="hidden" name="davlatRaqami" value={profil.davlatRaqami ?? ""} />
+                  <button disabled={yuborilmoqda} className={tugma("asosiy", "lg", "px-8")}>
+                    {yuborilmoqda && <Loader2 size={18} className="animate-spin" />}
+                    {darhol ? "Band qilish" : "So'rov yuborish"}
+                  </button>
+                </form>
+              ) : (
+                <Link
+                  href={`/bron-qilish?joy=${joySlug}&xizmat=${xizmatId}&sana=${sana}&vaqt=${vaqt}`}
+                  className={tugma("asosiy", "lg", "px-8")}
+                >
+                  {darhol ? "Band qilish" : "So'rov yuborish"}
+                </Link>
+              )}
             </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <Maydon nom="ism" label="Ismingiz" xato={holat.maydonXatolari?.ism}>
-                <input name="ism" required defaultValue={kontakt.ism} autoComplete="name" placeholder="Aziz" className={inputKlass} />
-              </Maydon>
-              <Maydon nom="telefon" label="Telefon" xato={holat.maydonXatolari?.telefon}>
-                <input
-                  name="telefon"
-                  required
-                  type="tel"
-                  inputMode="tel"
-                  defaultValue={kontakt.telefon}
-                  autoComplete="tel"
-                  placeholder="+998 90 123 45 67"
-                  className={inputKlass}
-                />
-              </Maydon>
-              <Maydon nom="mashina" label="Mashina" xato={holat.maydonXatolari?.mashina}>
-                <input name="mashina" required defaultValue={kontakt.mashina} placeholder="Chevrolet Cobalt" className={inputKlass} />
-              </Maydon>
-              <Maydon nom="davlatRaqami" label="Davlat raqami (ixtiyoriy)">
-                <input name="davlatRaqami" defaultValue={kontakt.davlatRaqami} placeholder="01 A 123 BC" className={inputKlass} />
-              </Maydon>
-            </div>
-            <Maydon nom="izoh" label="Izoh (ixtiyoriy)" xato={holat.maydonXatolari?.izoh}>
-              <textarea name="izoh" rows={2} maxLength={300} placeholder="Masalan: motor taqillayapti" className={textareaKlass} />
-            </Maydon>
-            {holat.xato && <p className="rounded-xl bg-qizil-och p-3 text-sm text-qizil">{holat.xato}</p>}
-            {!mijozRolida && (
-              <p className="rounded-xl bg-fon p-3 text-sm text-xira">
-                Bron qilish uchun tepadagi test panelida «Mijoz» rolini tanlang.
-              </p>
-            )}
-            <button
-              disabled={yuborilmoqda || !mijozRolida}
-              onClick={(e) => {
-                const f = e.currentTarget.form;
-                if (!f) return;
-                const d = new FormData(f);
-                try {
-                  localStorage.setItem(
-                    KONTAKT_KALIT,
-                    JSON.stringify({
-                      ism: d.get("ism"),
-                      telefon: d.get("telefon"),
-                      mashina: d.get("mashina"),
-                      davlatRaqami: d.get("davlatRaqami"),
-                    }),
-                  );
-                } catch {
-                  /* saqlanmasa ham bron davom etadi */
-                }
-              }}
-              className={tugma("asosiy", "lg", "w-full")}
-            >
-              {yuborilmoqda && <Loader2 size={18} className="animate-spin" />}
-              {darhol ? "Band qilish" : "So'rov yuborish"}
-            </button>
-            <p className="text-center text-xs text-xira">Bron bepul. To&apos;lov joyida, xizmatdan keyin.</p>
-          </form>
-        </div>
+          </div>
+        </>
       )}
     </div>
-  );
-}
-
-function Maydon({ label, xato, children }: { nom: string; label: string; xato?: string; children: React.ReactNode }) {
-  return (
-    <label className="block">
-      <span className={labelKlass}>{label}</span>
-      {children}
-      {xato && <span className="mt-1 block text-xs text-qizil">{xato}</span>}
-    </label>
   );
 }
