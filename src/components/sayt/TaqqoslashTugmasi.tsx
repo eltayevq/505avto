@@ -23,7 +23,7 @@ export function TaqqoslashTugmasi({ slug, matnli, className }: { slug: string; m
         aria-pressed={tanlangan}
         title={tanlangan ? "Taqqoslashdan olib tashlash" : "Taqqoslashga qo'shish"}
         className={cn(
-          "inline-flex items-center justify-center gap-1.5 rounded-full text-sm font-medium transition",
+          "inline-flex items-center justify-center gap-1.5 rounded-[4px] text-sm font-medium transition",
           matnli ? "h-11 px-4" : "size-9",
           tanlangan ? "bg-urgu text-white" : "bg-fon text-xira hover:text-siyoh",
         )}
@@ -32,7 +32,7 @@ export function TaqqoslashTugmasi({ slug, matnli, className }: { slug: string; m
         {matnli && (tanlangan ? "Taqqoslashda" : "Taqqoslash")}
       </button>
       {xabar && (
-        <span className="absolute right-0 top-full mt-1 whitespace-nowrap rounded-lg bg-siyoh px-2 py-1 text-xs text-white">
+        <span className="absolute right-0 top-full mt-1 whitespace-nowrap rounded-[4px] bg-siyoh px-2 py-1 text-xs text-white">
           {xabar}
         </span>
       )}

@@ -49,7 +49,7 @@ export function JoyKartasi({ joy, className }: { joy: JoyKartaT; className?: str
           )}
           {joy.bronSoni > 0 && <p className="text-xs text-xira">{joy.bronSoni} marta xizmat ko&apos;rsatilgan</p>}
         </div>
-        <span className="grid size-9 place-items-center rounded-full bg-fon transition group-hover:bg-siyoh group-hover:text-white">
+        <span className="grid size-9 place-items-center rounded-[4px] border border-chiziq transition group-hover:border-signal group-hover:bg-signal">
           <ArrowRight size={16} />
         </span>
       </div>

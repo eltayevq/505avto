@@ -50,7 +50,7 @@ export function BronKartasi({
             )}
           </div>
         </div>
-        <p className="mt-3 text-xs text-xira">Kod: {bron.kod}</p>
+        <p className="mt-3"><span className="raqam rounded-[3px] border border-siyoh px-1.5 py-0.5 text-xs">{bron.kod}</span></p>
       </Karta>
     </Link>
   );

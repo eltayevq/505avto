@@ -42,3 +42,5 @@ next-env.d.ts
 
 # lokal baza
 prisma/dev.db*
+demo/dist/
+demo/stil.css

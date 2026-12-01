@@ -14,7 +14,7 @@ export function SharhJavobi({ sharhId, javob }: { sharhId: string; javob: string
     return (
       <div className="mt-3">
         {javob && (
-          <div className="mb-2 rounded-xl bg-fon p-3 text-sm">
+          <div className="mb-2 rounded-[4px] bg-fon p-3 text-sm">
             <p className="text-xs font-medium text-xira">Sizning javobingiz</p>
             <p className="mt-0.5">{javob}</p>
           </div>

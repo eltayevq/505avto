@@ -24,19 +24,19 @@ export function AdminMenyu({ kechikkan }: { kechikkan: number }) {
             key={b.href}
             href={b.href}
             className={cn(
-              "inline-flex shrink-0 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition",
-              faol ? "bg-siyoh text-white" : "text-xira hover:bg-fon hover:text-siyoh",
+              "inline-flex shrink-0 items-center gap-3 rounded-[4px] px-3 py-2.5 text-sm font-medium transition",
+              faol ? "bg-signal text-siyoh" : "text-white/65 hover:bg-white/10 hover:text-white",
             )}
           >
             <b.belgi size={18} />
             {b.nom}
             {b.href === "/admin/bronlar" && kechikkan > 0 && (
-              <span className="ml-auto rounded-full bg-qizil px-1.5 text-[11px] text-white">{kechikkan}</span>
+              <span className="ml-auto rounded-[4px] bg-qizil px-1.5 text-[11px] text-white">{kechikkan}</span>
             )}
           </Link>
         );
       })}
-      <Link href="/" className="inline-flex shrink-0 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-xira hover:bg-fon hover:text-siyoh lg:mt-4">
+      <Link href="/" className="inline-flex shrink-0 items-center gap-3 rounded-[4px] px-3 py-2.5 text-sm font-medium text-white/65 hover:bg-white/10 hover:text-white lg:mt-4">
         <ExternalLink size={18} /> Saytni ochish
       </Link>
     </nav>

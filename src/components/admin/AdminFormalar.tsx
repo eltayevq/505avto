@@ -108,7 +108,7 @@ export function JoyFormasi({ joy }: { joy?: JoyFormaT }) {
             <label
               key={d}
               className={cn(
-                "cursor-pointer rounded-2xl border p-3 transition",
+                "cursor-pointer rounded-[4px] border p-3 transition",
                 daraja === d ? "border-siyoh bg-fon" : "border-chiziq hover:border-siyoh/30",
               )}
             >
@@ -214,7 +214,7 @@ function XizmatQatorFormasi({ joyId, x, yopish }: { joyId: string; x?: XizmatT; 
     return r;
   }, {});
   return (
-    <form action={amal} className="grid gap-2 rounded-xl bg-fon p-3 md:grid-cols-[2fr_1fr_1fr_1fr_auto] md:items-end">
+    <form action={amal} className="grid gap-2 rounded-[4px] bg-fon p-3 md:grid-cols-[2fr_1fr_1fr_1fr_auto] md:items-end">
       {x && <input type="hidden" name="id" value={x.id} />}
       <Maydon label="Xizmat nomi">
         <input name="nom" defaultValue={x?.nom} required className={inputKlass} />
@@ -249,7 +249,7 @@ export function XizmatlarBoshqaruvi({ joyId, xizmatlar, ochiqQosh }: { joyId: st
   const [xabar, setXabar] = useState("");
   return (
     <div className="space-y-3">
-      <div className="divide-y divide-chiziq rounded-2xl border border-chiziq">
+      <div className="divide-y divide-chiziq rounded-[4px] border border-chiziq">
         {xizmatlar.map((x) =>
           tahrir === x.id ? (
             <div key={x.id} className="p-2">
@@ -264,7 +264,7 @@ export function XizmatlarBoshqaruvi({ joyId, xizmatlar, ochiqQosh }: { joyId: st
                   {!x.faol && " · nofaol"}
                 </p>
               </div>
-              <button onClick={() => setTahrir(x.id)} className="grid size-9 place-items-center rounded-full text-xira hover:bg-fon hover:text-siyoh" aria-label="Tahrirlash">
+              <button onClick={() => setTahrir(x.id)} className="grid size-9 place-items-center rounded-[4px] text-xira hover:bg-fon hover:text-siyoh" aria-label="Tahrirlash">
                 <Pencil size={15} />
               </button>
               <button
@@ -275,7 +275,7 @@ export function XizmatlarBoshqaruvi({ joyId, xizmatlar, ochiqQosh }: { joyId: st
                     setXabar(r.xato ?? "");
                   })
                 }
-                className="grid size-9 place-items-center rounded-full text-xira hover:bg-qizil-och hover:text-qizil"
+                className="grid size-9 place-items-center rounded-[4px] text-xira hover:bg-qizil-och hover:text-qizil"
                 aria-label="O'chirish"
               >
                 <Trash2 size={15} />
@@ -405,7 +405,7 @@ export function SharhAmallari({ id, korinadi }: { id: string; korinadi: boolean 
           Ha, o&apos;chirish
         </button>
       ) : (
-        <button onClick={() => setTasdiq(true)} className={cn(inputAsos, "grid size-9 place-items-center rounded-full px-0 text-xira hover:text-qizil")} aria-label="O'chirish">
+        <button onClick={() => setTasdiq(true)} className={cn(inputAsos, "grid size-9 place-items-center rounded-[4px] px-0 text-xira hover:text-qizil")} aria-label="O'chirish">
           <Trash2 size={14} />
         </button>
       )}

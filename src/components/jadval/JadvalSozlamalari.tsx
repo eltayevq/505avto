@@ -113,7 +113,7 @@ export async function JadvalSozlamalari({ joyId, adminmi }: { joyId: string; adm
                   <span
                     key={v.vaqt}
                     className={cn(
-                      "rounded-lg border py-1.5 text-center text-xs font-medium",
+                      "rounded-[4px] border py-1.5 text-center text-xs font-medium",
                       v.bosh ? "border-chiziq" : "border-transparent bg-fon text-xira-2",
                     )}
                   >

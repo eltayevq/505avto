@@ -45,12 +45,12 @@ export default async function AdminStatistika({ searchParams }: { searchParams: 
             {sanaMatn(s.joriy.boshSana, false)} – {sanaMatn(s.joriy.oxirSana, false)} · oldingi {kun} kunga nisbatan
           </p>
         </div>
-        <div className="inline-flex rounded-full bg-sirt p-1 shadow-karta">
+        <div className="inline-flex rounded-[4px] bg-sirt p-1 shadow-karta">
           {DAVRLAR.map((x) => (
             <Link
               key={x.kun}
               href={`/admin?d=${x.kun}`}
-              className={cn("rounded-full px-4 py-1.5 text-sm font-medium", kun === x.kun ? "bg-siyoh text-white" : "text-xira hover:text-siyoh")}
+              className={cn("rounded-[4px] px-4 py-1.5 text-sm font-medium", kun === x.kun ? "bg-siyoh text-white" : "text-xira hover:text-siyoh")}
             >
               {x.nom}
             </Link>

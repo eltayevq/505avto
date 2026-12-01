@@ -36,7 +36,7 @@ export default async function JoylarSahifasi({ searchParams }: { searchParams: P
 
   const chip = (faol: boolean) =>
     cn(
-      "inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full px-4 text-sm font-medium transition",
+      "inline-flex h-10 shrink-0 items-center gap-1.5 rounded-[4px] px-4 text-sm font-medium transition",
       faol ? "bg-siyoh text-white" : "bg-sirt text-xira hover:text-siyoh",
     );
 
@@ -44,7 +44,7 @@ export default async function JoylarSahifasi({ searchParams }: { searchParams: P
     <div className="mx-auto max-w-7xl px-4 pt-6 md:pt-10">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">Joylar</h1>
-        <form action="/joylar" className="flex w-full items-center gap-2 rounded-full bg-sirt p-1 pl-4 shadow-karta md:w-96">
+        <form action="/joylar" className="flex w-full items-center gap-2 rounded-[4px] bg-sirt p-1 pl-4 shadow-karta md:w-96">
           {tur && <input type="hidden" name="tur" value={tur} />}
           {tuman && <input type="hidden" name="tuman" value={tuman} />}
           {darhol && <input type="hidden" name="darhol" value="1" />}

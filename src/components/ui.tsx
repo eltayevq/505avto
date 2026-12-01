@@ -6,10 +6,14 @@ import type { Holat } from "@/lib/turlar";
 import { HOLAT_NOMI } from "@/lib/matnlar";
 
 export function Karta({ className, ...p }: ComponentProps<"div">) {
-  return <div className={cn("rounded-karta bg-sirt shadow-karta", className)} {...p} />;
+  // Tashqaridan fon yoki chegara rangi berilsa, standartini qo'shmaymiz (CSS tartibi ziddiyati bo'lmasin)
+  const k = className ?? "";
+  const fon = /(^|\s)bg-/.test(k) ? "" : "bg-sirt";
+  const chiziq = /(^|\s)border-(?!\d|[xytblr]-?\d|dashed|solid|0)/.test(k) ? "" : "border-chiziq";
+  return <div className={cn("rounded-karta border", chiziq, fon, className)} {...p} />;
 }
 
-type BelgiRang = "kulrang" | "kok" | "yashil" | "sariq" | "qizil" | "qora" | "binafsha";
+type BelgiRang = "kulrang" | "kok" | "yashil" | "sariq" | "qizil" | "qora" | "binafsha" | "signal" | "chiziqli";
 const BELGI_RANG: Record<BelgiRang, string> = {
   kulrang: "bg-fon text-xira",
   kok: "bg-urgu-och text-urgu",
@@ -18,6 +22,8 @@ const BELGI_RANG: Record<BelgiRang, string> = {
   qizil: "bg-qizil-och text-qizil",
   qora: "bg-siyoh text-white",
   binafsha: "bg-binafsha-och text-binafsha",
+  signal: "bg-signal text-siyoh",
+  chiziqli: "border border-chiziq bg-sirt text-xira",
 };
 
 export function Belgi({
@@ -32,7 +38,7 @@ export function Belgi({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium",
+        "inline-flex items-center gap-1 whitespace-nowrap rounded-[3px] px-2 py-0.5 text-xs font-semibold",
         BELGI_RANG[rang],
         className,
       )}
@@ -62,17 +68,18 @@ export function HolatBelgisi({ holat, className }: { holat: string; className?: 
   );
 }
 
-type TugmaTur = "asosiy" | "ikkilamchi" | "oq" | "xavfli" | "yashil" | "shaffof";
+type TugmaTur = "asosiy" | "signal" | "ikkilamchi" | "oq" | "xavfli" | "yashil" | "shaffof";
 type TugmaOlcham = "sm" | "md" | "lg";
 export function tugma(tur: TugmaTur = "asosiy", olcham: TugmaOlcham = "md", qoshimcha?: string) {
   return cn(
-    "inline-flex items-center justify-center gap-2 rounded-full font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 select-none",
+    "inline-flex items-center justify-center gap-2 rounded-[4px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 select-none",
     olcham === "sm" && "h-9 px-3.5 text-sm",
     olcham === "md" && "h-11 px-5 text-sm",
     olcham === "lg" && "h-12 px-6 text-base",
-    tur === "asosiy" && "bg-siyoh text-white hover:bg-black/85",
-    tur === "ikkilamchi" && "border border-chiziq bg-sirt text-siyoh hover:bg-fon",
-    tur === "oq" && "bg-sirt text-siyoh hover:bg-white/80 shadow-karta",
+    tur === "asosiy" && "bg-siyoh text-white hover:bg-black",
+    tur === "signal" && "bg-signal text-siyoh hover:brightness-95",
+    tur === "ikkilamchi" && "border border-siyoh/80 bg-sirt text-siyoh hover:bg-siyoh hover:text-white",
+    tur === "oq" && "border border-chiziq bg-sirt text-siyoh hover:border-siyoh",
     tur === "xavfli" && "border border-qizil/20 bg-qizil-och text-qizil hover:bg-qizil/15",
     tur === "yashil" && "bg-yashil text-white hover:bg-yashil/90",
     tur === "shaffof" && "text-xira hover:bg-fon hover:text-siyoh",
@@ -88,7 +95,7 @@ export function Yulduzlar({ baho, olcham = 14, className }: { baho: number; olch
           key={i}
           width={olcham}
           height={olcham}
-          className={i <= Math.round(baho) ? "fill-amber-400 text-amber-400" : "fill-chiziq text-chiziq"}
+          className={i <= Math.round(baho) ? "fill-signal text-[#d9a900]" : "fill-chiziq text-chiziq"}
         />
       ))}
     </span>
@@ -100,7 +107,7 @@ export function Reyting({ ortacha, soni, className }: { ortacha: number | null; 
     return <span className={cn("text-xs text-xira", className)}>Hali sharh yo&apos;q</span>;
   return (
     <span className={cn("inline-flex items-center gap-1 text-sm", className)}>
-      <Star width={15} height={15} className="fill-amber-400 text-amber-400" />
+      <Star width={14} height={14} className="fill-signal text-[#d9a900]" />
       <span className="font-semibold">{ortacha.toFixed(1)}</span>
       <span className="text-xira">({soni})</span>
     </span>
@@ -119,7 +126,7 @@ export function BoshHolat({
   children?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-karta border border-dashed border-chiziq bg-sirt/60 px-6 py-12 text-center">
+    <div className="flex flex-col items-center justify-center rounded-karta border border-dashed border-xira-2 bg-sirt px-6 py-12 text-center">
       {belgi && <div className="mb-3 text-xira-2">{belgi}</div>}
       <p className="font-semibold">{sarlavha}</p>
       {matn && <p className="mt-1 max-w-sm text-sm text-xira">{matn}</p>}
@@ -141,7 +148,7 @@ export function BolimSarlavha({
 }) {
   return (
     <div className={cn("mb-3 flex items-center justify-between gap-3", className)}>
-      <h2 className="text-lg font-semibold tracking-tight">{children}</h2>
+      <h2 className="text-2xl leading-none">{children}</h2>
       {havola && (
         <Link href={havola} className="text-sm text-xira hover:text-siyoh">
           {havolaMatn} →
@@ -162,8 +169,8 @@ export function MalumotQator({ nom, children }: { nom: string; children: ReactNo
 
 /** O'lchamsiz asos: balandlik va enini alohida bering */
 export const inputAsos =
-  "rounded-xl border border-chiziq bg-sirt px-3.5 text-sm outline-none transition placeholder:text-xira-2 focus:border-siyoh/40 focus:ring-4 focus:ring-siyoh/5";
+  "rounded-[4px] border border-chiziq bg-sirt px-3.5 text-sm outline-none transition placeholder:text-xira-2 focus:border-siyoh/40 focus:ring-4 focus:ring-siyoh/5";
 export const inputKlass = `${inputAsos} h-11 w-full`;
 export const textareaKlass =
-  "w-full rounded-xl border border-chiziq bg-sirt px-3.5 py-2.5 text-sm outline-none transition placeholder:text-xira-2 focus:border-siyoh/40 focus:ring-4 focus:ring-siyoh/5";
+  "w-full rounded-[4px] border border-chiziq bg-sirt px-3.5 py-2.5 text-sm outline-none transition placeholder:text-xira-2 focus:border-siyoh/40 focus:ring-4 focus:ring-siyoh/5";
 export const labelKlass = "mb-1.5 block text-sm font-medium";

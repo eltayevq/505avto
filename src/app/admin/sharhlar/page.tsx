@@ -54,7 +54,7 @@ export default async function AdminSharhlar({ searchParams }: { searchParams: Pr
               <SharhAmallari id={s.id} korinadi={s.korinadi} />
             </div>
             <p className="mt-2 text-sm">{s.matn}</p>
-            {s.hamkorJavobi && <p className="mt-2 rounded-xl bg-fon p-3 text-sm"><span className="text-xira">Joy javobi: </span>{s.hamkorJavobi}</p>}
+            {s.hamkorJavobi && <p className="mt-2 rounded-[4px] bg-fon p-3 text-sm"><span className="text-xira">Joy javobi: </span>{s.hamkorJavobi}</p>}
           </Karta>
         ))}
         {!sharhlar.length && <p className="py-10 text-center text-sm text-xira">Sharh topilmadi</p>}

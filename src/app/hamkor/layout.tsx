@@ -19,7 +19,7 @@ export default async function HamkorLayout({ children }: { children: React.React
     return (
       <div className="mx-auto max-w-md px-4 py-20">
         <Karta className="p-6 text-center">
-          <span className="mx-auto grid size-12 place-items-center rounded-full bg-fon">
+          <span className="mx-auto grid size-12 place-items-center rounded-[4px] bg-fon">
             <Store size={22} />
           </span>
           <h1 className="mt-4 text-xl font-semibold">Hamkor paneli</h1>
@@ -37,21 +37,21 @@ export default async function HamkorLayout({ children }: { children: React.React
 
   return (
     <div className="min-h-dvh pb-16">
-      <header className="border-b border-chiziq bg-sirt">
+      <header className="bg-asfalt text-white">
         <div className="mx-auto max-w-6xl px-4">
           <div className="flex flex-wrap items-center justify-between gap-3 py-4">
             <div className="flex items-center gap-3">
-              <Logo href="/hamkor" />
-              <span className="h-6 w-px bg-chiziq" />
+              <Logo href="/hamkor" och />
+              <span className="h-6 w-px bg-white/20" />
               <div>
-                <p className="text-xs text-xira">Hamkor paneli · {TUR_NOMI[joy.tur as Tur]}</p>
+                <p className="text-xs text-white/60">Hamkor paneli · {TUR_NOMI[joy.tur as Tur]}</p>
                 <p className="font-semibold leading-tight">{joy.nom}</p>
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <Belgi rang="kok">{DARAJA_NOMI[joy.bronDarajasi as Daraja]}</Belgi>
+              <Belgi rang="signal">{DARAJA_NOMI[joy.bronDarajasi as Daraja]}</Belgi>
               {!joy.faol && <Belgi rang="qizil">Saytda ko&apos;rinmaydi</Belgi>}
-              <Link href={`/joylar/${joy.slug}`} className={tugma("ikkilamchi", "sm")}>
+              <Link href={`/joylar/${joy.slug}`} className={tugma("signal", "sm")}>
                 <ExternalLink size={14} /> Saytda
               </Link>
             </div>

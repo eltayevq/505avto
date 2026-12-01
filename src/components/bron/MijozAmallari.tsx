@@ -41,7 +41,7 @@ export function BekorQilish({ kod }: { kod: string }) {
       </button>
     );
   return (
-    <div className="w-full space-y-2 rounded-2xl border border-chiziq p-3">
+    <div className="w-full space-y-2 rounded-[4px] border border-chiziq p-3">
       <p className="text-sm font-medium">Bronni bekor qilasizmi?</p>
       <textarea
         value={sabab}

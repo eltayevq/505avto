@@ -69,11 +69,11 @@ export default async function BronSahifasi({ params, searchParams }: Props) {
       </div>
 
       {sp.yangi && (
-        <div className="mt-4 flex items-center gap-3 rounded-karta bg-yashil-och p-4 text-yashil">
+        <div className="mt-4 flex items-center gap-3 rounded-karta bg-signal p-4 text-siyoh">
           <PartyPopper size={22} className="shrink-0" />
           <div className="text-sm">
             <p className="font-semibold">{bron.darhol ? "Vaqt band qilindi!" : "So'rov yuborildi!"}</p>
-            <p className="text-yashil/80">
+            <p className="text-siyoh/80">
               Bron kodini saqlab qo&apos;ying: <b>{bron.kod}</b>. Bronlaringiz «Bronlarim» bo&apos;limida turadi.
             </p>
           </div>
@@ -87,7 +87,7 @@ export default async function BronSahifasi({ params, searchParams }: Props) {
           <div className="min-w-0 flex-1">
             <p className="text-xs text-xira">Bron kodi</p>
             <div className="flex items-center gap-1">
-              <p className="whitespace-nowrap text-lg font-semibold tracking-wide">{bron.kod}</p>
+              <p className="raqam whitespace-nowrap rounded-[4px] border-2 border-siyoh bg-sirt px-2.5 py-0.5 text-xl">{bron.kod}</p>
               <NusxaTugmasi matn={bron.kod} />
             </div>
           </div>
@@ -181,8 +181,8 @@ export default async function BronSahifasi({ params, searchParams }: Props) {
           </Karta>
         )}
         {holat === "TASDIQLANDI" && (
-          <Karta className="flex items-center gap-4 bg-siyoh p-5 text-white">
-            <CalendarClock size={28} className="shrink-0 text-white/70" />
+          <Karta className="flex items-center gap-4 border-siyoh bg-asfalt p-5 text-white">
+            <CalendarClock size={28} className="shrink-0 text-signal" />
             <div className="flex-1">
               <p className="text-sm text-white/70">Sizni kutishadi</p>
               <p className="text-lg font-semibold">
@@ -250,11 +250,11 @@ export default async function BronSahifasi({ params, searchParams }: Props) {
         </div>
 
         {/* Tafsilotlar */}
-        <Karta className="bg-urgu-och/50 p-1.5">
+        <Karta className="bg-fon p-1.5">
           <p className="flex items-center gap-2 px-3.5 py-2.5 text-sm text-xira">
             <MapPin size={15} /> Bron ma&apos;lumotlari
           </p>
-          <div className="divide-y divide-chiziq rounded-2xl bg-sirt px-4">
+          <div className="divide-y divide-chiziq rounded-[4px] border border-chiziq bg-sirt px-4">
             <MalumotQator nom="Joy">
               <Link href={`/joylar/${bron.joy.slug}`} className="underline-offset-2 hover:underline">
                 {bron.joy.nom}

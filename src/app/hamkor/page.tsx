@@ -7,7 +7,7 @@ import { reytinglar } from "@/lib/sorovlar/joylar";
 import { BolimSarlavha, BoshHolat, Karta } from "@/components/ui";
 import { HamkorBronKartasi } from "@/components/hamkor/HamkorBronKartasi";
 import { AvtoYangilash } from "@/components/bron/kichik";
-import { salomlashuv, sanaMatn, sanaQosh, toshkentHozir } from "@/lib/vaqt";
+import { sanaMatn, sanaQosh, toshkentHozir } from "@/lib/vaqt";
 import { SOROV_JAVOB_DAQIQA } from "@/config/brand";
 
 export default async function HamkorBoshPanel() {
@@ -44,7 +44,7 @@ export default async function HamkorBoshPanel() {
       <AvtoYangilash soniya={20} />
       <div>
         <p className="text-sm text-xira">{sanaMatn(hozir.sana)}</p>
-        <h1 className="text-3xl font-semibold tracking-tight">{salomlashuv(hozir.daqiqa)}!</h1>
+        <h1 className="text-4xl">Bugungi navbat</h1>
       </div>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">

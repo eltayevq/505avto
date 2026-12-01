@@ -23,7 +23,7 @@ export default async function MeningBronlarim({ searchParams }: { searchParams: 
         <h1 className="text-3xl font-semibold tracking-tight">Bronlarim</h1>
         <Karta className="mt-6 p-5">
           <div className="mb-4 flex items-center gap-3">
-            <span className="grid size-10 place-items-center rounded-full bg-fon">
+            <span className="grid size-10 place-items-center rounded-[4px] bg-fon">
               <Phone size={18} />
             </span>
             <div>
@@ -59,7 +59,7 @@ export default async function MeningBronlarim({ searchParams }: { searchParams: 
         </form>
       </div>
 
-      <div className="mt-5 inline-flex rounded-full bg-sirt p-1 shadow-karta">
+      <div className="mt-5 inline-flex rounded-[4px] bg-sirt p-1 shadow-karta">
         {[
           { k: "faol", nom: `Faol (${faol.length})` },
           { k: "otgan", nom: `Tarix (${otgan.length})` },
@@ -68,7 +68,7 @@ export default async function MeningBronlarim({ searchParams }: { searchParams: 
             key={t.k}
             href={`/mening-bronlarim?tab=${t.k}`}
             className={cn(
-              "rounded-full px-5 py-2 text-sm font-medium transition",
+              "rounded-[4px] px-5 py-2 text-sm font-medium transition",
               tanlangan === t.k ? "bg-siyoh text-white" : "text-xira hover:text-siyoh",
             )}
           >

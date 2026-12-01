@@ -147,3 +147,26 @@ export async function ortachaJavobDaqiqa(joyId?: string, kundan = 30) {
   const jami = r.reduce((s, b) => s + (b.javobBerilgan!.getTime() - b.yaratilgan.getTime()), 0);
   return Math.round(jami / r.length / 60000);
 }
+
+/** Bosh sahifa tablosi: darhol tasdiqlanadigan joylarning eng yaqin bo'sh vaqti */
+export async function keyingiBoshVaqtlar(limit = 6) {
+  const joylar = await db.joy.findMany({
+    where: { faol: true, bronDarajasi: { in: ["AJRATILGAN", "TOLIQ"] } },
+    include: { xizmatlar: { where: { faol: true }, orderBy: { tartib: "asc" } } },
+  });
+  const bugun = toshkentHozir().sana;
+  const natija: { slug: string; nom: string; tuman: string; xizmat: string; sana: string; vaqt: string; qoldi?: number }[] = [];
+  for (const j of joylar) {
+    const x = j.xizmatlar[0];
+    if (!x) continue;
+    for (let i = 0; i < 3; i++) {
+      const sana = sanaQosh(bugun, i);
+      const v = (await boshVaqtlarniHisobla(j.id, x.id, sana)).find((y) => y.bosh);
+      if (v) {
+        natija.push({ slug: j.slug, nom: j.nom, tuman: j.tuman, xizmat: x.nom, sana, vaqt: v.vaqt, qoldi: v.qoldi });
+        break;
+      }
+    }
+  }
+  return natija.sort((a, b) => (a.sana + a.vaqt).localeCompare(b.sana + b.vaqt)).slice(0, limit);
+}

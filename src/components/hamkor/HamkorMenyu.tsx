@@ -24,7 +24,7 @@ export function HamkorMenyu() {
             href={b.href}
             className={cn(
               "inline-flex shrink-0 items-center gap-2 border-b-2 px-3 pb-3 pt-1 text-sm font-medium transition",
-              faol ? "border-siyoh text-siyoh" : "border-transparent text-xira hover:text-siyoh",
+              faol ? "border-signal text-white" : "border-transparent text-white/60 hover:text-white",
             )}
           >
             <b.belgi size={16} /> {b.nom}
