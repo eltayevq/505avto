@@ -44,3 +44,5 @@ next-env.d.ts
 prisma/dev.db*
 demo/dist/
 demo/stil.css
+demo/sayt/logo-sayt.zip
+demo/sayt/.eksport/

@@ -80,10 +80,13 @@ try {
   /* fetch zaxira yo'li ishlaydi */
 }
 
-// GET formalar (qidiruv) sahifadan chiqib ketmasin: hash marshrutga aylantiramiz
+// GET formalar (qidiruv) sahifadan chiqib ketmasin: hash marshrutga aylantiramiz.
+// Ko'tarilish bosqichida tinglanadi, shunda React amallari bilan yuboriladigan formalar o'tkazib yuboriladi.
 document.addEventListener(
   "submit",
   (e) => {
+    // React onSubmit (ilova ildizida) avval ishlaydi; u to'xtatgan formalarga tegmaymiz
+    if (e.defaultPrevented) return;
     const f = e.target as HTMLFormElement;
     const action = f.getAttribute("action");
     if (action && action.startsWith("javascript:")) return;
@@ -96,7 +99,7 @@ document.addEventListener(
     const yol = action || ajrat(joriyManzil()).yol;
     navigate(`${yol}${p.size ? `?${p}` : ""}`);
   },
-  true,
+  false,
 );
 
 const SARLAVHALAR: [RegExp, string][] = [
