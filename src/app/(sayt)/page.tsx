@@ -3,6 +3,7 @@ import { ArrowUpRight, ChevronRight, Search } from "lucide-react";
 import { BolimSarlavha } from "@/components/ui";
 import { JoyKartasi } from "@/components/sayt/JoyKartasi";
 import { TurBelgisi } from "@/components/sayt/TurBelgisi";
+import { TekshirilganBelgi } from "@/components/sayt/TekshirilganBelgi";
 import { joylarRoyxati, joylarSoni } from "@/lib/sorovlar/joylar";
 import { keyingiBoshVaqtlar, mijozBronlari } from "@/lib/sorovlar/bronlar";
 import { joriyFoydalanuvchi } from "@/lib/testRejim";
@@ -85,7 +86,10 @@ export default async function BoshSahifa() {
               <Link key={v.slug} href={`/joylar/${v.slug}#bron`} className="flex items-center gap-4 py-4">
                 <span className="w-12 shrink-0 text-[15px] tabular-nums">{v.vaqt}</span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate font-medium">{v.nom}</span>
+                  <span className="flex min-w-0 items-center gap-1">
+                    <span className="truncate font-medium">{v.nom}</span>
+                    {v.tekshirilgan && <TekshirilganBelgi olcham={16} />}
+                  </span>
                   <span className="block truncate text-sm text-xira">
                     {v.xizmat} · {v.tuman}
                   </span>

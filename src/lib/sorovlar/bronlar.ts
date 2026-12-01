@@ -155,7 +155,7 @@ export async function keyingiBoshVaqtlar(limit = 6) {
     include: { xizmatlar: { where: { faol: true }, orderBy: { tartib: "asc" } } },
   });
   const bugun = toshkentHozir().sana;
-  const natija: { slug: string; nom: string; tuman: string; xizmat: string; sana: string; vaqt: string; qoldi?: number }[] = [];
+  const natija: { slug: string; nom: string; tuman: string; xizmat: string; sana: string; vaqt: string; qoldi?: number; tekshirilgan: boolean }[] = [];
   for (const j of joylar) {
     const x = j.xizmatlar[0];
     if (!x) continue;
@@ -163,7 +163,7 @@ export async function keyingiBoshVaqtlar(limit = 6) {
       const sana = sanaQosh(bugun, i);
       const v = (await boshVaqtlarniHisobla(j.id, x.id, sana)).find((y) => y.bosh);
       if (v) {
-        natija.push({ slug: j.slug, nom: j.nom, tuman: j.tuman, xizmat: x.nom, sana, vaqt: v.vaqt, qoldi: v.qoldi });
+        natija.push({ slug: j.slug, nom: j.nom, tuman: j.tuman, xizmat: x.nom, sana, vaqt: v.vaqt, qoldi: v.qoldi, tekshirilgan: j.tekshirilgan });
         break;
       }
     }

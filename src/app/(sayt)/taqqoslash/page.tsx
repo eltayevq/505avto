@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Check, Minus, Scale, ShieldCheck, Trophy } from "lucide-react";
+import { Check, Minus, Scale, Trophy } from "lucide-react";
+import { TekshirilganBelgi } from "@/components/sayt/TekshirilganBelgi";
 import { Belgi, BoshHolat, Karta, Reyting, tugma } from "@/components/ui";
 import { TurBelgisi } from "@/components/sayt/TurBelgisi";
 import { DarajaBelgisi } from "@/components/sayt/DarajaBelgisi";
@@ -42,8 +43,8 @@ export default async function TaqqoslashSahifasi({ searchParams }: { searchParam
       nom: "Tekshirilgan",
       qiymat: (x) =>
         x.tekshirilgan ? (
-          <span className="inline-flex items-center gap-1 text-urgu">
-            <ShieldCheck size={15} /> Ha
+          <span className="inline-flex items-center gap-1.5">
+            <TekshirilganBelgi /> Ha
           </span>
         ) : (
           <span className="inline-flex items-center gap-1 text-xira">

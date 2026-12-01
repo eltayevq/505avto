@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowLeft, Navigation, Phone, Star } from "lucide-react";
 import { BolimSarlavha, Karta, tugma } from "@/components/ui";
 import { TaqqoslashTugmasi } from "@/components/sayt/TaqqoslashTugmasi";
+import { TekshirilganBelgi } from "@/components/sayt/TekshirilganBelgi";
 import { BronFormasi } from "@/components/bron/BronFormasi";
 import { joyBatafsil } from "../sorovlar";
 import { useFoydalanuvchi } from "../foydalanuvchi";
@@ -38,6 +39,7 @@ export function JoySahifasi({ slug, sp }: { slug: string; sp: Record<string, str
             <div className="flex items-start justify-between gap-4">
               <h1 className="text-[34px] font-medium leading-[1.05] tracking-tight md:text-5xl">
                 {joy.nom}
+                {joy.tekshirilgan && <TekshirilganBelgi olcham={30} className="ml-2" />}
                 <br />
                 <span className="text-xira">
                   {TUR_NOMI[joy.tur].toLowerCase()}, {joy.tuman}
@@ -65,7 +67,16 @@ export function JoySahifasi({ slug, sp }: { slug: string; sp: Record<string, str
                   y: hozirOchiq ? "hozir ochiq" : "hozir yopiq",
                   q: bugungi ? `${bugungi.ochilish} – ${bugungi.yopilish}` : "dam olish kuni",
                 },
-                { y: "tekshiruv", q: joy.tekshirilgan ? "tekshirilgan" : "tekshirilmagan" },
+                {
+                  y: "tekshiruv",
+                  q: joy.tekshirilgan ? (
+                    <span className="inline-flex items-center gap-1.5">
+                      <TekshirilganBelgi /> tekshirilgan
+                    </span>
+                  ) : (
+                    "tekshirilmagan"
+                  ),
+                },
               ].map((x, i) => (
                 <div key={x.y} className={cn("min-w-0 px-4 first:pl-0", i % 2 === 1 && "border-l border-chiziq", i >= 2 && "md:border-l md:border-chiziq", i === 2 && "max-md:pl-0")}>
                   <p className="text-sm text-xira">{x.y}</p>

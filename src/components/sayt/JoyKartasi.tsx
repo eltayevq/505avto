@@ -5,6 +5,7 @@ import { TUR_NOMI } from "@/lib/matnlar";
 import type { JoyKartaT } from "@/lib/sorovlar/joylar";
 import { cn } from "@/lib/cn";
 import { TaqqoslashTugmasi } from "./TaqqoslashTugmasi";
+import { TekshirilganBelgi } from "./TekshirilganBelgi";
 
 /** Joy kartasi: nom, so'ng uch ustunda asosiy ko'rsatkichlar (yorliq + qiymat) */
 export function JoyKartasi({ joy, className }: { joy: JoyKartaT; className?: string }) {
@@ -14,10 +15,12 @@ export function JoyKartasi({ joy, className }: { joy: JoyKartaT; className?: str
       <Link href={`/joylar/${joy.slug}`} className="absolute inset-0 z-0 rounded-karta" aria-label={joy.nom} />
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="truncate text-[17px] font-medium">{joy.nom}</h3>
+          <h3 className="flex min-w-0 items-center gap-1.5 text-[17px] font-medium">
+            <span className="truncate">{joy.nom}</span>
+            {joy.tekshirilgan && <TekshirilganBelgi />}
+          </h3>
           <p className="mt-0.5 truncate text-sm text-xira">
             {TUR_NOMI[joy.tur]} · {joy.tuman}
-            {joy.tekshirilgan && " · tekshirilgan"}
           </p>
         </div>
         <TaqqoslashTugmasi slug={joy.slug} />

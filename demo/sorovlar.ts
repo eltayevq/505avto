@@ -374,7 +374,7 @@ export function joyKunlikStatistika(joyId: string, kun: number) {
 
 export function keyingiBoshVaqtlar(limit = 6) {
   const bugun = toshkentHozir().sana;
-  const natija: { slug: string; nom: string; tuman: string; xizmat: string; sana: string; vaqt: string; qoldi?: number }[] = [];
+  const natija: { slug: string; nom: string; tuman: string; xizmat: string; sana: string; vaqt: string; qoldi?: number; tekshirilgan: boolean }[] = [];
   for (const j of ombor().joylar) {
     if (!j.faol || j.bronDarajasi === "SOROV") continue;
     const x = j.xizmatlar.filter((y) => y.faol).sort((a, b) => a.tartib - b.tartib)[0];
@@ -383,7 +383,7 @@ export function keyingiBoshVaqtlar(limit = 6) {
       const sana = sanaQosh(bugun, i);
       const v = boshVaqtlarniHisobla(j.id, x.id, sana).find((y) => y.bosh);
       if (v) {
-        natija.push({ slug: j.slug, nom: j.nom, tuman: j.tuman, xizmat: x.nom, sana, vaqt: v.vaqt, qoldi: v.qoldi });
+        natija.push({ slug: j.slug, nom: j.nom, tuman: j.tuman, xizmat: x.nom, sana, vaqt: v.vaqt, qoldi: v.qoldi, tekshirilgan: j.tekshirilgan });
         break;
       }
     }
