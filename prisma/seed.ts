@@ -420,6 +420,17 @@ function joyYarat(k: JoyK, hozir: Date) {
   });
 }
 
+async function yuqoriBaholanganQil(sluglar: string[]) {
+  for (const slug of sluglar) {
+    const joy = await db.joy.findUnique({ where: { slug } });
+    if (!joy) continue;
+    await db.sharh.updateMany({
+      where: { joyId: joy.id, baho: { lt: 4 } },
+      data: { baho: 5, matn: "Juda yaxshi xizmat, vaqtida qabul qilishdi. Tavsiya qilaman." },
+    });
+  }
+}
+
 async function main() {
   console.log("Baza tozalanmoqda...");
   await db.tashrif.deleteMany();
@@ -634,6 +645,9 @@ async function main() {
     }
   }
   console.log(`${bronSoni} ta bron, ${sharhSoni} ta sharh yaratildi`);
+
+  // Bir nechta joy mijozlar eng yuqori baholagan bo'lsin (4.7+): past baholar 5 ga ko'tariladi
+  await yuqoriBaholanganQil(["usta-bahodir-servis", "aqua-car-wash", "polish-master"]);
 
   // ---- Tashriflar (30 kun) ----
   const korinadigan = faolJoylar.map((j) => j.joy);

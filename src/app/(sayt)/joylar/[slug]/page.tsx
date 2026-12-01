@@ -13,6 +13,7 @@ import { HAFTA_KUNLARI, TUR_NOMI } from "@/lib/matnlar";
 import { haftaKuni, qanchaOldin, toshkentHozir, vaqtDaqiqa } from "@/lib/vaqt";
 import { BRON_OLDINGA_KUN } from "@/config/brand";
 import { cn } from "@/lib/cn";
+import { reytingRangi } from "@/lib/reyting";
 
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<Record<string, string | undefined>> };
 
@@ -62,8 +63,8 @@ export default async function JoySahifasi({ params, searchParams }: Props) {
                 {
                   y: "reyting",
                   q: joy.reyting.soni ? (
-                    <span className="inline-flex items-center gap-1">
-                      {joy.reyting.ortacha?.toFixed(1)} <Star size={14} className="fill-siyoh" />
+                    <span className={cn("inline-flex items-center gap-1", reytingRangi(joy.reyting.ortacha).raqam)}>
+                      {joy.reyting.ortacha?.toFixed(1)} <Star size={14} className={reytingRangi(joy.reyting.ortacha).yulduz} />
                       <span className="text-xira">({joy.reyting.soni})</span>
                     </span>
                   ) : (
@@ -196,8 +197,8 @@ export default async function JoySahifasi({ params, searchParams }: Props) {
             <p className="text-sm text-xira">sharhlar</p>
             <div className="mt-0.5 flex items-center justify-between">
               <p className="text-[17px]">umumiy reyting</p>
-              <p className="inline-flex items-center gap-1 text-[17px]">
-                {joy.reyting.soni ? joy.reyting.ortacha?.toFixed(1) : "—"} <Star size={15} className="fill-siyoh" />
+              <p className={cn("inline-flex items-center gap-1 text-[17px]", reytingRangi(joy.reyting.ortacha).raqam)}>
+                {joy.reyting.soni ? joy.reyting.ortacha?.toFixed(1) : "—"} <Star size={15} className={reytingRangi(joy.reyting.ortacha).yulduz} />
               </p>
             </div>
             {joy.sharhlar.length === 0 ? (

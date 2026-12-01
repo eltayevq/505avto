@@ -4,6 +4,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import type { Holat } from "@/lib/turlar";
 import { HOLAT_NOMI } from "@/lib/matnlar";
+import { reytingRangi } from "@/lib/reyting";
 
 export function Karta({ className, ...p }: ComponentProps<"div">) {
   // Tashqaridan fon berilsa standart oq fonni qo'shmaymiz (CSS tartibi ziddiyati bo'lmasin)
@@ -116,8 +117,8 @@ export function Reyting({ ortacha, soni, className }: { ortacha: number | null; 
     return <span className={cn("text-xs text-xira", className)}>Hali sharh yo&apos;q</span>;
   return (
     <span className={cn("inline-flex items-center gap-1 text-sm", className)}>
-      <Star width={14} height={14} className="fill-siyoh text-siyoh" />
-      <span className="font-semibold">{ortacha.toFixed(1)}</span>
+      <Star width={14} height={14} className={reytingRangi(ortacha).yulduz} />
+      <span className={cn("font-semibold", reytingRangi(ortacha).raqam)}>{ortacha.toFixed(1)}</span>
       <span className="text-xira">({soni})</span>
     </span>
   );

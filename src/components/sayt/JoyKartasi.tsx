@@ -4,6 +4,7 @@ import { narx } from "@/lib/format";
 import { TUR_NOMI } from "@/lib/matnlar";
 import type { JoyKartaT } from "@/lib/sorovlar/joylar";
 import { cn } from "@/lib/cn";
+import { reytingRangi } from "@/lib/reyting";
 import { TaqqoslashTugmasi } from "./TaqqoslashTugmasi";
 import { TekshirilganBelgi } from "./TekshirilganBelgi";
 
@@ -29,10 +30,10 @@ export function JoyKartasi({ joy, className }: { joy: JoyKartaT; className?: str
       <div className="mt-5 grid grid-cols-3 text-sm">
         <div className="min-w-0 pr-3">
           <p className="text-xira">reyting</p>
-          <p className="mt-0.5 flex items-center gap-1">
+          <p className={cn("mt-0.5 flex items-center gap-1", reytingRangi(joy.reyting.ortacha).raqam)}>
             {joy.reyting.soni ? (
               <>
-                {joy.reyting.ortacha?.toFixed(1)} <Star size={12} className="fill-siyoh" />
+                {joy.reyting.ortacha?.toFixed(1)} <Star size={12} className={reytingRangi(joy.reyting.ortacha).yulduz} />
               </>
             ) : (
               "—"
