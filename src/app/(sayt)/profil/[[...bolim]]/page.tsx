@@ -9,7 +9,8 @@ import { joriyFoydalanuvchi } from "@/lib/testRejim";
 
 export const metadata: Metadata = { title: "Profil" };
 
-export default async function Profil() {
+export default async function Profil({ params }: { params: Promise<{ bolim?: string[] }> }) {
+  const bolim = (await params).bolim?.[0];
   const f = await joriyFoydalanuvchi();
   if (!f.mijozTelefon) {
     return (
@@ -22,7 +23,7 @@ export default async function Profil() {
             </span>
             <p className="text-sm text-xira">Bron qilganda yozgan telefon raqamingizni kiriting</p>
           </div>
-          <TelefonFormasi qayerga="/profil" />
+          <TelefonFormasi qayerga={bolim ? `/profil/${bolim}` : "/profil"} />
           <p className="mt-3 text-center text-xs text-xira">Test uchun: +998 90 000 00 01</p>
         </Karta>
       </div>
@@ -31,6 +32,7 @@ export default async function Profil() {
   const [profil, bronlar] = await Promise.all([profilOl(f.mijozTelefon), mijozBronlari(f.mijozTelefon)]);
   return (
     <ProfilSahifasi
+      bolim={bolim}
       profil={profil}
       bronlar={bronlar.map((b) => ({ kod: b.kod, sana: b.sana, vaqt: b.vaqt, holat: b.holat, joyNomi: b.joy.nom, xizmat: b.xizmat.nom }))}
       statistika={{

@@ -161,7 +161,7 @@ function Sahifa({ url }: { url: string }) {
     qism[0] === "bron" ? <BronSahifasi kod={qism[1]} sp={q} /> :
     qism[0] === "mening-bronlarim" ? <MeningBronlarim tab={q.tab} /> :
     qism[0] === "taqqoslash" ? <TaqqoslashSahifasi j={q.j} /> :
-    qism[0] === "profil" ? <Profil /> : <Topilmadi />;
+    qism[0] === "profil" ? <Profil bolim={qism[1]} /> : <Topilmadi />;
   return <Sayt>{ichki}</Sayt>;
 }
 

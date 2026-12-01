@@ -6,7 +6,7 @@ import { mijozBronlari, profilOl } from "../sorovlar";
 import { useFoydalanuvchi } from "../foydalanuvchi";
 import { useOmbor } from "../store";
 
-export function Profil() {
+export function Profil({ bolim }: { bolim?: string }) {
   useOmbor();
   const f = useFoydalanuvchi();
   if (!f.mijozTelefon) {
@@ -20,7 +20,7 @@ export function Profil() {
             </span>
             <p className="text-sm text-xira">Bron qilganda yozgan telefon raqamingizni kiriting</p>
           </div>
-          <TelefonFormasi qayerga="/profil" />
+          <TelefonFormasi qayerga={bolim ? `/profil/${bolim}` : "/profil"} />
           <p className="mt-3 text-center text-xs text-xira">Test uchun: +998 90 000 00 01</p>
         </Karta>
       </div>
@@ -30,6 +30,7 @@ export function Profil() {
   const bronlar = mijozBronlari(f.mijozTelefon);
   return (
     <ProfilSahifasi
+      bolim={bolim}
       profil={profil}
       bronlar={bronlar.map((b) => ({ kod: b.kod, sana: b.sana, vaqt: b.vaqt, holat: b.holat, joyNomi: b.joy.nom, xizmat: b.xizmat.nom }))}
       statistika={{

@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import Link from "next/link";
-import { Check, ChevronRight, CreditCard, Loader2, LogOut, Pencil, Plus, Trash2 } from "lucide-react";
+import { Bell, CalendarCheck2, Car, Check, ChevronLeft, ChevronRight, CreditCard, Globe, IdCard, LifeBuoy, Loader2, LogOut, Plus, Sparkles, Trash2 } from "lucide-react";
 import {
   bildirishnomaSaqla,
   ismniSaqla,
@@ -41,30 +41,130 @@ function useAmal() {
   return { kutish, xato, bajar };
 }
 
-function Bolim({ nom, izoh, children }: { nom: string; izoh?: string; children: React.ReactNode }) {
+/** Bo'lim ichidagi tushuntirish va mazmun (sarlavha sahifaning o'zida) */
+function Bolim({ izoh, children }: { nom?: string; izoh?: string; children: React.ReactNode }) {
   return (
-    <section className="border-t border-chiziq pt-6">
-      <p className="text-sm text-xira">{nom}</p>
-      {izoh && <p className="mt-0.5 text-sm text-xira-2">{izoh}</p>}
-      <div className="mt-3">{children}</div>
+    <section>
+      {izoh && <p className="mb-4 text-sm text-xira">{izoh}</p>}
+      {children}
     </section>
   );
 }
+
+export const PROFIL_BOLIMLARI = [
+  { k: "shaxsiy", nom: "Shaxsiy ma'lumotlar", belgi: IdCard },
+  { k: "bronlar", nom: "Bronlarim", belgi: CalendarCheck2 },
+  { k: "mashinalar", nom: "Mashinalarim", belgi: Car },
+  { k: "karta", nom: "Asosiy karta", belgi: CreditCard },
+  { k: "obuna", nom: "Obuna", belgi: Sparkles },
+  { k: "bildirishnomalar", nom: "Bildirishnomalar", belgi: Bell },
+  { k: "til", nom: "Til", belgi: Globe },
+  { k: "yordam", nom: "Yordam", belgi: LifeBuoy },
+] as const;
 
 export function ProfilSahifasi({
   profil,
   bronlar,
   statistika,
+  bolim,
 }: {
   profil: ProfilT;
   bronlar: ProfilBronT[];
   statistika: { jami: number; yakunlangan: number; sharhlar: number };
+  bolim?: string;
 }) {
-  return (
-    <div className="mx-auto max-w-2xl px-4 pt-6 md:pt-10">
-      <Sarlavha profil={profil} />
+  const b = PROFIL_BOLIMLARI.find((x) => x.k === bolim);
+  if (!b) return <ProfilMenyu profil={profil} bronlar={bronlar} />;
 
-      <div className="mt-8 grid grid-cols-3 text-sm">
+  const asosiy = profil.kartalar.find((k) => k.asosiy);
+  return (
+    <div className="mx-auto max-w-xl px-4 pt-4 md:pt-8">
+      <Link href="/profil" aria-label="Profilga qaytish" className="-ml-2 grid size-10 place-items-center rounded-full hover:bg-sirt">
+        <ChevronLeft size={24} />
+      </Link>
+      <h1 className="mb-6 mt-4 text-[32px] font-medium leading-tight tracking-tight">{b.nom}</h1>
+      {b.k === "shaxsiy" && <Shaxsiy profil={profil} statistika={statistika} />}
+      {b.k === "bronlar" && <BronlarTarixi bronlar={bronlar} />}
+      {b.k === "mashinalar" && <Mashinalar profil={profil} />}
+      {b.k === "karta" && <Kartalar profil={profil} key={asosiy?.id ?? "yoq"} />}
+      {b.k === "obuna" && <Obuna profil={profil} />}
+      {b.k === "bildirishnomalar" && <Bildirishnomalar boshlangich={profil.bildirishnomalar} />}
+      {b.k === "til" && <Til />}
+      {b.k === "yordam" && <Yordam />}
+    </div>
+  );
+}
+
+/** Profil bosh sahifasi: ism va qisqa bo'limlar ro'yxati */
+function ProfilMenyu({ profil, bronlar }: { profil: ProfilT; bronlar: ProfilBronT[] }) {
+  const asosiy = profil.kartalar.find((k) => k.asosiy);
+  const faol = bronlar.filter((b) => ["KUTILMOQDA", "VAQT_TAKLIF_QILINDI", "TASDIQLANDI", "JARAYONDA"].includes(b.holat)).length;
+  const qiymat: Record<string, string> = {
+    shaxsiy: "",
+    bronlar: faol ? `${faol} ta faol` : `${bronlar.length} ta`,
+    mashinalar: profil.mashinalar.length ? `${profil.mashinalar.length} ta` : "",
+    karta: asosiy ? `•••• ${asosiy.oxirgi4}` : "ulanmagan",
+    obuna: profil.obuna === "PLUS" ? "Plus" : "Oddiy",
+    bildirishnomalar: "",
+    til: "O'zbekcha",
+    yordam: "",
+  };
+  return (
+    <div className="mx-auto max-w-xl px-4 pt-4 md:pt-8">
+      <div className="flex justify-end">
+        <form action={mijozTelefoniniUnut}>
+          <button aria-label="Chiqish" title="Chiqish" className="-mr-2 grid size-10 place-items-center rounded-full hover:bg-sirt">
+            <LogOut size={22} />
+          </button>
+        </form>
+      </div>
+      <h1 className="mt-4 text-[34px] font-medium leading-[1.05] tracking-tight">
+        {profil.ism || "Ism kiritilmagan"}
+        <br />
+        <span className="text-xira">{profil.telefon}</span>
+      </h1>
+
+      <nav className="mt-10" aria-label="Profil bo'limlari">
+        {PROFIL_BOLIMLARI.map((b, i) => (
+          <Link
+            key={b.k}
+            href={`/profil/${b.k}`}
+            className={cn("flex items-center gap-4 py-4 transition hover:opacity-70", (i === 5 || i === 7) && "mt-6")}
+          >
+            <b.belgi size={24} strokeWidth={1.6} className="shrink-0" />
+            <span className="min-w-0 flex-1 text-[17px]">{b.nom}</span>
+            {qiymat[b.k] && <span className="shrink-0 text-[15px] text-xira">{qiymat[b.k]}</span>}
+            <ChevronRight size={20} className="shrink-0 text-xira-2" />
+          </Link>
+        ))}
+      </nav>
+    </div>
+  );
+}
+
+function Shaxsiy({ profil, statistika }: { profil: ProfilT; statistika: { jami: number; yakunlangan: number; sharhlar: number } }) {
+  const [ism, setIsm] = useState(profil.ism);
+  const { kutish, xato, bajar } = useAmal();
+  const [saqlandi, setSaqlandi] = useState(false);
+  return (
+    <div className="space-y-6">
+      <label className="block">
+        <span className="mb-1.5 block text-sm text-xira">ism</span>
+        <div className="flex gap-2">
+          <input value={ism} onChange={(e) => (setIsm(e.target.value), setSaqlandi(false))} placeholder="Ismingiz" className={inputKlass} />
+          <button disabled={kutish || ism === profil.ism} onClick={() => bajar(() => ismniSaqla(ism), () => setSaqlandi(true))} className={tugma("asosiy")}>
+            {kutish ? <Loader2 size={16} className="animate-spin" /> : "Saqlash"}
+          </button>
+        </div>
+        {saqlandi && <span className="mt-1 block text-sm text-yashil">Saqlandi</span>}
+        {xato && <span className="mt-1 block text-sm text-qizil">{xato}</span>}
+      </label>
+      <div>
+        <p className="text-sm text-xira">telefon</p>
+        <p className="mt-0.5 text-[17px]">{profil.telefon}</p>
+        <p className="mt-1 text-sm text-xira-2">Raqam bronlar bilan bog&apos;langan, uni o&apos;zgartirib bo&apos;lmaydi.</p>
+      </div>
+      <div className="grid grid-cols-3 border-t border-chiziq pt-5 text-sm">
         {[
           { y: "bronlar", q: statistika.jami },
           { y: "xizmat olingan", q: statistika.yakunlangan },
@@ -76,85 +176,75 @@ export function ProfilSahifasi({
           </div>
         ))}
       </div>
-
-      <div className="mt-8 space-y-8">
-        <Bolim nom="bronlar tarixi">
-          {bronlar.length ? (
-            <div className="divide-y divide-chiziq rounded-karta bg-sirt px-5">
-              {bronlar.slice(0, 5).map((b) => {
-                const q = sanaQismlar(b.sana);
-                return (
-                  <Link key={b.kod} href={`/bron/${b.kod}`} className="flex items-center gap-4 py-4">
-                    <span className="w-14 shrink-0">
-                      <span className="block text-lg leading-none">{q.kun}</span>
-                      <span className="text-xs text-xira">{q.oy}</span>
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate">{b.joyNomi}</span>
-                      <span className="block truncate text-sm text-xira">
-                        {b.xizmat} · {b.vaqt}
-                      </span>
-                    </span>
-                    <HolatBelgisi holat={b.holat} className="max-sm:hidden" />
-                    <ChevronRight size={18} className="shrink-0 text-xira-2" />
-                  </Link>
-                );
-              })}
-            </div>
-          ) : (
-            <p className="rounded-karta bg-sirt p-5 text-sm text-xira">Hali bron yo&apos;q.</p>
-          )}
-          {bronlar.length > 5 && (
-            <Link href="/mening-bronlarim?tab=otgan" className="mt-3 inline-flex items-center gap-1 text-sm">
-              Barcha bronlar ({bronlar.length}) <ChevronRight size={16} />
-            </Link>
-          )}
-        </Bolim>
-
-        <Mashinalar profil={profil} />
-        <Kartalar profil={profil} />
-        <Obuna profil={profil} />
-        <Bildirishnomalar boshlangich={profil.bildirishnomalar} />
-
-        <section className="border-t border-chiziq pt-6">
-          <form action={mijozTelefoniniUnut}>
-            <button className="inline-flex items-center gap-2 text-sm text-xira hover:text-siyoh">
-              <LogOut size={16} /> Boshqa raqam bilan kirish
-            </button>
-          </form>
-        </section>
-      </div>
     </div>
   );
 }
 
-function Sarlavha({ profil }: { profil: ProfilT }) {
-  const [tahrir, setTahrir] = useState(false);
-  const [ism, setIsm] = useState(profil.ism);
-  const { kutish, xato, bajar } = useAmal();
+function BronlarTarixi({ bronlar }: { bronlar: ProfilBronT[] }) {
+  if (!bronlar.length) return <p className="text-xira">Hali bron yo&apos;q.</p>;
+  return (
+    <div className="divide-y divide-chiziq">
+      {bronlar.map((b) => {
+        const q = sanaQismlar(b.sana);
+        return (
+          <Link key={b.kod} href={`/bron/${b.kod}`} className="flex items-center gap-4 py-4">
+            <span className="w-12 shrink-0">
+              <span className="block text-lg leading-none">{q.kun}</span>
+              <span className="text-xs text-xira">{q.oy}</span>
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate">{b.joyNomi}</span>
+              <span className="block truncate text-sm text-xira">
+                {b.xizmat} · {b.vaqt}
+              </span>
+            </span>
+            <HolatBelgisi holat={b.holat} className="bg-sirt max-sm:hidden" />
+            <ChevronRight size={18} className="shrink-0 text-xira-2" />
+          </Link>
+        );
+      })}
+    </div>
+  );
+}
+
+function Til() {
+  return (
+    <div className="divide-y divide-chiziq">
+      {[
+        { nom: "O'zbekcha", faol: true },
+        { nom: "Ўзбекча (kirill)", faol: false },
+        { nom: "Русский", faol: false },
+      ].map((t) => (
+        <div key={t.nom} className="flex items-center justify-between py-4">
+          <span className={t.faol ? "text-[17px]" : "text-[17px] text-xira"}>{t.nom}</span>
+          {t.faol ? <Check size={20} /> : <span className="text-sm text-xira">tez orada</span>}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Yordam() {
+  const savollar = [
+    { s: "Bron qanday tasdiqlanadi?", j: "«Darhol» belgili joylarda bron shu zahoti tasdiqlanadi. Qolgan joylar 15 daqiqa ichida javob beradi yoki boshqa vaqt taklif qiladi." },
+    { s: "Bronni bekor qilsam bo'ladimi?", j: "Ha, bron sahifasidagi «Bronni bekor qilish» orqali. Iltimos, iloji boricha oldindan bekor qiling." },
+    { s: "To'lov qanday?", j: "To'lov joyida, xizmatdan keyin ustaxonaning o'ziga qilinadi. Sayt orqali oldindan pul olinmaydi." },
+    { s: "Joy kechiksa yoki xizmat yoqmasa?", j: "Bron sahifasidan joyga qo'ng'iroq qiling. Xizmatdan keyin sharh qoldiring: u boshqa haydovchilarga yordam beradi." },
+  ];
   return (
     <div>
-      {tahrir ? (
-        <div className="flex gap-2">
-          <input value={ism} onChange={(e) => setIsm(e.target.value)} autoFocus placeholder="Ismingiz" className={inputKlass} />
-          <button disabled={kutish} onClick={() => bajar(() => ismniSaqla(ism), () => setTahrir(false))} className={tugma("asosiy")}>
-            {kutish ? <Loader2 size={16} className="animate-spin" /> : <Check size={16} />}
-          </button>
-        </div>
-      ) : (
-        <div className="flex items-start justify-between gap-4">
-          <h1 className="text-[34px] font-medium leading-[1.05] tracking-tight md:text-5xl">
-            {profil.ism || "Ism kiritilmagan"}
-            <br />
-            <span className="text-xira">{profil.telefon}</span>
-          </h1>
-          <button onClick={() => setTahrir(true)} aria-label="Ismni o'zgartirish" className="mt-1 grid size-10 shrink-0 place-items-center rounded-full bg-sirt">
-            <Pencil size={16} />
-          </button>
-        </div>
-      )}
-      {profil.obuna === "PLUS" && <p className="mt-3 text-sm">Plus obunachi</p>}
-      {xato && <p className="mt-2 text-sm text-qizil">{xato}</p>}
+      <div className="divide-y divide-chiziq">
+        {savollar.map((x) => (
+          <details key={x.s} className="group py-4">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[17px]">
+              {x.s}
+              <ChevronRight size={18} className="shrink-0 text-xira-2 transition group-open:rotate-90" />
+            </summary>
+            <p className="mt-2 text-[15px] leading-relaxed text-xira">{x.j}</p>
+          </details>
+        ))}
+      </div>
+      <p className="mt-8 text-sm text-xira">Savol qolsa, joyning o&apos;ziga bron sahifasidan qo&apos;ng&apos;iroq qiling. Test rejimida alohida qo&apos;llab-quvvatlash xizmati yo&apos;q.</p>
     </div>
   );
 }
@@ -165,7 +255,7 @@ function Mashinalar({ profil }: { profil: ProfilT }) {
   const [raqam, setRaqam] = useState("");
   const { kutish, xato, bajar } = useAmal();
   return (
-    <Bolim nom="mashinalarim" izoh="Bron qilganda tanlash uchun">
+    <Bolim izoh="Bron qilganda tanlash uchun. Ko'pi bilan 5 ta.">
       <div className="space-y-2">
         {profil.mashinalar.map((m) => (
           <div key={m.id} className="flex items-center gap-3 rounded-2xl bg-sirt px-4 py-3">
@@ -218,7 +308,7 @@ function Kartalar({ profil }: { profil: ProfilT }) {
       .slice(0, 16)
       .replace(/(\d{4})(?=\d)/g, "$1 ");
   return (
-    <Bolim nom="to'lov kartalari" izoh="Hozircha to'lov joyida. Karta obuna uchun kerak. Test rejimida pul yechilmaydi, faqat oxirgi 4 raqam saqlanadi.">
+    <Bolim izoh="Hozircha to'lov joyida. Karta obuna uchun kerak. Test rejimida pul yechilmaydi, faqat oxirgi 4 raqam saqlanadi.">
       <div className="space-y-2">
         {profil.kartalar.map((k) => (
           <div key={k.id} className="flex items-center gap-3 rounded-2xl bg-sirt px-4 py-3">
@@ -293,7 +383,7 @@ function Kartalar({ profil }: { profil: ProfilT }) {
 function Obuna({ profil }: { profil: ProfilT }) {
   const { kutish, xato, bajar } = useAmal();
   return (
-    <Bolim nom="obuna" izoh="Test rejimi: obuna faollashadi, lekin pul yechilmaydi.">
+    <Bolim izoh="Test rejimi: obuna faollashadi, lekin pul yechilmaydi.">
       <div className="grid gap-3 sm:grid-cols-2">
         {OBUNA_REJALAR.map((r) => {
           const joriy = profil.obuna === r.kod;
@@ -338,7 +428,7 @@ function Bildirishnomalar({ boshlangich }: { boshlangich: BildirishnomaT }) {
     { k: "eslatma", nom: "Eslatma", izoh: "Bron vaqtidan 1 soat oldin" },
   ];
   return (
-    <Bolim nom="bildirishnomalar">
+    <Bolim>
       <div className="divide-y divide-chiziq rounded-karta bg-sirt px-5">
         {qatorlar.map((q) => (
           <label key={q.k} className="flex cursor-pointer items-center gap-4 py-4">
