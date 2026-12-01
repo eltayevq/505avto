@@ -1,18 +1,30 @@
-# Avtoservis va moyka bron qilish platformasi (MVP, test rejimi)
+# 505 Avto — avtoservis va moyka bron qilish platformasi (MVP, test rejimi)
 
 Toshkentdagi avtoservis, moyka va detailing joylarini taqqoslash va bo'sh vaqtni band qilish.
-Brend nomi `src/config/brand.ts` dagi `BRAND_NAME` da (hozircha "LOGO").
+Brend nomi `src/config/brand.ts` dagi `BRAND_NAME` da.
 
 ## Ishga tushirish
 
+Kerak: Node.js 20+ va PostgreSQL.
+
 ```bash
 npm install
-cp .env.example .env
+cp .env.example .env   # DATABASE_URL ni o'z PostgreSQL bazangizga moslang
 npm run db:reset   # bazani yaratadi va test ma'lumotlari bilan to'ldiradi
 npm run dev        # http://localhost:3000
 ```
 
 Testlar: `npm test`
+
+## Vercel'ga joylash
+
+1. Vercel'da GitHub reposini import qiling (Framework: Next.js, sozlamalarni o'zgartirmang).
+2. Loyihada **Storage → Create Database → Neon (Postgres)** ni tanlab, loyihaga ulang —
+   `DATABASE_URL` avtomatik qo'shiladi.
+3. **Deployments → Redeploy**. Yig'ishda `scripts/vercel-build.mjs` jadvallarni yaratadi va
+   baza bo'sh bo'lsa test ma'lumotlarini yuklaydi (keyingi yig'ishlarda ma'lumotlarga tegmaydi).
+
+Har `main` ga push qilinganda Vercel saytni avtomatik yangilaydi.
 
 ## Test rejimi
 

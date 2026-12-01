@@ -21,7 +21,7 @@ export default async function AdminBronlar({ searchParams }: { searchParams: Pro
   else if (isHolat(sp.holat)) where.holat = sp.holat;
   if (sp.joy) where.joyId = sp.joy;
   if (sp.dan || sp.gacha) where.sana = { ...(sp.dan ? { gte: sp.dan } : {}), ...(sp.gacha ? { lte: sp.gacha } : {}) };
-  if (sp.q) where.OR = [{ kod: { contains: sp.q.toUpperCase() } }, { mijozTelefon: { contains: sp.q } }, { mijozIsm: { contains: sp.q } }];
+  if (sp.q) where.OR = [{ kod: { contains: sp.q.toUpperCase() } }, { mijozTelefon: { contains: sp.q } }, { mijozIsm: { contains: sp.q, mode: "insensitive" } }];
 
   const [bronlar, jami, joylar] = await Promise.all([
     db.bron.findMany({

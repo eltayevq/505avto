@@ -432,6 +432,11 @@ async function yuqoriBaholanganQil(sluglar: string[]) {
 }
 
 async function main() {
+  // Vercel'da har yig'ishda chaqiriladi: baza to'la bo'lsa, mavjud ma'lumotlarga tegmaydi
+  if (process.argv.includes("--agar-bosh") && (await db.joy.count()) > 0) {
+    console.log("Bazada ma'lumot bor, test ma'lumotlari qayta yuklanmadi.");
+    return;
+  }
   console.log("Baza tozalanmoqda...");
   await db.tashrif.deleteMany();
   await db.sharh.deleteMany();

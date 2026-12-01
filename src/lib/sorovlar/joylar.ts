@@ -51,10 +51,10 @@ export async function joylarRoyxati(f: JoyFiltr = {}) {
   const q = f.q?.trim();
   if (q) {
     where.OR = [
-      { nom: { contains: q } },
-      { tavsif: { contains: q } },
-      { tuman: { contains: q } },
-      { xizmatlar: { some: { nom: { contains: q }, faol: true } } },
+      { nom: { contains: q, mode: "insensitive" } },
+      { tavsif: { contains: q, mode: "insensitive" } },
+      { tuman: { contains: q, mode: "insensitive" } },
+      { xizmatlar: { some: { nom: { contains: q, mode: "insensitive" }, faol: true } } },
     ];
   }
 

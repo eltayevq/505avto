@@ -1,4 +1,4 @@
-// Ma'lumotlar modeli. SQLite enum'larni qo'llamagani uchun turlar String sifatida
+// Ma'lumotlar modeli (PostgreSQL). Turlar String sifatida
 // saqlanadi, ruxsat etilgan qiymatlar src/lib/turlar.ts da belgilangan.
 
 generator client {
@@ -6,7 +6,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
