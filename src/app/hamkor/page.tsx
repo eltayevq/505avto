@@ -1,3 +1,4 @@
+import { muddatiOtganlarniYop } from "@/lib/sorovlar/bronlar";
 import Link from "next/link";
 import { BellRing, CalendarCheck2, CalendarDays, Clock3, Inbox, Star, Timer } from "lucide-react";
 import { db } from "@/lib/db";
@@ -11,6 +12,7 @@ import { sanaMatn, sanaQosh, toshkentHozir } from "@/lib/vaqt";
 import { SOROV_JAVOB_DAQIQA } from "@/config/brand";
 
 export default async function HamkorBoshPanel() {
+  await muddatiOtganlarniYop();
   const f = await joriyFoydalanuvchi();
   const joyId = f.hamkorJoyId!;
   const hozir = toshkentHozir();

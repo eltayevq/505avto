@@ -55,13 +55,14 @@ export interface JoyFormaT {
   faol: boolean;
 }
 
-export function JoyFormasi({ joy }: { joy?: JoyFormaT }) {
+export function JoyFormasi({ joy, arizaId }: { joy?: Partial<JoyFormaT>; arizaId?: string }) {
   const [h, amal, kutish] = useActionState<FormHolat, FormData>(joySaqla, {});
   const [daraja, setDaraja] = useState(joy?.bronDarajasi ?? "SOROV");
   const x = h.maydonXatolari ?? {};
   return (
     <form onSubmit={saqlabYubor(amal)} className="space-y-5">
       {joy?.id && <input type="hidden" name="id" value={joy.id} />}
+      {arizaId && <input type="hidden" name="arizaId" value={arizaId} />}
       <div className="grid gap-4 md:grid-cols-2">
         <Maydon label="Nomi" xato={x.nom}>
           <input name="nom" defaultValue={joy?.nom} required className={inputKlass} placeholder="Masalan: Toza Moyka" />

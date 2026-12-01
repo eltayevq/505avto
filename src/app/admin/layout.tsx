@@ -27,7 +27,10 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       </div>
     );
   }
-  const kechikkan = await db.bron.count({ where: { holat: "KUTILMOQDA", javobMuddati: { lt: new Date() } } });
+  const [kechikkan, arizalar] = await Promise.all([
+    db.bron.count({ where: { holat: "KUTILMOQDA", javobMuddati: { lt: new Date() } } }),
+    db.hamkorAriza.count({ where: { holat: "YANGI" } }),
+  ]);
 
   return (
     <div className="mx-auto flex max-w-[1400px] flex-col lg:flex-row">
@@ -36,7 +39,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <Logo href="/admin" />
           <p className="text-xs text-xira lg:mt-1">Admin paneli</p>
         </div>
-        <AdminMenyu kechikkan={kechikkan} />
+        <AdminMenyu kechikkan={kechikkan} arizalar={arizalar} />
       </aside>
       <main className="min-w-0 flex-1 px-4 py-6 pb-20 lg:px-8">{children}</main>
     </div>

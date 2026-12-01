@@ -124,10 +124,10 @@ export default async function BoshSahifa() {
         </section>
       )}
 
-      <Link href="/hamkor" className="mt-12 flex items-center justify-between gap-4 rounded-karta bg-sirt p-5">
+      <Link href="/hamkor-bolish" className="mt-12 flex items-center justify-between gap-4 rounded-karta bg-sirt p-5">
         <div>
           <p className="font-medium">Ustaxona yoki moykangiz bormi?</p>
-          <p className="text-sm text-xira">Bronlarni shu yerdan qabul qiling</p>
+          <p className="text-sm text-xira">Platformaga qo&apos;shing va bronlarni onlayn qabul qiling</p>
         </div>
         <span className="grid size-10 shrink-0 place-items-center rounded-full bg-siyoh text-white">
           <ArrowUpRight size={18} />

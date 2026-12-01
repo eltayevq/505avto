@@ -70,6 +70,9 @@ export async function joySaqla(_: FormHolat, fd: FormData): Promise<FormHolat> {
         },
       });
       yangiId = joy.id;
+      // Hamkor arizasi asosida yaratilgan bo'lsa, arizani yopamiz
+      const arizaId = m(fd, "arizaId");
+      if (arizaId) await db.hamkorAriza.updateMany({ where: { id: arizaId }, data: { holat: "QOSHILDI", joyId: joy.id } });
     }
   } catch (e) {
     return { xato: xatoMatni(e) };

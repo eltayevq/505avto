@@ -1,21 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  AlertTriangle,
-  ArrowLeft,
-  CalendarClock,
-  CarFront,
-  Check,
-  CircleX,
-  Clock3,
-  MapPin,
-  MessageSquareText,
-  Navigation,
-  PartyPopper,
-  Phone,
-  Search,
-} from "lucide-react";
+import { AlertTriangle, ArrowLeft, CalendarClock, CarFront, Check, CircleX, Clock3, MapPin, MessageSquareText, Navigation, PartyPopper, Phone, RotateCcw, Search } from "lucide-react";
 import { HolatBelgisi, Karta, MalumotQator, tugma, Yulduzlar } from "@/components/ui";
 import { TurBelgisi } from "@/components/sayt/TurBelgisi";
 import { AvtoYangilash, NusxaTugmasi, Taymer } from "@/components/bron/kichik";
@@ -237,9 +223,20 @@ export default async function BronSahifasi({ params, searchParams }: Props) {
           </Karta>
         )}
 
-        <a href={`tel:${bron.joy.telefon.replace(/\s/g, "")}`} className={tugma("asosiy", "lg", "w-full")}>
-          <Phone size={18} /> Joyga qo&apos;ng&apos;iroq qilish
-        </a>
+        {["YAKUNLANDI", "BEKOR_QILINDI", "RAD_ETILDI", "KELMADI"].includes(holat) ? (
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <Link href={`/joylar/${bron.joy.slug}?xizmat=${bron.xizmatId}#bron`} className={tugma("asosiy", "lg", "w-full")}>
+              <RotateCcw size={18} /> Yana bron qilish
+            </Link>
+            <a href={`tel:${bron.joy.telefon.replace(/\s/g, "")}`} className={tugma("ikkilamchi", "lg", "w-full")}>
+              <Phone size={18} /> Qo&apos;ng&apos;iroq qilish
+            </a>
+          </div>
+        ) : (
+          <a href={`tel:${bron.joy.telefon.replace(/\s/g, "")}`} className={tugma("asosiy", "lg", "w-full")}>
+            <Phone size={18} /> Joyga qo&apos;ng&apos;iroq qilish
+          </a>
+        )}
 
         {/* Tafsilotlar */}
         <Karta className="bg-tinch p-1.5">

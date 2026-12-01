@@ -189,3 +189,20 @@ model Profil {
   yaratilgan       DateTime  @default(now())
   yangilangan      DateTime  @updatedAt
 }
+
+/// "Hamkor bo'lish" arizasi: ustaxona yoki moyka egasi platformaga qo'shilishni so'raydi
+model HamkorAriza {
+  id         String   @id @default(cuid())
+  joyNomi    String
+  tur        String // SERVIS | MOYKA | DETAILING
+  tuman      String
+  manzil     String
+  ism        String
+  telefon    String
+  izoh       String?
+  holat      String   @default("YANGI") // YANGI | BOGLANILDI | QOSHILDI | RAD
+  joyId      String? // ariza asosida yaratilgan joy
+  yaratilgan DateTime @default(now())
+
+  @@index([holat])
+}

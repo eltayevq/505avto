@@ -1,3 +1,4 @@
+import { muddatiOtganlarniYop } from "@/lib/sorovlar/bronlar";
 import Link from "next/link";
 import type { Prisma } from "@prisma/client";
 import { CalendarX2 } from "lucide-react";
@@ -22,6 +23,7 @@ const TABLAR = [
 ];
 
 export default async function HamkorBronlar({ searchParams }: { searchParams: Promise<{ tab?: string; sana?: string }> }) {
+  await muddatiOtganlarniYop();
   const sp = await searchParams;
   const tab = TABLAR.some((t) => t.k === sp.tab) ? sp.tab! : "kelgusi";
   const f = await joriyFoydalanuvchi();

@@ -5,7 +5,7 @@ import { vaqtVariantlari } from "../bron/vaqtlar";
 import { otishMumkinmi } from "../bron/holat";
 import { BAND_HOLATLAR, type Daraja, type Holat, type Kim } from "../turlar";
 import { HOLAT_NOMI } from "../matnlar";
-import { sanaQosh, toshkentHozir } from "../vaqt";
+import { sanaQosh, toshkentHozir, vaqtDaqiqa } from "../vaqt";
 
 type Klient = PrismaClient | Prisma.TransactionClient;
 
@@ -86,6 +86,7 @@ export function xatoMatni(e: unknown): string {
 }
 
 export async function mijozBronlari(telefon: string) {
+  await muddatiOtganlarniYop();
   return db.bron.findMany({
     where: { mijozTelefon: telefon },
     include: { joy: { select: { nom: true, slug: true, tur: true, manzil: true, tuman: true } }, xizmat: true, sharh: { select: { id: true } } },
@@ -94,6 +95,7 @@ export async function mijozBronlari(telefon: string) {
 }
 
 export async function bronKodBoyicha(kod: string) {
+  await muddatiOtganlarniYop();
   return db.bron.findUnique({
     where: { kod },
     include: {
@@ -186,4 +188,37 @@ export async function keyingiBoshVaqtlar(limit = 6) {
     }
   }
   return natija.sort((a, b) => (a.sana + a.vaqt).localeCompare(b.sana + b.vaqt)).slice(0, limit);
+}
+
+let oxirgiTozalash = 0;
+
+/**
+ * Javob berilmay vaqti o'tib ketgan so'rovlarni yopadi (KUTILMOQDA va VAQT_TAKLIF_QILINDI).
+ * Alohida fon vazifasi yo'q: sahifalar ochilganda chaqiriladi, bir nusxada daqiqasiga ko'pi bilan bir marta ishlaydi.
+ */
+export async function muddatiOtganlarniYop() {
+  if (Date.now() - oxirgiTozalash < 60_000) return 0;
+  oxirgiTozalash = Date.now();
+  const hozir = toshkentHozir();
+  const nomzodlar = await db.bron.findMany({
+    where: {
+      holat: { in: ["KUTILMOQDA", "VAQT_TAKLIF_QILINDI"] },
+      OR: [{ sana: { lte: hozir.sana } }, { taklifSana: { lte: hozir.sana } }],
+    },
+    select: { id: true, holat: true, sana: true, vaqt: true, taklifSana: true, taklifVaqt: true },
+  });
+  const otgan = nomzodlar.filter((b) => {
+    const taklif = b.holat === "VAQT_TAKLIF_QILINDI" && b.taklifSana && b.taklifVaqt;
+    const sana = taklif ? b.taklifSana! : b.sana;
+    const vaqt = taklif ? b.taklifVaqt! : b.vaqt;
+    return sana < hozir.sana || (sana === hozir.sana && vaqtDaqiqa(vaqt) <= hozir.daqiqa);
+  });
+  for (const b of otgan) {
+    const izoh = b.holat === "KUTILMOQDA" ? "Joy vaqtida javob bermadi, so'rov yopildi" : "Taklif qilingan vaqt o'tib ketdi";
+    await db.$transaction([
+      db.bron.updateMany({ where: { id: b.id, holat: b.holat }, data: { holat: "BEKOR_QILINDI", hamkorIzohi: izoh } }),
+      db.bronTarixi.create({ data: { bronId: b.id, holat: "BEKOR_QILINDI", kim: "TIZIM", izoh } }),
+    ]);
+  }
+  return otgan.length;
 }

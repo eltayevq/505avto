@@ -5,7 +5,7 @@ import { Logo } from "./Logo";
 export function Footer() {
   return (
     <footer className="mt-20 border-t border-chiziq pb-28 md:pb-0">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-[2fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-[2fr_1fr_1fr_1fr]">
         <div>
           <Logo />
           <p className="mt-3 max-w-md text-sm text-xira">
@@ -20,6 +20,15 @@ export function Footer() {
             <li><Link href="/joylar?tur=MOYKA" className="hover:text-siyoh">Moykalar</Link></li>
             <li><Link href="/joylar?tur=DETAILING" className="hover:text-siyoh">Detailing</Link></li>
             <li><Link href="/mening-bronlarim" className="hover:text-siyoh">Mening bronlarim</Link></li>
+          </ul>
+        </div>
+        <div className="text-sm">
+          <p className="mb-3 font-semibold">Hamkorlarga</p>
+          <ul className="space-y-2 text-xira">
+            <li><Link href="/hamkor-bolish" className="hover:text-siyoh">Hamkor bo&apos;lish</Link></li>
+            <li><Link href="/hamkor" className="hover:text-siyoh">Hamkor paneli</Link></li>
+            <li><Link href="/shartlar" className="hover:text-siyoh">Foydalanish shartlari</Link></li>
+            <li><Link href="/maxfiylik" className="hover:text-siyoh">Maxfiylik siyosati</Link></li>
           </ul>
         </div>
         <div className="text-sm">

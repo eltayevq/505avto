@@ -1,10 +1,10 @@
+import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { joyBatafsil } from "@/lib/sorovlar/joylar";
 import { profilOl } from "@/lib/sorovlar/profil";
 import { joriyFoydalanuvchi } from "@/lib/testRejim";
 import { isSana, isVaqt } from "@/lib/vaqt";
 import { BronKontaktFormasi } from "@/components/bron/BronKontaktFormasi";
-import { Topilmadi } from "@/components/sayt/Topilmadi";
 
 export const metadata: Metadata = { title: "Bron qilish" };
 
@@ -13,7 +13,7 @@ export default async function BronQilish({ searchParams }: { searchParams: Promi
   const f = await joriyFoydalanuvchi();
   const joy = sp.joy ? await joyBatafsil(sp.joy) : null;
   const xizmat = joy?.xizmatlar.find((x) => x.id === sp.xizmat);
-  if (!joy || !joy.faol || !xizmat || !isSana(sp.sana) || !isVaqt(sp.vaqt)) return <Topilmadi />;
+  if (!joy || !joy.faol || !xizmat || !isSana(sp.sana) || !isVaqt(sp.vaqt)) notFound();
   const profil = f.mijozTelefon ? await profilOl(f.mijozTelefon) : null;
   return (
     <BronKontaktFormasi

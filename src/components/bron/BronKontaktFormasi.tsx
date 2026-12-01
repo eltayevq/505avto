@@ -84,7 +84,10 @@ export function BronKontaktFormasi({
         <Maydon label="Izoh (ixtiyoriy)" xato={x.izoh}>
           <textarea name="izoh" value={q.izoh} onChange={ozgar("izoh")} rows={2} maxLength={300} placeholder="Masalan: motor taqillayapti" className={textareaKlass} />
         </Maydon>
-        <p className="text-sm text-xira">Ma&apos;lumotlar profilingizga saqlanadi — keyingi bron bir bosishda bo&apos;ladi. To&apos;lov joyida, xizmatdan keyin.</p>
+        <p className="text-sm text-xira">
+          Ma&apos;lumotlar profilingizga saqlanadi — keyingi bron bir bosishda bo&apos;ladi. To&apos;lov joyida, xizmatdan keyin. Bron qilish orqali{" "}
+          <Link href="/shartlar" className="underline">shartlar</Link> va <Link href="/maxfiylik" className="underline">maxfiylik siyosati</Link>ga rozilik bildirasiz.
+        </p>
         {holat.xato && <p className="rounded-xl bg-qizil-och p-3 text-sm text-qizil">{holat.xato}</p>}
       </form>
 

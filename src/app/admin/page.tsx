@@ -1,3 +1,4 @@
+import { muddatiOtganlarniYop } from "@/lib/sorovlar/bronlar";
 import Link from "next/link";
 import { AlertTriangle, ArrowDownRight, ArrowUpRight, Eye, MousePointerClick, Timer, Users } from "lucide-react";
 import { umumiyStatistika, joylarStatistikasi } from "@/lib/sorovlar/statistika";
@@ -24,6 +25,7 @@ function farq(h: number, a: number) {
 }
 
 export default async function AdminStatistika({ searchParams }: { searchParams: Promise<{ d?: string }> }) {
+  await muddatiOtganlarniYop();
   const { d } = await searchParams;
   const kun = DAVRLAR.find((x) => String(x.kun) === d)?.kun ?? 14;
   const [s, joylar] = await Promise.all([umumiyStatistika(kun), joylarStatistikasi(kun)]);

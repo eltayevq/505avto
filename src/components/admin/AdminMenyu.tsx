@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BarChart3, CalendarDays, ExternalLink, MessageSquareText, Store, Users } from "lucide-react";
+import { BarChart3, CalendarDays, ExternalLink, Inbox, MessageSquareText, Store, Users } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 const BANDLAR = [
@@ -11,9 +11,10 @@ const BANDLAR = [
   { href: "/admin/bronlar", nom: "Bronlar", belgi: CalendarDays },
   { href: "/admin/sharhlar", nom: "Sharhlar", belgi: MessageSquareText },
   { href: "/admin/mijozlar", nom: "Mijozlar", belgi: Users },
+  { href: "/admin/arizalar", nom: "Arizalar", belgi: Inbox },
 ];
 
-export function AdminMenyu({ kechikkan }: { kechikkan: number }) {
+export function AdminMenyu({ kechikkan, arizalar = 0 }: { kechikkan: number; arizalar?: number }) {
   const yol = usePathname();
   return (
     <nav className="scroll-yashirin flex gap-1 overflow-x-auto lg:flex-col lg:overflow-visible" aria-label="Admin menyusi">
@@ -32,6 +33,9 @@ export function AdminMenyu({ kechikkan }: { kechikkan: number }) {
             {b.nom}
             {b.href === "/admin/bronlar" && kechikkan > 0 && (
               <span className="ml-auto rounded-full bg-qizil px-1.5 text-[11px] text-white">{kechikkan}</span>
+            )}
+            {b.href === "/admin/arizalar" && arizalar > 0 && (
+              <span className="ml-auto rounded-full bg-siyoh px-1.5 text-[11px] text-white">{arizalar}</span>
             )}
           </Link>
         );

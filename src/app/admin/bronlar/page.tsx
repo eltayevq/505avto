@@ -1,3 +1,4 @@
+import { muddatiOtganlarniYop } from "@/lib/sorovlar/bronlar";
 import Link from "next/link";
 import type { Prisma } from "@prisma/client";
 import { AlertTriangle } from "lucide-react";
@@ -14,6 +15,7 @@ const SAHIFA = 40;
 type SP = { holat?: string; joy?: string; dan?: string; gacha?: string; q?: string; sahifa?: string };
 
 export default async function AdminBronlar({ searchParams }: { searchParams: Promise<SP> }) {
+  await muddatiOtganlarniYop();
   const sp = await searchParams;
   const sahifa = Math.max(1, Number(sp.sahifa) || 1);
   const where: Prisma.BronWhereInput = {};
