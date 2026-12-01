@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Avtoservis va moyka bron qilish platformasi (MVP, test rejimi)
 
-## Getting Started
+Toshkentdagi avtoservis, moyka va detailing joylarini taqqoslash va bo'sh vaqtni band qilish.
+Brend nomi `src/config/brand.ts` dagi `BRAND_NAME` da (hozircha "LOGO").
 
-First, run the development server:
+## Ishga tushirish
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env
+npm run db:reset   # bazani yaratadi va test ma'lumotlari bilan to'ldiradi
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Testlar: `npm test`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Test rejimi
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Login yo'q. Sayt tepasidagi panelda **Mijoz / Hamkor / Admin** rolini tanlang;
+Hamkor rolida qaysi joy nomidan ishlashni tanlaysiz. Test mijoz telefoni: `+998 90 000 00 01`.
 
-## Learn More
+## Bron darajalari
 
-To learn more about Next.js, take a look at the following resources:
+| Daraja | Mantiq |
+|---|---|
+| `SOROV` | Mijoz istalgan vaqtni so'raydi, hamkor 15 daqiqa ichida Qabul / Rad / Boshqa vaqt taklif qiladi |
+| `AJRATILGAN` | Hamkor belgilagan vaqtlar (sig'im bilan), bron darhol tasdiqlanadi |
+| `TOLIQ` | Ish soatlari + bokslar/ustalar; tizim xizmat davomiyligi bo'yicha bo'sh vaqtni hisoblaydi, bron darhol tasdiqlanadi |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Mantiq: `src/lib/bron/vaqtlar.ts` (bo'sh vaqtlar), `src/lib/bron/holat.ts` (holat o'tishlari).
+Ruxsatlar: `src/lib/testRejim.ts` — haqiqiy login qo'shilganda faqat shu fayl almashtiriladi.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Tuzilma
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/app/(sayt)` — mijoz sahifalari
+- `src/app/hamkor` — hamkor paneli
+- `src/app/admin` — admin paneli (statistika, joylar, bronlar, sharhlar, mijozlar)
+- `src/actions` — server amallari
+- `prisma/schema.prisma`, `prisma/seed.ts` — ma'lumotlar modeli va test ma'lumotlari
