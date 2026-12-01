@@ -39,10 +39,10 @@ export function JoylarSahifasi({ sp }: { sp: SP }) {
     );
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pt-6 md:pt-10">
+    <div className="mx-auto max-w-6xl px-4 pt-6 md:pt-10">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <h1 className="text-4xl font-medium tracking-tight">Joylar</h1>
-        <form action="/joylar" className="flex w-full items-center gap-2 rounded-full bg-sirt p-1 pl-4 md:w-96">
+        <form action="/joylar" className="flex h-12 w-full items-center gap-2 rounded-2xl bg-sirt pl-4 pr-1 md:w-96">
           {tur && <input type="hidden" name="tur" value={tur} />}
           {tuman && <input type="hidden" name="tuman" value={tuman} />}
           {darhol && <input type="hidden" name="darhol" value="1" />}

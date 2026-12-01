@@ -110,25 +110,24 @@ export function BronFormasi({
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="text-lg font-semibold">Vaqt band qilish</h2>
+        <h2 className="text-[22px] font-medium tracking-tight">Vaqt tanlash</h2>
         <span
           className={cn(
-            "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium",
-            darhol ? "bg-yashil-och text-yashil" : "bg-sariq-och text-sariq",
+            "inline-flex items-center gap-1 text-sm text-xira",
           )}
         >
-          {darhol ? <Zap size={12} className="fill-current" /> : <Clock3 size={12} />}
+          {darhol ? <Zap size={13} className="fill-siyoh text-siyoh" /> : <Clock3 size={13} />}
           {DARAJA_BELGI[daraja]}
         </span>
       </div>
 
       {/* Xizmat tanlash */}
-      <label className="relative flex items-center gap-3 rounded-2xl border border-chiziq bg-sirt px-4 py-3">
+      <label className="relative flex items-center gap-3 rounded-2xl bg-fon px-4 py-3">
         <Wrench size={18} className="shrink-0 text-xira" />
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-sm font-medium">{xizmat?.nom}</span>
+          <span className="block truncate text-[15px]">{xizmat?.nom}</span>
           {xizmat && (
-            <span className="block text-xs text-xira">
+            <span className="block text-sm text-xira">
               {narxOraligi(xizmat.narxDan, xizmat.narxGacha)} · {davomiylik(xizmat.davomiylik)}
             </span>
           )}
@@ -149,19 +148,19 @@ export function BronFormasi({
       </label>
 
       {/* Kalendar */}
-      <div className="overflow-hidden rounded-2xl border border-chiziq">
-        <div className="flex items-center justify-between bg-fon px-3 py-2.5">
-          <button type="button" onClick={() => surish(-1)} className="grid size-9 place-items-center rounded-full bg-sirt shadow-karta" aria-label="Oldingi kunlar">
+      <div>
+        <div className="flex items-center justify-between pb-3">
+          <button type="button" onClick={() => surish(-1)} className="grid size-9 place-items-center rounded-full bg-fon" aria-label="Oldingi kunlar">
             <ArrowLeft size={16} />
           </button>
-          <span className="text-sm font-semibold capitalize">
+          <span className="text-[15px] capitalize">
             {oy.oyToliq} {sana.slice(0, 4)}
           </span>
-          <button type="button" onClick={() => surish(1)} className="grid size-9 place-items-center rounded-full bg-sirt shadow-karta" aria-label="Keyingi kunlar">
+          <button type="button" onClick={() => surish(1)} className="grid size-9 place-items-center rounded-full bg-fon" aria-label="Keyingi kunlar">
             <ArrowRight size={16} />
           </button>
         </div>
-        <div ref={kunlarRef} className="scroll-yashirin flex gap-2 overflow-x-auto border-b border-chiziq bg-fon px-3 pb-3">
+        <div ref={kunlarRef} className="scroll-yashirin flex gap-2 overflow-x-auto pb-1">
           {kunlar.map((k) => {
             const q = sanaQismlar(k);
             const ochiq = ochiqKunlar.includes(haftaKuni(k));
@@ -177,24 +176,24 @@ export function BronFormasi({
                 className={cn(
                   "flex w-14 shrink-0 flex-col items-center rounded-xl border py-2 text-sm transition",
                   tanlangan
-                    ? "border-urgu bg-urgu-och text-siyoh"
+                    ? "border-siyoh bg-fon text-siyoh"
                     : ochiq
-                      ? "border-chiziq bg-sirt hover:border-siyoh/30"
-                      : "border-transparent bg-transparent text-xira-2 line-through",
+                      ? "border-transparent bg-fon hover:border-chiziq"
+                      : "border-transparent bg-transparent text-xira-2",
                 )}
               >
-                <span className={cn("text-xs", tanlangan ? "text-urgu" : "text-xira")}>
+                <span className="text-xs text-xira">
                   {k === bugun ? "Bugun" : q.hafta}
                 </span>
-                <span className="text-base font-semibold">{q.kun}</span>
+                <span className="text-base">{q.kun}</span>
               </button>
             );
           })}
         </div>
 
-        <div className="min-h-40 space-y-4 bg-sirt p-3">
+        <div className="min-h-40 space-y-4 pt-4">
           {daraja === "SOROV" && (
-            <p className="flex gap-2 rounded-xl bg-sariq-och/60 p-3 text-xs text-sariq">
+            <p className="flex gap-2 text-sm text-xira">
               <Info size={15} className="mt-0.5 shrink-0" />
               Bu joy jadval yuritmaydi. O&apos;zingizga qulay vaqtni so&apos;rang, joy 15 daqiqa ichida tasdiqlaydi yoki
               boshqa vaqt taklif qiladi.
@@ -203,7 +202,7 @@ export function BronFormasi({
           {yuklanmoqda || vaqtlar === null ? (
             <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
               {Array.from({ length: 8 }).map((_, i) => (
-                <div key={i} className="h-11 animate-pulse rounded-xl bg-fon" />
+                <div key={i} className="h-11 animate-pulse rounded-xl bg-fon/60" />
               ))}
             </div>
           ) : vaqtlar.length === 0 ? (
@@ -227,12 +226,12 @@ export function BronFormasi({
                           aria-pressed={vaqt === v.vaqt}
                           title={v.bosh ? undefined : "Band"}
                           className={cn(
-                            "h-11 rounded-xl border text-sm font-medium transition",
+                            "h-11 rounded-xl border text-[15px] tabular-nums transition",
                             vaqt === v.vaqt
                               ? "border-siyoh bg-siyoh text-white"
                               : v.bosh
-                                ? "border-chiziq bg-sirt hover:border-siyoh/40"
-                                : "border-transparent bg-fon text-xira-2",
+                                ? "border-transparent bg-fon hover:border-chiziq"
+                                : "border-transparent bg-transparent text-xira-2 line-through",
                           )}
                         >
                           {v.vaqt}
@@ -257,13 +256,13 @@ export function BronFormasi({
       {/* Kontakt ma'lumotlari */}
       {vaqt && xizmat && (
         <div ref={formaRef} className="scroll-mt-24">
-          <form action={amal} className="space-y-3 rounded-2xl border border-chiziq bg-sirt p-4">
+          <form action={amal} className="space-y-3 border-t border-chiziq pt-5">
             <input type="hidden" name="joyId" value={joyId} />
             <input type="hidden" name="xizmatId" value={xizmatId} />
             <input type="hidden" name="sana" value={sana} />
             <input type="hidden" name="vaqt" value={vaqt} />
-            <div className="rounded-xl bg-fon p-3 text-sm">
-              <p className="font-semibold">
+            <div className="text-[15px]">
+              <p>
                 {sanaMatn(sana)}, {vaqt}
               </p>
               <p className="text-xira">
@@ -298,7 +297,7 @@ export function BronFormasi({
             </Maydon>
             {holat.xato && <p className="rounded-xl bg-qizil-och p-3 text-sm text-qizil">{holat.xato}</p>}
             {!mijozRolida && (
-              <p className="rounded-xl bg-urgu-och p-3 text-sm text-urgu">
+              <p className="rounded-xl bg-fon p-3 text-sm text-xira">
                 Bron qilish uchun tepadagi test panelida «Mijoz» rolini tanlang.
               </p>
             )}

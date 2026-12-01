@@ -48,18 +48,20 @@ def metasiz(s):
 # ---------------- Mijoz sahifalari ----------------
 n = "BoshSahifa.tsx"
 s = oq("src/app/(sayt)/page.tsx")
-s = al(s, 'import { joylarRoyxati, joylarSoni } from "@/lib/sorovlar/joylar";\nimport { mijozBronlari } from "@/lib/sorovlar/bronlar";\nimport { joriyFoydalanuvchi } from "@/lib/testRejim";',
-       'import { joylarRoyxati, joylarSoni, mijozBronlari } from "../sorovlar";\nimport { useFoydalanuvchi } from "../foydalanuvchi";\nimport { useOmbor } from "../store";', n)
+s = al(s, 'import { joylarRoyxati, joylarSoni } from "@/lib/sorovlar/joylar";\nimport { keyingiBoshVaqtlar, mijozBronlari } from "@/lib/sorovlar/bronlar";\nimport { joriyFoydalanuvchi } from "@/lib/testRejim";',
+       'import { joylarRoyxati, joylarSoni, keyingiBoshVaqtlar, mijozBronlari } from "../sorovlar";\nimport { useFoydalanuvchi } from "../foydalanuvchi";\nimport { useOmbor } from "../store";', n)
 s = al(s, "export default async function BoshSahifa() {", "export function BoshSahifa() {\n  useOmbor();", n)
 s = al(s, """  const f = await joriyFoydalanuvchi();
-  const [joylar, sonlar, bronlar] = await Promise.all([
+  const [joylar, sonlar, bronlar, boshVaqtlar] = await Promise.all([
     joylarRoyxati(),
     joylarSoni(),
     f.mijozTelefon ? mijozBronlari(f.mijozTelefon) : Promise.resolve([]),
+    keyingiBoshVaqtlar(5),
   ]);""", """  const f = useFoydalanuvchi();
   const joylar = joylarRoyxati();
   const sonlar = joylarSoni();
-  const bronlar = f.mijozTelefon ? mijozBronlari(f.mijozTelefon) : [];""", n)
+  const bronlar = f.mijozTelefon ? mijozBronlari(f.mijozTelefon) : [];
+  const boshVaqtlar = keyingiBoshVaqtlar(5);""", n)
 yoz(n, s)
 
 n = "JoylarSahifasi.tsx"

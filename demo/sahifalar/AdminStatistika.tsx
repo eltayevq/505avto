@@ -45,12 +45,12 @@ export function AdminStatistika({ d }: { d?: string }) {
             {sanaMatn(s.joriy.boshSana, false)} – {sanaMatn(s.joriy.oxirSana, false)} · oldingi {kun} kunga nisbatan
           </p>
         </div>
-        <div className="inline-flex rounded-full bg-sirt p-1 shadow-karta">
+        <div className="inline-flex rounded-xl bg-sirt p-1">
           {DAVRLAR.map((x) => (
             <Link
               key={x.kun}
               href={`/admin?d=${x.kun}`}
-              className={cn("rounded-full px-4 py-1.5 text-sm font-medium", kun === x.kun ? "bg-siyoh text-white" : "text-xira hover:text-siyoh")}
+              className={cn("rounded-[10px] px-4 py-1.5 text-sm", kun === x.kun ? "bg-fon text-siyoh" : "text-xira hover:text-siyoh")}
             >
               {x.nom}
             </Link>
@@ -59,7 +59,7 @@ export function AdminStatistika({ d }: { d?: string }) {
       </div>
 
       {s.kechikkan > 0 && (
-        <Link href="/admin/bronlar?holat=kechikkan" className="flex items-center gap-3 rounded-karta border border-qizil/20 bg-qizil-och p-4 text-sm text-qizil">
+        <Link href="/admin/bronlar?holat=kechikkan" className="flex items-center gap-3 rounded-karta bg-qizil-och p-4 text-sm text-qizil">
           <AlertTriangle size={18} />
           <span>
             <b>{s.kechikkan} ta so&apos;rov</b>ga hamkor {SOROV_JAVOB_DAQIQA} daqiqada javob bermagan. Ko&apos;rish →

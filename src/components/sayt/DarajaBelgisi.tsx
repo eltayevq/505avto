@@ -1,14 +1,15 @@
 import { Clock3, Zap } from "lucide-react";
-import { Belgi } from "@/components/ui";
 import { DARAJA_BELGI } from "@/lib/matnlar";
 import type { Daraja } from "@/lib/turlar";
+import { cn } from "@/lib/cn";
 
-export function DarajaBelgisi({ daraja }: { daraja: Daraja }) {
+/** Tasdiqlanish turi: ingichka chegarali kichik yorliq */
+export function DarajaBelgisi({ daraja, className }: { daraja: Daraja; className?: string }) {
   const darhol = daraja !== "SOROV";
   return (
-    <Belgi rang={darhol ? "yashil" : "sariq"}>
-      {darhol ? <Zap size={12} className="fill-current" /> : <Clock3 size={12} />}
+    <span className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-chiziq px-2.5 py-1 text-xs leading-none text-siyoh", className)}>
+      {darhol ? <Zap size={12} className="fill-siyoh" /> : <Clock3 size={12} />}
       {DARAJA_BELGI[daraja]}
-    </Belgi>
+    </span>
   );
 }

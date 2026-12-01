@@ -1,32 +1,34 @@
 @import "tailwindcss";
 
 /* Dizayn tokenlari: och kulrang fon, oq kartalar, qora asosiy rang, ko'k urg'u */
-/* Dizayn: namunalar asosida — och kulrang fon, oq kartalar (20px), qora pill tugmalar, yumshoq havorang urg'u */
+/* Dizayn: minimal monoxrom — oq fon, och kulrang yuzalar, qora matn va tugmalar.
+   Soya, gradient va yorqin ranglar yo'q; holat ranglari faqat kichik nuqta va yumshoq fon sifatida. */
 @theme {
-  --color-fon: #f2f3f5;
-  --color-sirt: #ffffff;
-  --color-siyoh: #0b0b0c;
-  --color-xira: #8a8f98;
-  --color-xira-2: #b4b8bf;
-  --color-chiziq: #ececef;
-  --color-urgu: #3d6fd9;
-  --color-urgu-och: #e7eefb;
-  --color-tinch: #eef2fb;
-  --color-slate: #4a5568;
-  --color-yashil: #16a34a;
-  --color-yashil-och: #e7f6ec;
-  --color-sariq: #b45309;
-  --color-sariq-och: #fdf1e1;
-  --color-qizil: #e5484d;
-  --color-qizil-och: #fdecec;
-  --color-binafsha: #7c3aed;
-  --color-binafsha-och: #f1eafe;
+  --color-fon: #ffffff;
+  --color-sirt: #f4f4f5;
+  --color-sirt-2: #ebebed;
+  --color-siyoh: #111111;
+  --color-xira: #8b8b90;
+  --color-xira-2: #b9b9be;
+  --color-chiziq: #e6e6e8;
+  --color-urgu: #111111;
+  --color-urgu-och: #ebebed;
+  --color-tinch: #f4f4f5;
+  --color-slate: #111111;
+  --color-yashil: #2f7d4f;
+  --color-yashil-och: #e9f2ec;
+  --color-sariq: #8a6116;
+  --color-sariq-och: #f5efe2;
+  --color-qizil: #c0392b;
+  --color-qizil-och: #f8eae8;
+  --color-binafsha: #55489b;
+  --color-binafsha-och: #eeecf6;
 
   --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --radius-karta: 1.25rem;
+  --radius-karta: 1.5rem;
   --shadow-karta: none;
-  --shadow-suzuvchi: 0 12px 32px -12px rgb(16 24 40 / 0.28), 0 2px 6px rgb(16 24 40 / 0.06);
+  --shadow-suzuvchi: none;
 }
 
 html {
@@ -48,18 +50,6 @@ body {
   display: none;
 }
 
-/* Bosh sahifa tepasidagi yalpiz-ko'k gradient */
-.gradient-tepa {
-  background:
-    radial-gradient(70% 100% at 0% 0%, #d4f3e6 0%, transparent 65%),
-    radial-gradient(70% 110% at 100% 0%, #d5e3ff 0%, transparent 65%),
-    var(--color-fon);
-}
-
-.gradient-fab {
-  background: radial-gradient(circle at 32% 28%, #9af0d2 0%, #4f8df7 52%, #2b59f2 100%);
-  box-shadow: 0 10px 24px -6px rgb(47 91 255 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.4);
-}
 
 input,
 select,

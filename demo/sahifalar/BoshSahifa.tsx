@@ -1,209 +1,133 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  BadgeCheck,
-  CalendarClock,
-  CalendarCheck2,
-  Clock3,
-  MessageSquareText,
-  Search,
-  SlidersHorizontal,
-  Wallet,
-  Zap,
-} from "lucide-react";
-import { BolimSarlavha, HolatBelgisi, Karta } from "@/components/ui";
+import { ArrowUpRight, ChevronRight, Search } from "lucide-react";
+import { BolimSarlavha } from "@/components/ui";
 import { JoyKartasi } from "@/components/sayt/JoyKartasi";
 import { TurBelgisi } from "@/components/sayt/TurBelgisi";
-import { joylarRoyxati, joylarSoni, mijozBronlari } from "../sorovlar";
+import { joylarRoyxati, joylarSoni, keyingiBoshVaqtlar, mijozBronlari } from "../sorovlar";
 import { useFoydalanuvchi } from "../foydalanuvchi";
 import { useOmbor } from "../store";
-import { TUR_NOMI } from "@/lib/matnlar";
-import { TURLAR, type Tur } from "@/lib/turlar";
-import { nisbiySana, sanaQismlar, toshkentHozir } from "@/lib/vaqt";
-import { BRAND_NAME } from "@/config/brand";
+import { HOLAT_NOMI, TUR_NOMI } from "@/lib/matnlar";
+import { TURLAR, type Holat } from "@/lib/turlar";
+import { nisbiySana, toshkentHozir } from "@/lib/vaqt";
 
-const TUR_TAVSIF: Record<Tur, string> = {
-  SERVIS: "Diagnostika, moy, xodovoy",
-  MOYKA: "Kuzov, salon, motor",
-  DETAILING: "Polirovka, keramika",
-};
+const TUR_IZOH = { SERVIS: "diagnostika, moy, xodovoy", MOYKA: "kuzov, salon, motor", DETAILING: "polirovka, keramika" } as const;
 
 export function BoshSahifa() {
   useOmbor();
   const hozir = toshkentHozir();
-  const q = sanaQismlar(hozir.sana);
   const f = useFoydalanuvchi();
   const joylar = joylarRoyxati();
   const sonlar = joylarSoni();
   const bronlar = f.mijozTelefon ? mijozBronlari(f.mijozTelefon) : [];
-  const darhol = joylar.filter((j) => j.bronDarajasi !== "SOROV").slice(0, 8);
+  const boshVaqtlar = keyingiBoshVaqtlar(5);
+  const darhol = joylar.filter((j) => j.bronDarajasi !== "SOROV").slice(0, 6);
   const engYaxshi = [...joylar]
     .filter((j) => j.reyting.soni >= 3)
     .sort((a, b) => (b.reyting.ortacha ?? 0) - (a.reyting.ortacha ?? 0))
-    .slice(0, 6);
-
-  const faolBronlar = bronlar
+    .slice(0, 3);
+  const yaqin = bronlar
     .filter((b) => ["KUTILMOQDA", "VAQT_TAKLIF_QILINDI", "TASDIQLANDI", "JARAYONDA"].includes(b.holat) && b.sana >= hozir.sana)
-    .sort((a, b) => (a.sana + a.vaqt).localeCompare(b.sana + b.vaqt));
-  const sharhKutmoqda = bronlar.filter((b) => b.holat === "YAKUNLANDI" && !b.sharh).length;
-  const yaqin = faolBronlar[0];
+    .sort((a, b) => (a.sana + a.vaqt).localeCompare(b.sana + b.vaqt))[0];
 
   return (
-    <>
-      <section className="gradient-tepa">
-        <div className="mx-auto grid max-w-7xl gap-6 px-4 pb-10 pt-8 md:grid-cols-[1.2fr_1fr] md:items-end md:pb-14 md:pt-14">
-          <div>
-            <p className="text-sm text-xira">
-              {q.haftaToliq}, {Number(q.kun)}-{q.oyToliq}
-            </p>
-            <h1 className="mt-2 text-4xl font-medium leading-[1.1] tracking-tight md:text-5xl">
-              Servis va moyka
-              <br />
-              <span className="text-xira">navbatsiz, bir necha bosishda</span>
-            </h1>
-            <form action="/joylar" className="mt-6 flex max-w-xl items-center gap-2 rounded-full bg-sirt p-1.5 pl-4 shadow-karta">
-              <Search size={18} className="shrink-0 text-xira" />
-              <input
-                name="q"
-                placeholder="Moy almashtirish, moyka, polirovka..."
-                className="h-10 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-xira-2"
-              />
-              <button className="grid size-10 shrink-0 place-items-center rounded-full bg-siyoh text-white" aria-label="Qidirish">
-                <SlidersHorizontal size={17} />
-              </button>
-            </form>
-            <div className="mt-4 flex flex-wrap gap-2 text-xs text-xira">
-              <span className="inline-flex items-center gap-1 rounded-full bg-sirt/70 px-3 py-1.5">
-                <BadgeCheck size={14} className="text-urgu" /> Tekshirilgan joylar
-              </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-sirt/70 px-3 py-1.5">
-                <Clock3 size={14} className="text-yashil" /> Navbatsiz xizmat
-              </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-sirt/70 px-3 py-1.5">
-                <Wallet size={14} className="text-sariq" /> To&apos;lov joyida
-              </span>
-            </div>
-          </div>
+    <div className="mx-auto max-w-6xl px-4">
+      <section className="pt-6 md:pt-12">
+        <h1 className="text-[40px] font-medium leading-[1.05] tracking-tight md:text-6xl">
+          Servis va moyka
+          <br />
+          <span className="text-xira">navbatsiz</span>
+        </h1>
+        <form action="/joylar" className="mt-7 flex h-14 max-w-2xl items-center gap-3 rounded-2xl bg-sirt pl-4 pr-1.5">
+          <Search size={19} className="shrink-0 text-xira" />
+          <input
+            name="q"
+            placeholder="Xizmat yoki joy nomi"
+            className="h-full min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-xira"
+          />
+          <button className="h-11 rounded-xl bg-siyoh px-5 text-sm font-medium text-white">Qidirish</button>
+        </form>
 
-          <div className="space-y-3">
-            {yaqin ? (
-              <Link href={`/bron/${yaqin.kod}`} className="block">
-                <Karta className="flex items-center gap-3 p-4 transition hover:shadow-suzuvchi">
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm text-xira">Yaqin broningiz</p>
-                    <p className="truncate font-semibold">
-                      {yaqin.joy.nom} · {nisbiySana(yaqin.sana)}, {yaqin.vaqt}
-                    </p>
-                  </div>
-                  <HolatBelgisi holat={yaqin.holat} />
-                  <ArrowRight size={18} className="shrink-0 text-xira" />
-                </Karta>
-              </Link>
-            ) : (
-              <Link href="/joylar?darhol=1" className="block">
-                <Karta className="flex items-center gap-3 p-4 transition hover:shadow-suzuvchi">
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm text-xira">Bugun bo&apos;sh vaqt bor</p>
-                    <p className="truncate font-semibold">Darhol tasdiqlanadigan joylar</p>
-                  </div>
-                  <span className="rounded-full bg-siyoh px-2 py-0.5 text-xs text-white">{darhol.length} ta</span>
-                  <ArrowRight size={18} className="shrink-0 text-xira" />
-                </Karta>
-              </Link>
-            )}
-            <div className="grid grid-cols-2 gap-3">
-              <Link href="/mening-bronlarim">
-                <Karta className="h-full p-4 transition hover:shadow-suzuvchi">
-                  <div className="flex items-center justify-between text-xira">
-                    <CalendarCheck2 size={18} />
-                    <ArrowRight size={16} />
-                  </div>
-                  <p className="mt-4 text-2xl font-semibold">{f.mijozTelefon ? faolBronlar.length : "—"}</p>
-                  <p className="text-sm text-xira">Faol bronlar</p>
-                </Karta>
-              </Link>
-              <Link href="/mening-bronlarim">
-                <Karta className="h-full p-4 transition hover:shadow-suzuvchi">
-                  <div className="flex items-center justify-between text-xira">
-                    <MessageSquareText size={18} />
-                    <ArrowRight size={16} />
-                  </div>
-                  <p className="mt-4 text-2xl font-semibold">{f.mijozTelefon ? sharhKutmoqda : "—"}</p>
-                  <p className="text-sm text-xira">Sharh kutmoqda</p>
-                </Karta>
-              </Link>
-            </div>
-          </div>
+        <div className="mt-4 grid grid-cols-3 gap-2 md:gap-3">
+          {TURLAR.map((t) => (
+            <Link key={t} href={`/joylar?tur=${t}`} className="rounded-karta bg-sirt p-4 transition hover:bg-sirt-2">
+              <TurBelgisi tur={t} olcham="sm" />
+              <p className="mt-6 font-medium">{TUR_NOMI[t]}</p>
+              <p className="text-sm text-xira">
+                {sonlar[t] ?? 0} ta joy<span className="max-md:hidden"> · {TUR_IZOH[t]}</span>
+              </p>
+            </Link>
+          ))}
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl space-y-12 px-4 pt-2">
-        <section>
-          <BolimSarlavha>Nima kerak?</BolimSarlavha>
-          <div className="grid gap-3 sm:grid-cols-3">
-            {TURLAR.map((t) => (
-              <Link key={t} href={`/joylar?tur=${t}`}>
-                <Karta className="flex items-center gap-4 p-4 transition hover:shadow-suzuvchi">
-                  <TurBelgisi tur={t} olcham="lg" />
-                  <div className="min-w-0 flex-1">
-                    <p className="font-semibold">{TUR_NOMI[t]}</p>
-                    <p className="truncate text-sm text-xira">{TUR_TAVSIF[t]}</p>
-                  </div>
-                  <span className="text-sm text-xira">{sonlar[t] ?? 0} ta</span>
-                </Karta>
+      {yaqin && (
+        <Link href={`/bron/${yaqin.kod}`} className="mt-4 flex items-center gap-4 rounded-karta bg-siyoh p-5 text-white">
+          <div className="min-w-0 flex-1">
+            <p className="text-sm text-white/60">
+              Broningiz · {HOLAT_NOMI[yaqin.holat as Holat].toLowerCase()}
+            </p>
+            <p className="mt-0.5 truncate text-lg">
+              {yaqin.joy.nom}, {nisbiySana(yaqin.sana).toLowerCase()} {yaqin.vaqt}
+            </p>
+          </div>
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-siyoh">
+            <ChevronRight size={20} />
+          </span>
+        </Link>
+      )}
+
+      {boshVaqtlar.length > 0 && (
+        <section className="mt-12">
+          <BolimSarlavha havola="/joylar?darhol=1">Hozir bo&apos;sh</BolimSarlavha>
+          <div className="divide-y divide-chiziq rounded-karta bg-sirt px-5">
+            {boshVaqtlar.map((v) => (
+              <Link key={v.slug} href={`/joylar/${v.slug}#bron`} className="flex items-center gap-4 py-4">
+                <span className="w-14 shrink-0 text-xl tabular-nums">{v.vaqt}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate font-medium">{v.nom}</span>
+                  <span className="block truncate text-sm text-xira">
+                    {v.xizmat} · {v.tuman}
+                  </span>
+                </span>
+                <span className="text-sm text-xira">{nisbiySana(v.sana, hozir.sana).toLowerCase()}</span>
+                <ChevronRight size={18} className="shrink-0 text-xira-2" />
               </Link>
             ))}
           </div>
         </section>
+      )}
 
-        {darhol.length > 0 && (
-          <section>
-            <BolimSarlavha havola="/joylar?darhol=1">
-              <span className="inline-flex items-center gap-2">
-                <Zap size={18} className="fill-yashil text-yashil" /> Darhol tasdiqlanadi
-              </span>
-            </BolimSarlavha>
-            <div className="scroll-yashirin -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2">
-              {darhol.map((j) => (
-                <JoyKartasi key={j.id} joy={j} className="w-[300px] shrink-0 snap-start" />
-              ))}
-            </div>
-          </section>
-        )}
-
-        {engYaxshi.length > 0 && (
-          <section>
-            <BolimSarlavha havola="/joylar?saralash=reyting">Eng yuqori baholangan</BolimSarlavha>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {engYaxshi.map((j) => (
-                <JoyKartasi key={j.id} joy={j} />
-              ))}
-            </div>
-          </section>
-        )}
-
-        <section>
-          <BolimSarlavha>{BRAND_NAME} qanday ishlaydi</BolimSarlavha>
-          <div className="grid gap-3 md:grid-cols-3">
-            {[
-              { b: Search, s: "Taqqoslang", m: "Narx, reyting va haqiqiy mijozlar sharhlarini bir joyda ko'ring." },
-              { b: CalendarClock, s: "Vaqtni band qiling", m: "Bo'sh vaqtni tanlang. Ko'p joylar bronni darhol tasdiqlaydi, qolganlari 15 daqiqada javob beradi." },
-              { b: Wallet, s: "Navbatsiz xizmat oling", m: "Belgilangan vaqtda boring. To'lov joyida, xizmatdan keyin." },
-            ].map((x, i) => (
-              <Karta key={x.s} className="p-5">
-                <div className="flex items-center gap-3">
-                  <span className="grid size-10 place-items-center rounded-full bg-fon">
-                    <x.b size={18} />
-                  </span>
-                  <span className="text-sm text-xira">{i + 1}-qadam</span>
-                </div>
-                <p className="mt-4 font-semibold">{x.s}</p>
-                <p className="mt-1 text-sm text-xira">{x.m}</p>
-              </Karta>
+      {darhol.length > 0 && (
+        <section className="mt-12">
+          <BolimSarlavha havola="/joylar?darhol=1">Darhol tasdiqlanadi</BolimSarlavha>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {darhol.map((j) => (
+              <JoyKartasi key={j.id} joy={j} />
             ))}
           </div>
         </section>
-      </div>
-    </>
+      )}
+
+      {engYaxshi.length > 0 && (
+        <section className="mt-12">
+          <BolimSarlavha havola="/joylar?saralash=reyting">Yuqori baholangan</BolimSarlavha>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {engYaxshi.map((j) => (
+              <JoyKartasi key={j.id} joy={j} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <Link href="/hamkor" className="mt-12 flex items-center justify-between gap-4 rounded-karta bg-sirt p-5">
+        <div>
+          <p className="font-medium">Ustaxona yoki moykangiz bormi?</p>
+          <p className="text-sm text-xira">Bronlarni shu yerdan qabul qiling</p>
+        </div>
+        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-siyoh text-white">
+          <ArrowUpRight size={18} />
+        </span>
+      </Link>
+    </div>
   );
 }

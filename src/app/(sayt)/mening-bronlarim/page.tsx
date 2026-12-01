@@ -65,21 +65,21 @@ export default async function MeningBronlarim({ searchParams }: { searchParams: 
             <p className="text-sm text-white/70">Faol bronlar</p>
             <p className="mt-1 text-4xl font-medium tabular-nums">{faol.length}</p>
           </div>
-          <Link href="/joylar?darhol=1" className="rounded-full bg-white px-4 py-2 text-sm font-medium text-siyoh">
+          <Link href="/joylar?darhol=1" className="rounded-xl bg-white px-4 py-2 text-sm font-medium text-siyoh">
             Yangi bron
           </Link>
         </div>
         <div className="mt-5 grid grid-cols-2 gap-2">
-          <Link href={faol[0] ? `/bron/${faol[0].kod}` : "/joylar"} className="flex h-12 items-center justify-center gap-2 rounded-full bg-white/90 text-sm font-medium text-siyoh">
+          <Link href={faol[0] ? `/bron/${faol[0].kod}` : "/joylar"} className="flex h-12 items-center justify-center gap-2 rounded-xl bg-white/10 text-sm text-white">
             <CalendarClock size={17} /> {faol[0] ? "Yaqin bron" : "Joy tanlash"}
           </Link>
-          <Link href="/taqqoslash" className="flex h-12 items-center justify-center gap-2 rounded-full bg-white/90 text-sm font-medium text-siyoh">
+          <Link href="/taqqoslash" className="flex h-12 items-center justify-center gap-2 rounded-xl bg-white/10 text-sm text-white">
             <Scale size={17} /> Taqqoslash
           </Link>
         </div>
       </div>
 
-      <div className="mt-5 inline-flex rounded-full bg-sirt p-1">
+      <div className="mt-6 inline-flex rounded-xl bg-sirt p-1">
         {[
           { k: "faol", nom: `Faol (${faol.length})` },
           { k: "otgan", nom: `Tarix (${otgan.length})` },
@@ -88,8 +88,8 @@ export default async function MeningBronlarim({ searchParams }: { searchParams: 
             key={t.k}
             href={`/mening-bronlarim?tab=${t.k}`}
             className={cn(
-              "rounded-full px-5 py-2 text-sm font-medium transition",
-              tanlangan === t.k ? "bg-siyoh text-white" : "text-xira hover:text-siyoh",
+              "rounded-[10px] px-5 py-2 text-sm transition",
+              tanlangan === t.k ? "bg-fon text-siyoh" : "text-xira hover:text-siyoh",
             )}
           >
             {t.nom}

@@ -25,7 +25,7 @@ export default async function AdminJoylar({ searchParams }: { searchParams: Prom
           </p>
         </div>
         <div className="flex gap-2">
-          <form className="flex items-center gap-2 rounded-full bg-sirt px-3 shadow-karta">
+          <form className="flex items-center gap-2 rounded-xl bg-sirt px-3">
             <Search size={16} className="text-xira" />
             <input name="q" defaultValue={q} placeholder="Qidirish" className="h-10 w-40 bg-transparent text-sm outline-none" />
           </form>

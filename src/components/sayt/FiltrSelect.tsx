@@ -26,7 +26,7 @@ export function FiltrSelect({
   return (
     <label
       className={cn(
-        "relative inline-flex h-10 items-center gap-2 rounded-full border border-chiziq bg-sirt pl-3.5 pr-9 text-sm",
+        "relative inline-flex h-10 items-center gap-2 rounded-xl bg-sirt pl-3.5 pr-9 text-sm",
         kutish && "opacity-60",
         className,
       )}

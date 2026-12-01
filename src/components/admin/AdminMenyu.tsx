@@ -25,7 +25,7 @@ export function AdminMenyu({ kechikkan }: { kechikkan: number }) {
             href={b.href}
             className={cn(
               "inline-flex shrink-0 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition",
-              faol ? "bg-siyoh text-white" : "text-xira hover:bg-fon hover:text-siyoh",
+              faol ? "bg-fon text-siyoh" : "text-xira hover:text-siyoh",
             )}
           >
             <b.belgi size={18} />

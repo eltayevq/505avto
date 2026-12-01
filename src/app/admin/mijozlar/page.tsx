@@ -35,7 +35,7 @@ export default async function AdminMijozlar({ searchParams }: { searchParams: Pr
           </p>
         </div>
         <form>
-          <input name="q" defaultValue={q} placeholder="Ism yoki telefon" className="h-10 w-56 rounded-full bg-sirt px-4 text-sm shadow-karta outline-none" />
+          <input name="q" defaultValue={q} placeholder="Ism yoki telefon" className="h-10 w-56 rounded-xl bg-sirt px-4 text-sm outline-none" />
         </form>
       </div>
       <Karta className="overflow-x-auto">

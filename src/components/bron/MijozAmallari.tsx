@@ -98,7 +98,7 @@ export function SharhFormasi({ kod }: { kod: string }) {
                 size={28}
                 className={cn(
                   "transition",
-                  i <= (ustida || baho) ? "fill-amber-400 text-amber-400" : "fill-chiziq text-chiziq",
+                  i <= (ustida || baho) ? "fill-siyoh text-siyoh" : "fill-sirt-2 text-sirt-2",
                 )}
               />
             </button>

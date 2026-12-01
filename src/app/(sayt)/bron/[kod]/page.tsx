@@ -69,11 +69,11 @@ export default async function BronSahifasi({ params, searchParams }: Props) {
       </div>
 
       {sp.yangi && (
-        <div className="mt-4 flex items-center gap-3 rounded-karta bg-yashil-och p-4 text-yashil">
+        <div className="mt-4 flex items-center gap-3 rounded-karta bg-siyoh p-4 text-white">
           <PartyPopper size={22} className="shrink-0" />
           <div className="text-sm">
             <p className="font-semibold">{bron.darhol ? "Vaqt band qilindi!" : "So'rov yuborildi!"}</p>
-            <p className="text-yashil/80">
+            <p className="text-white/70">
               Bron kodini saqlab qo&apos;ying: <b>{bron.kod}</b>. Bronlaringiz «Bronlarim» bo&apos;limida turadi.
             </p>
           </div>
@@ -181,15 +181,12 @@ export default async function BronSahifasi({ params, searchParams }: Props) {
           </Karta>
         )}
         {holat === "TASDIQLANDI" && (
-          <Karta className="flex items-center gap-4 bg-siyoh p-5 text-white">
-            <CalendarClock size={28} className="shrink-0 text-white/70" />
-            <div className="flex-1">
-              <p className="text-sm text-white/70">Sizni kutishadi</p>
-              <p className="text-lg font-semibold">
-                {nisbiySana(bron.sana)}, {bron.vaqt}
-              </p>
-              <p className="text-sm text-white/70">Iltimos, 5–10 daqiqa oldin yetib boring.</p>
-            </div>
+          <Karta className="p-5">
+            <p className="text-sm text-xira">sizni kutishadi</p>
+            <p className="mt-0.5 text-3xl font-medium tracking-tight">
+              {nisbiySana(bron.sana)}, {bron.vaqt}
+            </p>
+            <p className="mt-1 text-sm text-xira">5–10 daqiqa oldin yetib boring</p>
           </Karta>
         )}
         {holat === "JARAYONDA" && (
@@ -240,7 +237,7 @@ export default async function BronSahifasi({ params, searchParams }: Props) {
           </Karta>
         )}
 
-        <a href={`tel:${bron.joy.telefon.replace(/\s/g, "")}`} className={tugma("asosiy", "lg", "h-14 w-full rounded-[14px]")}>
+        <a href={`tel:${bron.joy.telefon.replace(/\s/g, "")}`} className={tugma("asosiy", "lg", "w-full")}>
           <Phone size={18} /> Joyga qo&apos;ng&apos;iroq qilish
         </a>
 
@@ -293,8 +290,8 @@ export default async function BronSahifasi({ params, searchParams }: Props) {
         </div>
 
         {/* Tarix */}
-        <Karta className="bg-[#f6f6f7] p-5">
-          <div className="mx-auto mb-5 h-1 w-16 rounded-full bg-siyoh" />
+        <Karta className="p-5">
+          <p className="mb-4 text-sm text-xira">tarix</p>
           <ol className="space-y-0">
             {[...bron.tarix].reverse().map((t, i, arr) => {
               const v = lahzaToshkent(t.vaqt);

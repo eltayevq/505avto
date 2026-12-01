@@ -34,7 +34,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <aside className="border-b border-chiziq bg-sirt px-4 py-4 lg:sticky lg:top-0 lg:h-dvh lg:w-60 lg:shrink-0 lg:border-b-0 lg:border-r lg:py-6">
         <div className="mb-4 flex items-center justify-between lg:mb-8 lg:block">
           <Logo href="/admin" />
-          <p className="text-xs text-xira lg:mt-1 lg:pl-10">Admin paneli</p>
+          <p className="text-xs text-xira lg:mt-1">Admin paneli</p>
         </div>
         <AdminMenyu kechikkan={kechikkan} />
       </aside>

@@ -4,8 +4,8 @@ import { Logo } from "./Logo";
 
 export function Footer() {
   return (
-    <footer className="mt-16 border-t border-chiziq bg-sirt pb-28 md:pb-0">
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 md:grid-cols-[2fr_1fr_1fr]">
+    <footer className="mt-20 border-t border-chiziq pb-28 md:pb-0">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-[2fr_1fr_1fr]">
         <div>
           <Logo />
           <p className="mt-3 max-w-md text-sm text-xira">
@@ -32,7 +32,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-chiziq">
-        <p className="mx-auto max-w-7xl px-4 py-4 text-xs text-xira">
+        <p className="mx-auto max-w-6xl px-4 py-4 text-xs text-xira">
           © 2026 {BRAND_NAME}. Test rejimidagi MVP.
         </p>
       </div>

@@ -11,15 +11,15 @@ export function TaqqoslashPaneli() {
   const yol = usePathname();
   if (!r.length || yol.startsWith("/taqqoslash") || yol.startsWith("/bron")) return null;
   return (
-    <div className="fixed inset-x-0 bottom-24 z-30 flex justify-center px-4 md:bottom-6">
-      <div className="flex items-center gap-3 rounded-full bg-siyoh py-2 pl-4 pr-2 text-sm text-white shadow-suzuvchi">
+    <div className="fixed inset-x-0 bottom-28 z-30 flex justify-center px-4 md:bottom-6">
+      <div className="flex items-center gap-3 rounded-2xl bg-siyoh py-2 pl-4 pr-2 text-sm text-white">
         <Scale size={16} className="text-white/70" />
         <span>
           Taqqoslash: <b>{r.length}</b> / 3
         </span>
         <Link
           href={`/taqqoslash?j=${r.join(",")}`}
-          className="rounded-full bg-white px-3.5 py-1.5 font-medium text-siyoh"
+          className="rounded-[10px] bg-white px-3.5 py-1.5 font-medium text-siyoh"
         >
           {r.length < 2 ? "Yana tanlang" : "Solishtirish"}
         </Link>

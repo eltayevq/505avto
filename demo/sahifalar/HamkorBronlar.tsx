@@ -52,7 +52,7 @@ export function HamkorBronlar({ sp }: { sp: { tab?: string; sana?: string } }) {
             key={t.k}
             href={`/hamkor/bronlar?tab=${t.k}${sp.sana ? `&sana=${sp.sana}` : ""}`}
             className={cn(
-              "h-9 shrink-0 rounded-full px-4 text-sm font-medium leading-9 transition",
+              "h-9 shrink-0 rounded-xl px-4 text-sm leading-9 transition",
               tab === t.k ? "bg-siyoh text-white" : "bg-sirt text-xira hover:text-siyoh",
             )}
           >

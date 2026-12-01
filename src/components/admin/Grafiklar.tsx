@@ -4,7 +4,7 @@
  */
 import { cn } from "@/lib/cn";
 
-const SERIYA = "#257de0";
+const SERIYA = "#111111";
 
 function chiroyliMax(v: number) {
   // 4 ta teng oraliq, har biri 1/2/2.5/5 x 10^n — o'qda toza sonlar
