@@ -150,18 +150,35 @@ export async function ortachaJavobDaqiqa(joyId?: string, kundan = 30) {
 
 /** Bosh sahifa tablosi: darhol tasdiqlanadigan joylarning eng yaqin bo'sh vaqti */
 export async function keyingiBoshVaqtlar(limit = 6) {
+  // Hammasi 2 ta so'rovda: joylar jadvali bilan, so'ng 3 kunlik bandliklar; qolgani xotirada hisoblanadi
+  const hozir = toshkentHozir();
+  const kunlar = [0, 1, 2].map((i) => sanaQosh(hozir.sana, i));
   const joylar = await db.joy.findMany({
     where: { faol: true, bronDarajasi: { in: ["AJRATILGAN", "TOLIQ"] } },
-    include: { xizmatlar: { where: { faol: true }, orderBy: { tartib: "asc" } } },
+    include: {
+      ishVaqtlari: true,
+      ajratilganVaqtlar: true,
+      resurslar: true,
+      xizmatlar: { where: { faol: true }, orderBy: { tartib: "asc" } },
+    },
   });
-  const bugun = toshkentHozir().sana;
+  const bronlar = await db.bron.findMany({
+    where: { joyId: { in: joylar.map((j) => j.id) }, sana: { in: kunlar }, holat: { in: BAND_HOLATLAR } },
+    select: { joyId: true, sana: true, vaqt: true, tugashVaqti: true, resursId: true },
+  });
   const natija: { slug: string; nom: string; tuman: string; xizmat: string; sana: string; vaqt: string; qoldi?: number; tekshirilgan: boolean }[] = [];
   for (const j of joylar) {
     const x = j.xizmatlar[0];
     if (!x) continue;
-    for (let i = 0; i < 3; i++) {
-      const sana = sanaQosh(bugun, i);
-      const v = (await boshVaqtlarniHisobla(j.id, x.id, sana)).find((y) => y.bosh);
+    for (const sana of kunlar) {
+      const v = vaqtVariantlari({
+        joy: { ...j, bronDarajasi: j.bronDarajasi as Daraja },
+        davomiylik: x.davomiylik,
+        sana,
+        bronlar: bronlar.filter((b) => b.joyId === j.id && b.sana === sana),
+        hozir,
+        minOldindan: MIN_OLDINDAN_DAQIQA,
+      }).find((y) => y.bosh);
       if (v) {
         natija.push({ slug: j.slug, nom: j.nom, tuman: j.tuman, xizmat: x.nom, sana, vaqt: v.vaqt, qoldi: v.qoldi, tekshirilgan: j.tekshirilgan });
         break;
