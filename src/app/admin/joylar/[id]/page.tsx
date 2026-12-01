@@ -35,7 +35,7 @@ export default async function AdminJoy({ params, searchParams }: Props) {
   const tab = TABLAR.some((t) => t.k === sp.tab) ? sp.tab! : "asosiy";
   const joy = await db.joy.findUnique({
     where: { id },
-    include: { xizmatlar: { orderBy: { tartib: "asc" }, include: { _count: { select: { bronlar: true } } } }, _count: { select: { bronlar: true } } },
+    include: { xizmatlar: { orderBy: { tartib: "asc" }, include: { _count: { select: { bronlar: true } } } }, _count: { select: { bronlar: true } }, hamkorlar: { orderBy: { yaratilgan: "asc" } } },
   });
   if (!joy) notFound();
   const r = (await reytinglar([id])).get(id) ?? { ortacha: null, soni: 0 };
@@ -83,7 +83,7 @@ export default async function AdminJoy({ params, searchParams }: Props) {
       {tab === "asosiy" && (
         <>
           <Karta className="p-5">
-            <JoyFormasi joy={joy} />
+            <JoyFormasi joy={{ ...joy, hamkorTelefonlar: joy.hamkorlar.map((h) => h.telefon).join(", ") }} />
           </Karta>
           <Karta className="border border-qizil/20 p-5">
             <p className="font-semibold">Xavfli hudud</p>

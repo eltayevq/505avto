@@ -2,7 +2,7 @@ import { muddatiOtganlarniYop } from "@/lib/sorovlar/bronlar";
 import Link from "next/link";
 import { BellRing, CalendarCheck2, CalendarDays, Clock3, Inbox, Star, Timer } from "lucide-react";
 import { db } from "@/lib/db";
-import { joriyFoydalanuvchi } from "@/lib/testRejim";
+import { joriyFoydalanuvchi } from "@/lib/auth";
 import { BRON_INCLUDE, hamkorBronT, ortachaJavobDaqiqa } from "@/lib/sorovlar/bronlar";
 import { reytinglar } from "@/lib/sorovlar/joylar";
 import { BolimSarlavha, BoshHolat, Karta } from "@/components/ui";

@@ -25,7 +25,7 @@ export default async function YangiJoy({ searchParams }: { searchParams: Promise
           arizaId={ariza?.id}
           joy={
             ariza
-              ? { nom: ariza.joyNomi, tur: ariza.tur, tuman: ariza.tuman, manzil: ariza.manzil, telefon: ariza.telefon, tavsif: ariza.izoh ?? "", faol: true }
+              ? { nom: ariza.joyNomi, tur: ariza.tur, tuman: ariza.tuman, manzil: ariza.manzil, telefon: ariza.telefon, hamkorTelefonlar: ariza.telefon, tavsif: ariza.izoh ?? "", faol: true }
               : undefined
           }
         />

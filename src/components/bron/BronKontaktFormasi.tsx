@@ -70,8 +70,8 @@ export function BronKontaktFormasi({
         <Maydon label="Ismingiz" xato={x.ism}>
           <input name="ism" required value={q.ism} onChange={ozgar("ism")} autoComplete="name" placeholder="Aziz" className={inputKlass} />
         </Maydon>
-        <Maydon label="Telefon" xato={x.telefon}>
-          <input name="telefon" required type="tel" inputMode="tel" value={q.telefon} onChange={ozgar("telefon")} autoComplete="tel" placeholder="+998 90 123 45 67" className={inputKlass} />
+        <Maydon label="Telefon (SMS bilan tasdiqlangan)" xato={x.telefon}>
+          <input name="telefon" readOnly value={q.telefon} className={`${inputKlass} text-xira`} />
         </Maydon>
         <div className="grid grid-cols-[1fr_9rem] gap-3">
           <Maydon label="Mashina" xato={x.mashina}>

@@ -6,7 +6,7 @@ import { TurBelgisi } from "@/components/sayt/TurBelgisi";
 import { TekshirilganBelgi } from "@/components/sayt/TekshirilganBelgi";
 import { joylarRoyxati, joylarSoni } from "@/lib/sorovlar/joylar";
 import { keyingiBoshVaqtlar, mijozBronlari } from "@/lib/sorovlar/bronlar";
-import { joriyFoydalanuvchi } from "@/lib/testRejim";
+import { joriyFoydalanuvchi } from "@/lib/auth";
 import { HOLAT_NOMI, TUR_NOMI } from "@/lib/matnlar";
 import { TURLAR, type Holat } from "@/lib/turlar";
 import { nisbiySana, toshkentHozir } from "@/lib/vaqt";

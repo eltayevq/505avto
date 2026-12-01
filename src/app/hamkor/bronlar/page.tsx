@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Prisma } from "@prisma/client";
 import { CalendarX2 } from "lucide-react";
 import { db } from "@/lib/db";
-import { joriyFoydalanuvchi } from "@/lib/testRejim";
+import { joriyFoydalanuvchi } from "@/lib/auth";
 import { BRON_INCLUDE, hamkorBronT } from "@/lib/sorovlar/bronlar";
 import { BoshHolat } from "@/components/ui";
 import { HamkorBronKartasi } from "@/components/hamkor/HamkorBronKartasi";

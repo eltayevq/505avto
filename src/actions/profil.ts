@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { joriyFoydalanuvchi } from "@/lib/testRejim";
+import { joriyFoydalanuvchi } from "@/lib/auth";
 import { profilOl, profilYangila } from "@/lib/sorovlar/profil";
 import { kartaTogrimi, kartaTuri, muddatTogrimi, type BildirishnomaT, type ObunaT } from "@/lib/profil";
 import { davlatRaqamiNormal } from "@/lib/format";
@@ -9,8 +9,7 @@ import type { FormHolat } from "./bron";
 
 async function mijoz() {
   const f = await joriyFoydalanuvchi();
-  if (f.rol !== "MIJOZ") throw new Error("Profil faqat «Mijoz» rolida o'zgartiriladi");
-  if (!f.mijozTelefon) throw new Error("Avval telefon raqamingizni kiriting");
+  if (!f.mijozTelefon) throw new Error("Avval telefon raqamingiz bilan kiring");
   return f.mijozTelefon;
 }
 

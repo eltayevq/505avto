@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { ExternalLink, Store } from "lucide-react";
 import { db } from "@/lib/db";
-import { joriyFoydalanuvchi } from "@/lib/testRejim";
-import { rolniTanla } from "@/actions/rol";
-import { Belgi, Karta, tugma } from "@/components/ui";
+import { joriyFoydalanuvchi } from "@/lib/auth";
+import { Belgi, tugma } from "@/components/ui";
+import { PanelYopiq } from "@/components/kirish/PanelYopiq";
+import { HamkorJoyTanlash } from "@/components/hamkor/HamkorJoyTanlash";
 import { Logo } from "@/components/sayt/Logo";
 import { HamkorMenyu } from "@/components/hamkor/HamkorMenyu";
 import { DARAJA_NOMI, TUR_NOMI } from "@/lib/matnlar";
@@ -15,25 +16,30 @@ export default async function HamkorLayout({ children }: { children: React.React
   const f = await joriyFoydalanuvchi();
   const joy = f.hamkorJoyId ? await db.joy.findUnique({ where: { id: f.hamkorJoyId } }) : null;
 
-  if (f.rol !== "HAMKOR" || !joy) {
+  if (!f.kirgan) {
     return (
-      <div className="mx-auto max-w-md px-4 py-20">
-        <Karta className="p-6 text-center">
-          <span className="mx-auto grid size-12 place-items-center rounded-full bg-fon">
-            <Store size={22} />
-          </span>
-          <h1 className="mt-4 text-xl font-medium">Hamkor paneli</h1>
-          <p className="mt-1 text-sm text-xira">
-            Bu bo&apos;lim ustaxona va moykalar uchun. Test rejimida «Hamkor» rolini tanlang.
-          </p>
-          <form action={rolniTanla} className="mt-5">
-            <input type="hidden" name="rol" value="HAMKOR" />
-            <button className={tugma("asosiy", "md", "w-full")}>Hamkor sifatida kirish</button>
-          </form>
-        </Karta>
-      </div>
+      <PanelYopiq
+        belgi={<Store size={22} />}
+        sarlavha="Hamkor paneli"
+        matn="Joyingizga biriktirilgan telefon raqami bilan kiring."
+        kirishManzili="/kirish?qayerga=/hamkor&sabab=hamkor"
+        havola={{ href: "/hamkor-bolish", matn: "Joyingizni qo'shish" }}
+      />
     );
   }
+  if (!joy) {
+    return (
+      <PanelYopiq
+        belgi={<Store size={22} />}
+        sarlavha="Bu raqamga joy biriktirilmagan"
+        matn={`${f.telefon} raqami hech qaysi joyning hamkori emas. Joyingizni qo'shish uchun ariza qoldiring yoki admin raqamingizni joyga biriktirsin.`}
+        havola={{ href: "/hamkor-bolish", matn: "Hamkor bo'lish arizasi" }}
+        chiqishBor
+      />
+    );
+  }
+  // Admin istalgan joy panelini ochadi; hamkor — faqat o'z joylarini
+  const tanlovJoylari = f.adminmi ? await db.joy.findMany({ select: { id: true, nom: true }, orderBy: { nom: "asc" } }) : f.hamkorJoylari;
 
   return (
     <div className="min-h-dvh pb-16">
@@ -48,7 +54,8 @@ export default async function HamkorLayout({ children }: { children: React.React
                 <p className="font-semibold leading-tight">{joy.nom}</p>
               </div>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex min-w-0 flex-wrap items-center gap-2">
+              {tanlovJoylari.length > 1 && <HamkorJoyTanlash joylar={tanlovJoylari} tanlangan={joy.id} />}
               <Belgi rang="kok">{DARAJA_NOMI[joy.bronDarajasi as Daraja]}</Belgi>
               {!joy.faol && <Belgi rang="qizil">Saytda ko&apos;rinmaydi</Belgi>}
               <Link href={`/joylar/${joy.slug}`} className={tugma("ikkilamchi", "sm")}>

@@ -42,6 +42,7 @@ export function BronFormasi({
   bugun: string;
   oldingaKun: number;
   boshlangichXizmat?: string;
+  /** Foydalanuvchi kirganmi (kirmagan bo'lsa avval SMS orqali kirish sahifasiga o'tadi) */
   mijozRolida: boolean;
   joySlug: string;
   /** To'ldirilgan profil bo'lsa — bron bir bosishda; aks holda alohida sahifaga o'tiladi */
@@ -260,7 +261,12 @@ export function BronFormasi({
                 </p>
               </div>
               {!mijozRolida ? (
-                <p className="max-w-[45%] text-right text-sm text-xira">Bron uchun test panelida «Mijoz» rolini tanlang</p>
+                <Link
+                  href={`/kirish?sabab=bron&qayerga=${encodeURIComponent(`/bron-qilish?joy=${joySlug}&xizmat=${xizmatId}&sana=${sana}&vaqt=${vaqt}`)}`}
+                  className={tugma("asosiy", "lg", "px-8")}
+                >
+                  {darhol ? "Band qilish" : "So'rov yuborish"}
+                </Link>
               ) : profil ? (
                 <form onSubmit={saqlabYubor(amal)}>
                   <input type="hidden" name="joyId" value={joyId} />

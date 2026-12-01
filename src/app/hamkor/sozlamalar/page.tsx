@@ -1,4 +1,4 @@
-import { joriyFoydalanuvchi } from "@/lib/testRejim";
+import { joriyFoydalanuvchi } from "@/lib/auth";
 import { JadvalSozlamalari } from "@/components/jadval/JadvalSozlamalari";
 
 export const metadata = { title: "Vaqt va jadval" };

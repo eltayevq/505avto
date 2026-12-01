@@ -1,6 +1,5 @@
 "use server";
 
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
@@ -8,8 +7,8 @@ import { SOROV_JAVOB_DAQIQA } from "@/config/brand";
 import { bronKodi } from "@/lib/bron/kod";
 import { tugashVaqti } from "@/lib/bron/vaqtlar";
 import { AmalXatosi, boshVaqtlarniHisobla, holatniOzgartir, xatoMatni } from "@/lib/sorovlar/bronlar";
-import { joriyFoydalanuvchi, MIJOZ_TEL_COOKIE } from "@/lib/testRejim";
-import { davlatRaqamiNormal, telefonNormal } from "@/lib/format";
+import { joriyFoydalanuvchi } from "@/lib/auth";
+import { davlatRaqamiNormal } from "@/lib/format";
 import { profilOl, profilYangila } from "@/lib/sorovlar/profil";
 import { isSana, isVaqt, toshkentHozir } from "@/lib/vaqt";
 import type { Daraja } from "@/lib/turlar";
@@ -25,21 +24,21 @@ const matn = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
 /** Mijoz bron yaratadi */
 export async function bronYarat(_: FormHolat, fd: FormData): Promise<FormHolat> {
   const f = await joriyFoydalanuvchi();
-  if (f.rol !== "MIJOZ") return { xato: "Bron qilish uchun test rejimida «Mijoz» rolini tanlang." };
+  if (!f.kirgan || !f.telefon) return { xato: "Bron qilish uchun avval telefon raqamingiz bilan kiring." };
 
   const joyId = matn(fd, "joyId");
   const xizmatId = matn(fd, "xizmatId");
   const sana = matn(fd, "sana");
   const vaqt = matn(fd, "vaqt");
   const ism = matn(fd, "ism");
-  const telefon = telefonNormal(matn(fd, "telefon"));
+  // Telefon — SMS bilan tasdiqlangan raqam; formadagi qiymatga ishonilmaydi
+  const telefon = f.telefon;
   const mashina = matn(fd, "mashina");
   const davlatRaqami = davlatRaqamiNormal(matn(fd, "davlatRaqami"));
   const izoh = matn(fd, "izoh") || null;
 
   const mx: Record<string, string> = {};
   if (ism.length < 2) mx.ism = "Ismingizni kiriting";
-  if (!telefon) mx.telefon = "Telefon raqami noto'g'ri";
   if (mashina.length < 2) mx.mashina = "Mashina modelini kiriting";
   if (!davlatRaqami) mx.davlatRaqami = "Davlat raqamini to'liq kiriting, masalan: 01 A 123 BC yoki 01 H 123456";
   if (izoh && izoh.length > 300) mx.izoh = "Izoh 300 belgidan oshmasin";
@@ -93,7 +92,6 @@ export async function bronYarat(_: FormHolat, fd: FormData): Promise<FormHolat> 
     return { xato: xatoMatni(e) };
   }
 
-  (await cookies()).set(MIJOZ_TEL_COOKIE, telefon!, { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
   // Keyingi bron bir bosishda bo'lishi uchun ism va mashina profilga yoziladi
   try {
     const p = await profilOl(telefon!);
@@ -113,9 +111,10 @@ export async function bronYarat(_: FormHolat, fd: FormData): Promise<FormHolat> 
 
 async function mijozBroni(kod: string) {
   const f = await joriyFoydalanuvchi();
-  if (f.rol !== "MIJOZ") throw new AmalXatosi("Bu amal uchun «Mijoz» rolini tanlang");
+  if (!f.kirgan) throw new AmalXatosi("Avval telefon raqamingiz bilan kiring");
   const bron = await db.bron.findUnique({ where: { kod }, include: { joy: { include: { ishVaqtlari: true } }, xizmat: true } });
-  if (!bron) throw new AmalXatosi("Bron topilmadi");
+  // Bronni faqat uni qilgan raqam egasi boshqaradi
+  if (!bron || bron.mijozTelefon !== f.telefon) throw new AmalXatosi("Bron topilmadi");
   return bron;
 }
 

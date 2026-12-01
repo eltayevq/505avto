@@ -3,10 +3,9 @@ import Link from "next/link";
 import { CalendarClock, CalendarX2, Phone, Scale } from "lucide-react";
 import { BoshHolat, Karta, tugma } from "@/components/ui";
 import { BronKartasi } from "@/components/bron/BronKartasi";
-import { TelefonFormasi } from "@/components/bron/TelefonFormasi";
-import { mijozTelefoniniUnut } from "@/actions/rol";
+import { KirishTaklifi } from "@/components/kirish/KirishTaklifi";
 import { mijozBronlari } from "@/lib/sorovlar/bronlar";
-import { joriyFoydalanuvchi } from "@/lib/testRejim";
+import { joriyFoydalanuvchi } from "@/lib/auth";
 import { BAND_HOLATLAR, type Holat } from "@/lib/turlar";
 import { toshkentHozir } from "@/lib/vaqt";
 import { cn } from "@/lib/cn";
@@ -20,20 +19,8 @@ export default async function MeningBronlarim({ searchParams }: { searchParams: 
   if (!f.mijozTelefon) {
     return (
       <div className="mx-auto max-w-md px-4 pt-10">
-        <h1 className="text-3xl font-medium tracking-tight">Bronlarim</h1>
-        <Karta className="mt-6 p-5">
-          <div className="mb-4 flex items-center gap-3">
-            <span className="grid size-10 place-items-center rounded-full bg-fon">
-              <Phone size={18} />
-            </span>
-            <div>
-              <p className="font-semibold">Telefon raqamingizni kiriting</p>
-              <p className="text-sm text-xira">Bron qilganda yozgan raqamingiz bo&apos;yicha topamiz</p>
-            </div>
-          </div>
-          <TelefonFormasi />
-          <p className="mt-3 text-center text-xs text-xira">Test uchun: +998 90 000 00 01</p>
-        </Karta>
+        <h1 className="mb-6 text-3xl font-medium tracking-tight">Bronlarim</h1>
+        <KirishTaklifi qayerga="/mening-bronlarim" matn="Bronlaringizni ko'rish uchun telefon raqamingiz bilan kiring" />
       </div>
     );
   }
@@ -54,9 +41,6 @@ export default async function MeningBronlarim({ searchParams }: { searchParams: 
           <h1 className="text-3xl font-medium tracking-tight md:text-4xl">Bronlarim</h1>
           <p className="mt-1 text-sm text-xira">{f.mijozTelefon}</p>
         </div>
-        <form action={mijozTelefoniniUnut}>
-          <button className={tugma("shaffof", "sm")}>Boshqa raqam</button>
-        </form>
       </div>
 
       <div className="mt-5 rounded-karta bg-siyoh p-5 text-white">

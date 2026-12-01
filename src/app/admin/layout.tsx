@@ -1,8 +1,8 @@
-import { ShieldCheck } from "lucide-react";
+import { KeyRound, ShieldCheck } from "lucide-react";
 import { db } from "@/lib/db";
-import { joriyFoydalanuvchi } from "@/lib/testRejim";
-import { rolniTanla } from "@/actions/rol";
-import { Karta, tugma } from "@/components/ui";
+import { adminParolBor, joriyFoydalanuvchi } from "@/lib/auth";
+import { PanelYopiq } from "@/components/kirish/PanelYopiq";
+import { AdminParolFormasi } from "@/components/kirish/AdminParolFormasi";
 import { Logo } from "@/components/sayt/Logo";
 import { AdminMenyu } from "@/components/admin/AdminMenyu";
 
@@ -10,22 +10,29 @@ export const metadata = { title: { default: "Admin paneli", template: "%s · Adm
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const f = await joriyFoydalanuvchi();
-  if (f.rol !== "ADMIN") {
+  if (!f.kirgan) {
     return (
-      <div className="mx-auto max-w-md px-4 py-20">
-        <Karta className="p-6 text-center">
-          <span className="mx-auto grid size-12 place-items-center rounded-full bg-fon">
-            <ShieldCheck size={22} />
-          </span>
-          <h1 className="mt-4 text-xl font-medium">Admin paneli</h1>
-          <p className="mt-1 text-sm text-xira">Bu bo&apos;lim platforma administratori uchun. Test rejimida «Admin» rolini tanlang.</p>
-          <form action={rolniTanla} className="mt-5">
-            <input type="hidden" name="rol" value="ADMIN" />
-            <button className={tugma("asosiy", "md", "w-full")}>Admin sifatida kirish</button>
-          </form>
-        </Karta>
-      </div>
+      <PanelYopiq belgi={<ShieldCheck size={22} />} sarlavha="Admin paneli" matn="Admin raqami bilan kiring." kirishManzili="/kirish?qayerga=/admin&sabab=admin" />
     );
+  }
+  if (f.adminParolKerak) {
+    return (
+      <PanelYopiq
+        belgi={<KeyRound size={22} />}
+        sarlavha="Admin paroli"
+        matn={
+          adminParolBor()
+            ? "Xavfsizlik uchun admin parolini kiriting."
+            : "SMS xizmati hali ulanmagan, shuning uchun admin panel faqat parol bilan ochiladi. Vercel sozlamalarida ADMIN_PAROL o'zgaruvchisini qo'shing."
+        }
+        chiqishBor
+      >
+        {adminParolBor() && <AdminParolFormasi />}
+      </PanelYopiq>
+    );
+  }
+  if (!f.adminmi) {
+    return <PanelYopiq belgi={<ShieldCheck size={22} />} sarlavha="Ruxsat yo'q" matn={`${f.telefon} raqami admin emas.`} chiqishBor havola={{ href: "/", matn: "Saytga qaytish" }} />;
   }
   const [kechikkan, arizalar] = await Promise.all([
     db.bron.count({ where: { holat: "KUTILMOQDA", javobMuddati: { lt: new Date() } } }),

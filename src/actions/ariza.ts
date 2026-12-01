@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
-import { adminTalab } from "@/lib/testRejim";
+import { adminTalab } from "@/lib/auth";
 import { telefonNormal } from "@/lib/format";
 import { isTur, TUMANLAR } from "@/lib/turlar";
 import { xatoMatni } from "@/lib/sorovlar/bronlar";

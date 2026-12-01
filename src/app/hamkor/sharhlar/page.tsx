@@ -1,6 +1,6 @@
 import { MessageSquareText } from "lucide-react";
 import { db } from "@/lib/db";
-import { joriyFoydalanuvchi } from "@/lib/testRejim";
+import { joriyFoydalanuvchi } from "@/lib/auth";
 import { reytinglar } from "@/lib/sorovlar/joylar";
 import { Belgi, BoshHolat, Karta, Yulduzlar } from "@/components/ui";
 import { SharhJavobi } from "@/components/hamkor/SharhJavobi";

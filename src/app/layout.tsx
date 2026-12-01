@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { BRAND_NAME, SAYT_URL } from "@/config/brand";
-import { TestRejimPaneli } from "@/components/TestRejimPaneli";
+import { smsTestRejimi } from "@/lib/sms";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext"] });
 
@@ -24,7 +24,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="uz" className={`${inter.variable} antialiased`}>
       <body className="min-h-dvh font-sans">
-        <TestRejimPaneli />
+        {smsTestRejimi() && (
+          <p className="bg-sirt px-4 py-1.5 text-center text-xs text-xira">Sayt test rejimida ishlamoqda: SMS kod ekranda ko&apos;rsatiladi</p>
+        )}
         {children}
       </body>
     </html>

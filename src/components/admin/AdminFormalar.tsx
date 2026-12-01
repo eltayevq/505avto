@@ -53,6 +53,8 @@ export interface JoyFormaT {
   bronDarajasi: string;
   tekshirilgan: boolean;
   faol: boolean;
+  /** Vergul bilan ajratilgan hamkor telefonlari */
+  hamkorTelefonlar?: string;
 }
 
 export function JoyFormasi({ joy, arizaId }: { joy?: Partial<JoyFormaT>; arizaId?: string }) {
@@ -99,6 +101,14 @@ export function JoyFormasi({ joy, arizaId }: { joy?: Partial<JoyFormaT>; arizaId
           <input name="telefon" defaultValue={joy?.telefon} required className={inputKlass} placeholder="+998 90 123 45 67" />
         </Maydon>
       </div>
+      <Maydon label="Hamkor telefonlari (hamkor paneliga shu raqamlar bilan kiriladi)" xato={x.hamkorTelefonlar}>
+        <input
+          name="hamkorTelefonlar"
+          defaultValue={joy?.hamkorTelefonlar ?? ""}
+          className={inputKlass}
+          placeholder="+998 90 123 45 67, +998 91 234 56 78"
+        />
+      </Maydon>
       <Maydon label="Tavsif">
         <textarea name="tavsif" defaultValue={joy?.tavsif} rows={3} className={textareaKlass} placeholder="Joy haqida qisqacha: tajriba, uskunalar, afzalliklar" />
       </Maydon>

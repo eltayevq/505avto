@@ -13,7 +13,7 @@ import {
   mashinaQosh,
   obunaniOzgartir,
 } from "@/actions/profil";
-import { mijozTelefoniniUnut } from "@/actions/rol";
+import { chiqishAmali } from "@/actions/kirish";
 import type { FormHolat } from "@/actions/bron";
 import { HolatBelgisi, inputKlass, tugma } from "@/components/ui";
 import { OBUNA_REJALAR, type BildirishnomaT, type ProfilT } from "@/lib/profil";
@@ -67,14 +67,16 @@ export function ProfilSahifasi({
   bronlar,
   statistika,
   bolim,
+  panellar,
 }: {
+  panellar?: { hamkor: boolean; admin: boolean };
   profil: ProfilT;
   bronlar: ProfilBronT[];
   statistika: { jami: number; yakunlangan: number; sharhlar: number };
   bolim?: string;
 }) {
   const b = PROFIL_BOLIMLARI.find((x) => x.k === bolim);
-  if (!b) return <ProfilMenyu profil={profil} bronlar={bronlar} />;
+  if (!b) return <ProfilMenyu profil={profil} bronlar={bronlar} panellar={panellar} />;
 
   const asosiy = profil.kartalar.find((k) => k.asosiy);
   return (
@@ -96,7 +98,7 @@ export function ProfilSahifasi({
 }
 
 /** Profil bosh sahifasi: ism va qisqa bo'limlar ro'yxati */
-function ProfilMenyu({ profil, bronlar }: { profil: ProfilT; bronlar: ProfilBronT[] }) {
+function ProfilMenyu({ profil, bronlar, panellar }: { profil: ProfilT; bronlar: ProfilBronT[]; panellar?: { hamkor: boolean; admin: boolean } }) {
   const asosiy = profil.kartalar.find((k) => k.asosiy);
   const faol = bronlar.filter((b) => ["KUTILMOQDA", "VAQT_TAKLIF_QILINDI", "TASDIQLANDI", "JARAYONDA"].includes(b.holat)).length;
   const qiymat: Record<string, string> = {
@@ -112,7 +114,7 @@ function ProfilMenyu({ profil, bronlar }: { profil: ProfilT; bronlar: ProfilBron
   return (
     <div className="mx-auto max-w-xl px-4 pt-4 md:pt-8">
       <div className="flex justify-end">
-        <form action={mijozTelefoniniUnut}>
+        <form action={chiqishAmali}>
           <button aria-label="Chiqish" title="Chiqish" className="-mr-2 grid size-10 place-items-center rounded-full hover:bg-sirt">
             <LogOut size={22} />
           </button>
@@ -138,6 +140,20 @@ function ProfilMenyu({ profil, bronlar }: { profil: ProfilT; bronlar: ProfilBron
           </Link>
         ))}
       </nav>
+      {(panellar?.hamkor || panellar?.admin) && (
+        <div className="mt-8 grid grid-cols-1 gap-2 sm:grid-cols-2">
+          {panellar.hamkor && (
+            <Link href="/hamkor" className={tugma("ikkilamchi", "lg", "w-full")}>
+              Hamkor paneli
+            </Link>
+          )}
+          {panellar.admin && (
+            <Link href="/admin" className={tugma("ikkilamchi", "lg", "w-full")}>
+              Admin paneli
+            </Link>
+          )}
+        </div>
+      )}
     </div>
   );
 }

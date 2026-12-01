@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { joyBatafsil } from "@/lib/sorovlar/joylar";
 import { profilOl } from "@/lib/sorovlar/profil";
-import { joriyFoydalanuvchi } from "@/lib/testRejim";
+import { joriyFoydalanuvchi } from "@/lib/auth";
+import { redirect } from "next/navigation";
 import { isSana, isVaqt } from "@/lib/vaqt";
 import { BronKontaktFormasi } from "@/components/bron/BronKontaktFormasi";
 
@@ -14,6 +15,10 @@ export default async function BronQilish({ searchParams }: { searchParams: Promi
   const joy = sp.joy ? await joyBatafsil(sp.joy) : null;
   const xizmat = joy?.xizmatlar.find((x) => x.id === sp.xizmat);
   if (!joy || !joy.faol || !xizmat || !isSana(sp.sana) || !isVaqt(sp.vaqt)) notFound();
+  if (!f.kirgan) {
+    const bu = `/bron-qilish?${new URLSearchParams(Object.entries(sp).filter((x): x is [string, string] => !!x[1])).toString()}`;
+    redirect(`/kirish?sabab=bron&qayerga=${encodeURIComponent(bu)}`);
+  }
   const profil = f.mijozTelefon ? await profilOl(f.mijozTelefon) : null;
   return (
     <BronKontaktFormasi
@@ -27,7 +32,7 @@ export default async function BronQilish({ searchParams }: { searchParams: Promi
         mashina: (profil?.mashinalar.find((m) => m.raqam) ?? profil?.mashinalar[0])?.model ?? "",
         davlatRaqami: (profil?.mashinalar.find((m) => m.raqam) ?? profil?.mashinalar[0])?.raqam ?? "",
       }}
-      mijozRolida={f.rol === "MIJOZ"}
+      mijozRolida={f.kirgan}
     />
   );
 }

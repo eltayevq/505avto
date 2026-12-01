@@ -7,7 +7,7 @@ import { TaqqoslashTugmasi } from "@/components/sayt/TaqqoslashTugmasi";
 import { TekshirilganBelgi } from "@/components/sayt/TekshirilganBelgi";
 import { BronFormasi } from "@/components/bron/BronFormasi";
 import { joyBatafsil } from "@/lib/sorovlar/joylar";
-import { joriyFoydalanuvchi } from "@/lib/testRejim";
+import { joriyFoydalanuvchi } from "@/lib/auth";
 import { profilOl } from "@/lib/sorovlar/profil";
 import { davomiylik, narxOraligi } from "@/lib/format";
 import { HAFTA_KUNLARI, TUR_NOMI } from "@/lib/matnlar";
@@ -28,7 +28,7 @@ export default async function JoySahifasi({ params, searchParams }: Props) {
   const { slug } = await params;
   const sp = await searchParams;
   const [joy, f] = await Promise.all([joyBatafsil(slug), joriyFoydalanuvchi()]);
-  if (!joy || (!joy.faol && f.rol !== "ADMIN")) notFound();
+  if (!joy || (!joy.faol && !f.adminmi)) notFound();
 
   const hozir = toshkentHozir();
   // Profil to'ldirilgan bo'lsa (ism va mashina bor) — bron bir bosishda
@@ -152,7 +152,7 @@ export default async function JoySahifasi({ params, searchParams }: Props) {
                 bugun={hozir.sana}
                 oldingaKun={BRON_OLDINGA_KUN}
                 boshlangichXizmat={sp.xizmat}
-                mijozRolida={f.rol === "MIJOZ"}
+                mijozRolida={f.kirgan}
                 joySlug={joy.slug}
                 profil={tayyorProfil}
               />

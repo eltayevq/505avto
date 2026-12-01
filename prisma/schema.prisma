@@ -35,6 +35,7 @@ model Joy {
   bronlar           Bron[]
   sharhlar          Sharh[]
   tashriflar        Tashrif[]
+  hamkorlar JoyHamkor[]
 }
 
 model Xizmat {
@@ -205,4 +206,44 @@ model HamkorAriza {
   yaratilgan DateTime @default(now())
 
   @@index([holat])
+}
+
+/// Joyni boshqaradigan hamkor telefonlari (bir joyda bir nechta xodim bo'lishi mumkin)
+model JoyHamkor {
+  id         String   @id @default(cuid())
+  joyId      String
+  telefon    String
+  yaratilgan DateTime @default(now())
+
+  joy Joy @relation(fields: [joyId], references: [id], onDelete: Cascade)
+
+  @@unique([joyId, telefon])
+  @@index([telefon])
+}
+
+/// SMS orqali yuborilgan tasdiqlash kodi (kodning o'zi emas, xeshi saqlanadi)
+model SmsKod {
+  id         String   @id @default(cuid())
+  telefon    String
+  kodXesh    String
+  muddat     DateTime
+  urinish    Int      @default(0)
+  ishlatildi Boolean  @default(false)
+  ip         String?
+  yaratilgan DateTime @default(now())
+
+  @@index([telefon, yaratilgan])
+  @@index([ip, yaratilgan])
+}
+
+/// Kirgan foydalanuvchi sessiyasi (cookie'dagi tokenning xeshi)
+model Sessiya {
+  id                String   @id @default(cuid())
+  tokenXesh         String   @unique
+  telefon           String
+  adminTasdiqlangan Boolean  @default(false)
+  muddat            DateTime
+  yaratilgan        DateTime @default(now())
+
+  @@index([telefon])
 }

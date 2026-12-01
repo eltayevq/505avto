@@ -26,10 +26,24 @@ Testlar: `npm test`
 
 Har `main` ga push qilinganda Vercel saytni avtomatik yangilaydi.
 
-## Test rejimi
+## Kirish (SMS)
 
-Login yo'q. Sayt tepasidagi panelda **Mijoz / Hamkor / Admin** rolini tanlang;
-Hamkor rolida qaysi joy nomidan ishlashni tanlaysiz. Test mijoz telefoni: `+998 90 000 00 01`.
+Foydalanuvchi telefon raqamini kiritadi, unga 6 xonali kod keladi (5 daqiqa amal qiladi, 5 ta urinish,
+1 daqiqada bitta, soatiga 5 ta kod). Sessiya 60 kun, httpOnly cookie; bazada faqat token va kod xeshlari saqlanadi.
+
+- **Mijoz** — har qanday kirgan foydalanuvchi. Bron faqat kirib (raqam tasdiqlanib) qilinadi; bronni faqat egasi boshqaradi.
+- **Hamkor** — admin joy sahifasida «Hamkor telefonlari» maydoniga yozgan raqam(lar).
+- **Admin** — `ADMIN_TELEFONLAR` dagi raqam(lar). `ADMIN_PAROL` o'rnatilsa, admin panelga parol bilan ham kiriladi.
+
+| O'zgaruvchi | Vazifasi |
+|---|---|
+| `ADMIN_TELEFONLAR` | Admin raqamlari, vergul bilan: `+998 90 123 45 67, +998 91 ...` |
+| `ADMIN_PAROL` | Admin paneli paroli. SMS test rejimida **majburiy** (aks holda admin panel yopiq) |
+| `ESKIZ_EMAIL`, `ESKIZ_PAROL` | Eskiz.uz hisobi. Bo'lmasa — test rejimi: kod SMS o'rniga ekranda chiqadi |
+| `ESKIZ_YUBORUVCHI` | Eskiz'dagi jo'natuvchi nomi (standart: `4546`) |
+| `SESSIYA_SIRI` | Ixtiyoriy: kod va token xeshlari uchun maxfiy kalit |
+
+Eskiz'da SMS shabloni: `505 Avto: kirish kodi %d. Kodni hech kimga bermang.`
 
 ## Bron darajalari
 

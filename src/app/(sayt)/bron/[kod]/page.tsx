@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { AlertTriangle, ArrowLeft, CalendarClock, CarFront, Check, CircleX, Clock3, MapPin, MessageSquareText, Navigation, PartyPopper, Phone, RotateCcw, Search } from "lucide-react";
 import { HolatBelgisi, Karta, MalumotQator, tugma, Yulduzlar } from "@/components/ui";
 import { TurBelgisi } from "@/components/sayt/TurBelgisi";
@@ -8,7 +8,7 @@ import { AvtoYangilash, NusxaTugmasi, Taymer } from "@/components/bron/kichik";
 import { BekorQilish, SharhFormasi, TaklifJavobi } from "@/components/bron/MijozAmallari";
 import { bronKodBoyicha } from "@/lib/sorovlar/bronlar";
 import { bosqichlar, kechikkanmi } from "@/lib/bron/holat";
-import { joriyFoydalanuvchi } from "@/lib/testRejim";
+import { joriyFoydalanuvchi } from "@/lib/auth";
 import { davomiylik, narxOraligi } from "@/lib/format";
 import { HOLAT_NOMI, KIM_NOMI } from "@/lib/matnlar";
 import type { Holat, Kim, Tur } from "@/lib/turlar";
@@ -29,7 +29,14 @@ export default async function BronSahifasi({ params, searchParams }: Props) {
   if (!bron) notFound();
 
   const holat = bron.holat as Holat;
-  const mijoz = f.rol === "MIJOZ";
+  // Mijoz amallari (bekor qilish, taklifga javob, sharh) faqat bron egasiga
+  const mijoz = f.kirgan && f.telefon === bron.mijozTelefon;
+  // Bron tafsilotlari (ism, telefon, mashina) faqat egasi, joy hamkori va adminga ko'rinadi
+  const ruxsat = mijoz || f.adminmi || f.hamkorJoylari.some((j) => j.id === bron.joyId);
+  if (!ruxsat) {
+    if (!f.kirgan) redirect(`/kirish?qayerga=${encodeURIComponent(`/bron/${bron.kod}`)}`);
+    notFound();
+  }
   const kechikkan = kechikkanmi(bron);
   const { qadamlar, joriy } = bosqichlar(holat, bron.darhol);
   const kutishda = holat === "KUTILMOQDA" || holat === "VAQT_TAKLIF_QILINDI";

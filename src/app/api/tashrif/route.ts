@@ -1,13 +1,12 @@
-import { cookies } from "next/headers";
 import { db } from "@/lib/db";
-import { ROL_COOKIE } from "@/lib/testRejim";
+import { joriyFoydalanuvchi } from "@/lib/auth";
 
 /** Mijoz sahifalarini ko'rishni yozib boradi (admin statistikasi uchun) */
 export async function POST(req: Request) {
   try {
-    const rol = (await cookies()).get(ROL_COOKIE)?.value;
-    // Test rejimida hamkor va admin ko'rishlari statistikani buzmasin
-    if (rol === "ADMIN" || rol === "HAMKOR") return new Response(null, { status: 204 });
+    // Hamkor va admin ko'rishlari statistikani buzmasin
+    const f = await joriyFoydalanuvchi();
+    if (f.adminRaqam || f.hamkorJoylari.length) return new Response(null, { status: 204 });
 
     const body = await req.json().catch(() => null);
     const mehmonId = typeof body?.mehmonId === "string" ? body.mehmonId.slice(0, 64) : "";

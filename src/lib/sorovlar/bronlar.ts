@@ -80,7 +80,7 @@ export async function holatniOzgartir(opts: {
 
 export function xatoMatni(e: unknown): string {
   if (e instanceof AmalXatosi) return e.message;
-  if (e instanceof Error && e.name === "RuxsatXatosi") return e.message;
+  if (e instanceof Error && (e.name === "RuxsatXatosi" || e.name === "KirishXatosi")) return e.message;
   console.error(e);
   return "Kutilmagan xatolik yuz berdi. Qayta urinib ko'ring.";
 }

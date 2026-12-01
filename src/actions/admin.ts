@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
-import { adminTalab } from "@/lib/testRejim";
+import { adminTalab } from "@/lib/auth";
 import { AmalXatosi, holatniOzgartir, xatoMatni } from "@/lib/sorovlar/bronlar";
 import { tugashVaqti } from "@/lib/bron/vaqtlar";
 import { slugYasash, telefonNormal } from "@/lib/format";
@@ -41,6 +41,11 @@ export async function joySaqla(_: FormHolat, fd: FormData): Promise<FormHolat> {
     if (!telefon) mx.telefon = "Telefon noto'g'ri";
     if (!isDaraja(daraja)) mx.bronDarajasi = "Bron darajasini tanlang";
     if (!slug) mx.slug = "Havola (slug) bo'sh bo'lmasin";
+    const hamkorKirish = m(fd, "hamkorTelefonlar").split(/[,;\n]/).map((t) => t.trim()).filter(Boolean);
+    const hamkorTelefonlar = [...new Set(hamkorKirish.map((t) => telefonNormal(t)).filter((t): t is string => !!t))];
+    const notogri = hamkorKirish.filter((t) => !telefonNormal(t));
+    if (notogri.length) mx.hamkorTelefonlar = `Noto'g'ri raqam: ${notogri[0]}. Masalan: +998 90 123 45 67`;
+    if (hamkorTelefonlar.length > 10) mx.hamkorTelefonlar = "Ko'pi bilan 10 ta raqam";
     if (Object.keys(mx).length) return { maydonXatolari: mx };
 
     const band = await db.joy.findFirst({ where: { slug, NOT: id ? { id } : undefined } });
@@ -60,13 +65,18 @@ export async function joySaqla(_: FormHolat, fd: FormData): Promise<FormHolat> {
       faol: fd.get("faol") === "on",
     };
     if (id) {
-      await db.joy.update({ where: { id }, data });
+      await db.$transaction([
+        db.joy.update({ where: { id }, data }),
+        db.joyHamkor.deleteMany({ where: { joyId: id, telefon: { notIn: hamkorTelefonlar } } }),
+        db.joyHamkor.createMany({ data: hamkorTelefonlar.map((telefon) => ({ joyId: id, telefon })), skipDuplicates: true }),
+      ]);
     } else {
       const joy = await db.joy.create({
         data: {
           ...data,
           // Yangi joy darhol ishlashi uchun standart jadval: Du–Sh 09:00–19:00
           ishVaqtlari: { create: [1, 2, 3, 4, 5, 6].map((k) => ({ haftaKuni: k, ochilish: "09:00", yopilish: "19:00" })) },
+          hamkorlar: { create: hamkorTelefonlar.map((telefon) => ({ telefon })) },
         },
       });
       yangiId = joy.id;

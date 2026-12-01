@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { AmalXatosi, holatniOzgartir, xatoMatni } from "@/lib/sorovlar/bronlar";
-import { joyEgasiTalab } from "@/lib/testRejim";
+import { joyEgasiTalab } from "@/lib/auth";
 import { isSana, isVaqt, sanaQosh, toshkentHozir, vaqtDaqiqa } from "@/lib/vaqt";
 import type { Holat } from "@/lib/turlar";
 import { RESURS_TURLARI } from "@/lib/turlar";
@@ -18,7 +18,7 @@ async function bronVaEgasi(bronId: string) {
   const bron = await db.bron.findUnique({ where: { id: bronId } });
   if (!bron) throw new AmalXatosi("Bron topilmadi");
   const f = await joyEgasiTalab(bron.joyId);
-  return { bron, kim: f.rol === "ADMIN" ? ("ADMIN" as const) : ("HAMKOR" as const) };
+  return { bron, kim: f.kim };
 }
 
 async function bajar(fn: () => Promise<unknown>): Promise<FormHolat> {

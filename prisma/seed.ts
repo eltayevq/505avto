@@ -395,6 +395,8 @@ function joyYarat(k: JoyK, hozir: Date) {
       qadamDaqiqa: k.qadam ?? 30,
       tekshirilgan: k.tekshirilgan ?? true,
       faol: k.faol ?? true,
+      // Test ma'lumoti: joy telefoni — hamkor paneliga kirish raqami
+      hamkorlar: { create: { telefon: k.telefon } },
       yaratilgan: new Date(hozir.getTime() - daq(60 * 24 * oraliq(35, 90))),
       xizmatlar: {
         create: k.xizmatlar.map(([nom, narxDan, narxGacha, davomiylik], i) => ({
