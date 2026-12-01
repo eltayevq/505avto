@@ -42,7 +42,7 @@ export function IshVaqtiFormasi({
   return (
     <form action={amal} className="space-y-2">
       {qatorlar.map((q, i) => (
-        <div key={i} className="flex flex-wrap items-center gap-3 rounded-[4px] px-1 py-1">
+        <div key={i} className="flex flex-wrap items-center gap-3 rounded-xl px-1 py-1">
           <label className="flex w-36 items-center gap-2.5 text-sm">
             <input
               type="checkbox"
@@ -116,12 +116,12 @@ export function AjratilganVaqtlar({ joyId, vaqtlar }: { joyId: string; vaqtlar: 
       {vaqtlar.length ? (
         <div className="flex flex-wrap gap-2">
           {vaqtlar.map((v) => (
-            <span key={v.id} className="inline-flex items-center gap-2 rounded-[4px] border border-chiziq bg-sirt py-1.5 pl-3 pr-1.5 text-sm">
+            <span key={v.id} className="inline-flex items-center gap-2 rounded-xl border border-chiziq bg-sirt py-1.5 pl-3 pr-1.5 text-sm">
               <b className="tabular-nums">{v.vaqt}</b>
               <span className="text-xira">{v.sigim} ta mashina</span>
               <button
                 onClick={() => boshla(async () => setH(await ajratilganVaqtniOchir(v.id)))}
-                className="grid size-7 place-items-center rounded-[4px] text-xira hover:bg-qizil-och hover:text-qizil"
+                className="grid size-7 place-items-center rounded-lg text-xira hover:bg-qizil-och hover:text-qizil"
                 aria-label={`${v.vaqt} ni o'chirish`}
               >
                 <Trash2 size={14} />
@@ -174,7 +174,7 @@ export function Resurslar({
   const faolSoni = resurslar.filter((r) => r.faol).length;
   return (
     <div className="space-y-4">
-      <div className="divide-y divide-chiziq rounded-[4px] border border-chiziq">
+      <div className="divide-y divide-chiziq rounded-xl border border-chiziq">
         {resurslar.map((r) => (
           <div key={r.id} className="flex items-center gap-3 px-3 py-2.5">
             <span className={cn("flex-1 text-sm font-medium", !r.faol && "text-xira line-through")}>{r.nom}</span>
@@ -190,7 +190,7 @@ export function Resurslar({
             </button>
             <button
               onClick={() => boshla(async () => setH(await resursniOchir(r.id)))}
-              className="grid size-8 place-items-center rounded-[4px] text-xira hover:bg-qizil-och hover:text-qizil"
+              className="grid size-8 place-items-center rounded-lg text-xira hover:bg-qizil-och hover:text-qizil"
               aria-label={`${r.nom} ni o'chirish`}
             >
               <Trash2 size={14} />

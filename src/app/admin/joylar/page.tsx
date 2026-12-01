@@ -19,13 +19,13 @@ export default async function AdminJoylar({ searchParams }: { searchParams: Prom
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight">Joylar</h1>
+          <h1 className="text-3xl font-medium tracking-tight">Joylar</h1>
           <p className="text-sm text-xira">
             {hammasi.length} ta joy · {hammasi.filter((j) => j.faol).length} tasi faol · ko&apos;rishlar oxirgi 30 kun
           </p>
         </div>
         <div className="flex gap-2">
-          <form className="flex items-center gap-2 rounded-[4px] bg-sirt px-3 shadow-karta">
+          <form className="flex items-center gap-2 rounded-full bg-sirt px-3 shadow-karta">
             <Search size={16} className="text-xira" />
             <input name="q" defaultValue={q} placeholder="Qidirish" className="h-10 w-40 bg-transparent text-sm outline-none" />
           </form>

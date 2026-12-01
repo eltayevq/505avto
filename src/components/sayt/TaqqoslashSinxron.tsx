@@ -36,7 +36,7 @@ export function OlibTashlash({ slug }: { slug: string }) {
   return (
     <button
       onClick={() => taqqoslashAlmashtir(slug)}
-      className="grid size-8 place-items-center rounded-[4px] bg-fon text-xira hover:text-siyoh"
+      className="grid size-8 place-items-center rounded-full bg-fon text-xira hover:text-siyoh"
       aria-label="Olib tashlash"
     >
       <X size={15} />

@@ -45,7 +45,7 @@ export default async function AdminBronlar({ searchParams }: { searchParams: Pro
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-3xl font-semibold tracking-tight">Bronlar</h1>
+        <h1 className="text-3xl font-medium tracking-tight">Bronlar</h1>
         <p className="text-sm text-xira">{jami} ta bron topildi</p>
       </div>
       <div className="flex flex-wrap gap-2">

@@ -18,7 +18,7 @@ export function NusxaTugmasi({ matn }: { matn: string }) {
           /* clipboard ruxsat berilmagan */
         }
       }}
-      className="grid size-8 place-items-center rounded-[4px] text-xira hover:bg-fon hover:text-siyoh"
+      className="grid size-8 place-items-center rounded-full text-xira hover:bg-fon hover:text-siyoh"
       aria-label="Nusxa olish"
       title="Nusxa olish"
     >

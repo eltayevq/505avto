@@ -9,7 +9,7 @@ export function YangiJoy() {
       <Link href="/admin/joylar" className="inline-flex items-center gap-1.5 text-sm text-xira hover:text-siyoh">
         <ArrowLeft size={16} /> Joylar
       </Link>
-      <h1 className="text-3xl font-semibold tracking-tight">Yangi joy qo&apos;shish</h1>
+      <h1 className="text-3xl font-medium tracking-tight">Yangi joy qo&apos;shish</h1>
       <Karta className="p-5">
         <JoyFormasi />
       </Karta>

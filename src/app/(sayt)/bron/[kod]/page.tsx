@@ -69,11 +69,11 @@ export default async function BronSahifasi({ params, searchParams }: Props) {
       </div>
 
       {sp.yangi && (
-        <div className="mt-4 flex items-center gap-3 rounded-karta bg-signal p-4 text-siyoh">
+        <div className="mt-4 flex items-center gap-3 rounded-karta bg-yashil-och p-4 text-yashil">
           <PartyPopper size={22} className="shrink-0" />
           <div className="text-sm">
             <p className="font-semibold">{bron.darhol ? "Vaqt band qilindi!" : "So'rov yuborildi!"}</p>
-            <p className="text-siyoh/80">
+            <p className="text-yashil/80">
               Bron kodini saqlab qo&apos;ying: <b>{bron.kod}</b>. Bronlaringiz «Bronlarim» bo&apos;limida turadi.
             </p>
           </div>
@@ -87,7 +87,7 @@ export default async function BronSahifasi({ params, searchParams }: Props) {
           <div className="min-w-0 flex-1">
             <p className="text-xs text-xira">Bron kodi</p>
             <div className="flex items-center gap-1">
-              <p className="raqam whitespace-nowrap rounded-[4px] border-2 border-siyoh bg-sirt px-2.5 py-0.5 text-xl">{bron.kod}</p>
+              <p className="whitespace-nowrap text-lg font-semibold tracking-wide">{bron.kod}</p>
               <NusxaTugmasi matn={bron.kod} />
             </div>
           </div>
@@ -181,8 +181,8 @@ export default async function BronSahifasi({ params, searchParams }: Props) {
           </Karta>
         )}
         {holat === "TASDIQLANDI" && (
-          <Karta className="flex items-center gap-4 border-siyoh bg-asfalt p-5 text-white">
-            <CalendarClock size={28} className="shrink-0 text-signal" />
+          <Karta className="flex items-center gap-4 bg-siyoh p-5 text-white">
+            <CalendarClock size={28} className="shrink-0 text-white/70" />
             <div className="flex-1">
               <p className="text-sm text-white/70">Sizni kutishadi</p>
               <p className="text-lg font-semibold">
@@ -240,21 +240,16 @@ export default async function BronSahifasi({ params, searchParams }: Props) {
           </Karta>
         )}
 
-        <div className="grid grid-cols-2 gap-2">
-          <a href={`tel:${bron.joy.telefon.replace(/\s/g, "")}`} className={tugma("asosiy", "lg")}>
-            <Phone size={17} /> Qo&apos;ng&apos;iroq
-          </a>
-          <a href={xaritaUrl} target="_blank" rel="noreferrer" className={tugma("oq", "lg")}>
-            <Navigation size={17} /> Yo&apos;nalish
-          </a>
-        </div>
+        <a href={`tel:${bron.joy.telefon.replace(/\s/g, "")}`} className={tugma("asosiy", "lg", "h-14 w-full rounded-[14px]")}>
+          <Phone size={18} /> Joyga qo&apos;ng&apos;iroq qilish
+        </a>
 
         {/* Tafsilotlar */}
-        <Karta className="bg-fon p-1.5">
+        <Karta className="bg-tinch p-1.5">
           <p className="flex items-center gap-2 px-3.5 py-2.5 text-sm text-xira">
             <MapPin size={15} /> Bron ma&apos;lumotlari
           </p>
-          <div className="divide-y divide-chiziq rounded-[4px] border border-chiziq bg-sirt px-4">
+          <div className="divide-y divide-chiziq rounded-2xl bg-sirt px-4">
             <MalumotQator nom="Joy">
               <Link href={`/joylar/${bron.joy.slug}`} className="underline-offset-2 hover:underline">
                 {bron.joy.nom}
@@ -282,9 +277,24 @@ export default async function BronSahifasi({ params, searchParams }: Props) {
           </div>
         </Karta>
 
+        {/* Joy bilan bog'lanish */}
+        <div className="flex items-center gap-3 rounded-karta bg-tinch p-3">
+          <TurBelgisi tur={bron.joy.tur as Tur} />
+          <div className="min-w-0 flex-1">
+            <p className="truncate font-medium">{bron.joy.nom}</p>
+            <p className="truncate text-sm text-xira">{bron.joy.tuman}, {bron.joy.manzil}</p>
+          </div>
+          <a href={xaritaUrl} target="_blank" rel="noreferrer" aria-label="Yo'nalish" className="grid size-11 place-items-center rounded-full bg-sirt">
+            <Navigation size={18} />
+          </a>
+          <a href={`tel:${bron.joy.telefon.replace(/\s/g, "")}`} aria-label="Qo'ng'iroq" className="grid size-11 place-items-center rounded-full bg-siyoh text-white">
+            <Phone size={18} />
+          </a>
+        </div>
+
         {/* Tarix */}
-        <Karta className="p-5">
-          <p className="mb-4 text-sm font-semibold">Bron tarixi</p>
+        <Karta className="bg-[#f6f6f7] p-5">
+          <div className="mx-auto mb-5 h-1 w-16 rounded-full bg-siyoh" />
           <ol className="space-y-0">
             {[...bron.tarix].reverse().map((t, i, arr) => {
               const v = lahzaToshkent(t.vaqt);

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CalendarX2, Phone } from "lucide-react";
+import { CalendarClock, CalendarX2, Phone, Scale } from "lucide-react";
 import { BoshHolat, Karta, tugma } from "@/components/ui";
 import { BronKartasi } from "@/components/bron/BronKartasi";
 import { TelefonFormasi } from "@/components/bron/TelefonFormasi";
@@ -20,10 +20,10 @@ export default async function MeningBronlarim({ searchParams }: { searchParams: 
   if (!f.mijozTelefon) {
     return (
       <div className="mx-auto max-w-md px-4 pt-10">
-        <h1 className="text-3xl font-semibold tracking-tight">Bronlarim</h1>
+        <h1 className="text-3xl font-medium tracking-tight">Bronlarim</h1>
         <Karta className="mt-6 p-5">
           <div className="mb-4 flex items-center gap-3">
-            <span className="grid size-10 place-items-center rounded-[4px] bg-fon">
+            <span className="grid size-10 place-items-center rounded-full bg-fon">
               <Phone size={18} />
             </span>
             <div>
@@ -51,7 +51,7 @@ export default async function MeningBronlarim({ searchParams }: { searchParams: 
     <div className="mx-auto max-w-3xl px-4 pt-6 md:pt-10">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">Bronlarim</h1>
+          <h1 className="text-3xl font-medium tracking-tight md:text-4xl">Bronlarim</h1>
           <p className="mt-1 text-sm text-xira">{f.mijozTelefon}</p>
         </div>
         <form action={mijozTelefoniniUnut}>
@@ -59,7 +59,27 @@ export default async function MeningBronlarim({ searchParams }: { searchParams: 
         </form>
       </div>
 
-      <div className="mt-5 inline-flex rounded-[4px] bg-sirt p-1 shadow-karta">
+      <div className="mt-5 rounded-karta bg-siyoh p-5 text-white">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <p className="text-sm text-white/70">Faol bronlar</p>
+            <p className="mt-1 text-4xl font-medium tabular-nums">{faol.length}</p>
+          </div>
+          <Link href="/joylar?darhol=1" className="rounded-full bg-white px-4 py-2 text-sm font-medium text-siyoh">
+            Yangi bron
+          </Link>
+        </div>
+        <div className="mt-5 grid grid-cols-2 gap-2">
+          <Link href={faol[0] ? `/bron/${faol[0].kod}` : "/joylar"} className="flex h-12 items-center justify-center gap-2 rounded-full bg-white/90 text-sm font-medium text-siyoh">
+            <CalendarClock size={17} /> {faol[0] ? "Yaqin bron" : "Joy tanlash"}
+          </Link>
+          <Link href="/taqqoslash" className="flex h-12 items-center justify-center gap-2 rounded-full bg-white/90 text-sm font-medium text-siyoh">
+            <Scale size={17} /> Taqqoslash
+          </Link>
+        </div>
+      </div>
+
+      <div className="mt-5 inline-flex rounded-full bg-sirt p-1">
         {[
           { k: "faol", nom: `Faol (${faol.length})` },
           { k: "otgan", nom: `Tarix (${otgan.length})` },
@@ -68,7 +88,7 @@ export default async function MeningBronlarim({ searchParams }: { searchParams: 
             key={t.k}
             href={`/mening-bronlarim?tab=${t.k}`}
             className={cn(
-              "rounded-[4px] px-5 py-2 text-sm font-medium transition",
+              "rounded-full px-5 py-2 text-sm font-medium transition",
               tanlangan === t.k ? "bg-siyoh text-white" : "text-xira hover:text-siyoh",
             )}
           >

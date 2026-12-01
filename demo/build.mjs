@@ -17,6 +17,8 @@ const ALMASH = {
 };
 const TAQIQ = ["@/lib/db", "@/lib/testRejim", "@prisma/client", "next/headers", "next/cache"];
 
+// Demo sahifalarini asl sahifalardan yangilash
+execSync(`python3 ${d("kochir.py")}`, { cwd: ild, stdio: "inherit" });
 mkdirSync(d("dist"), { recursive: true });
 // Stil: ilovaning globals.css i + demo manbalari
 const globals = readFileSync(path.join(ild, "src/app/globals.css"), "utf8");

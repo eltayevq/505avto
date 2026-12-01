@@ -24,7 +24,7 @@ export function HamkorSharhlar() {
   return (
     <div>
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight">Sharhlar</h1>
+        <h1 className="text-2xl font-medium tracking-tight">Sharhlar</h1>
         {r?.ortacha != null && (
           <div className="flex items-center gap-2 text-sm">
             <span className="text-2xl font-semibold">{r.ortacha.toFixed(1)}</span>

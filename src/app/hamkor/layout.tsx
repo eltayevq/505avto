@@ -19,10 +19,10 @@ export default async function HamkorLayout({ children }: { children: React.React
     return (
       <div className="mx-auto max-w-md px-4 py-20">
         <Karta className="p-6 text-center">
-          <span className="mx-auto grid size-12 place-items-center rounded-[4px] bg-fon">
+          <span className="mx-auto grid size-12 place-items-center rounded-full bg-fon">
             <Store size={22} />
           </span>
-          <h1 className="mt-4 text-xl font-semibold">Hamkor paneli</h1>
+          <h1 className="mt-4 text-xl font-medium">Hamkor paneli</h1>
           <p className="mt-1 text-sm text-xira">
             Bu bo&apos;lim ustaxona va moykalar uchun. Test rejimida «Hamkor» rolini tanlang.
           </p>
@@ -37,21 +37,21 @@ export default async function HamkorLayout({ children }: { children: React.React
 
   return (
     <div className="min-h-dvh pb-16">
-      <header className="bg-asfalt text-white">
+      <header className="border-b border-chiziq bg-sirt">
         <div className="mx-auto max-w-6xl px-4">
           <div className="flex flex-wrap items-center justify-between gap-3 py-4">
             <div className="flex items-center gap-3">
-              <Logo href="/hamkor" och />
-              <span className="h-6 w-px bg-white/20" />
+              <Logo href="/hamkor" />
+              <span className="h-6 w-px bg-chiziq" />
               <div>
-                <p className="text-xs text-white/60">Hamkor paneli · {TUR_NOMI[joy.tur as Tur]}</p>
+                <p className="text-xs text-xira">Hamkor paneli · {TUR_NOMI[joy.tur as Tur]}</p>
                 <p className="font-semibold leading-tight">{joy.nom}</p>
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <Belgi rang="signal">{DARAJA_NOMI[joy.bronDarajasi as Daraja]}</Belgi>
+              <Belgi rang="kok">{DARAJA_NOMI[joy.bronDarajasi as Daraja]}</Belgi>
               {!joy.faol && <Belgi rang="qizil">Saytda ko&apos;rinmaydi</Belgi>}
-              <Link href={`/joylar/${joy.slug}`} className={tugma("signal", "sm")}>
+              <Link href={`/joylar/${joy.slug}`} className={tugma("ikkilamchi", "sm")}>
                 <ExternalLink size={14} /> Saytda
               </Link>
             </div>

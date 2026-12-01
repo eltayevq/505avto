@@ -113,8 +113,8 @@ export function BronFormasi({
         <h2 className="text-lg font-semibold">Vaqt band qilish</h2>
         <span
           className={cn(
-            "inline-flex items-center gap-1 rounded-[4px] px-2.5 py-1 text-xs font-medium",
-            darhol ? "bg-signal text-siyoh" : "border border-chiziq text-xira",
+            "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium",
+            darhol ? "bg-yashil-och text-yashil" : "bg-sariq-och text-sariq",
           )}
         >
           {darhol ? <Zap size={12} className="fill-current" /> : <Clock3 size={12} />}
@@ -123,7 +123,7 @@ export function BronFormasi({
       </div>
 
       {/* Xizmat tanlash */}
-      <label className="relative flex items-center gap-3 rounded-[4px] border border-chiziq bg-sirt px-4 py-3">
+      <label className="relative flex items-center gap-3 rounded-2xl border border-chiziq bg-sirt px-4 py-3">
         <Wrench size={18} className="shrink-0 text-xira" />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-sm font-medium">{xizmat?.nom}</span>
@@ -149,15 +149,15 @@ export function BronFormasi({
       </label>
 
       {/* Kalendar */}
-      <div className="overflow-hidden rounded-[4px] border border-chiziq">
+      <div className="overflow-hidden rounded-2xl border border-chiziq">
         <div className="flex items-center justify-between bg-fon px-3 py-2.5">
-          <button type="button" onClick={() => surish(-1)} className="grid size-9 place-items-center rounded-[4px] bg-sirt shadow-karta" aria-label="Oldingi kunlar">
+          <button type="button" onClick={() => surish(-1)} className="grid size-9 place-items-center rounded-full bg-sirt shadow-karta" aria-label="Oldingi kunlar">
             <ArrowLeft size={16} />
           </button>
           <span className="text-sm font-semibold capitalize">
             {oy.oyToliq} {sana.slice(0, 4)}
           </span>
-          <button type="button" onClick={() => surish(1)} className="grid size-9 place-items-center rounded-[4px] bg-sirt shadow-karta" aria-label="Keyingi kunlar">
+          <button type="button" onClick={() => surish(1)} className="grid size-9 place-items-center rounded-full bg-sirt shadow-karta" aria-label="Keyingi kunlar">
             <ArrowRight size={16} />
           </button>
         </div>
@@ -175,15 +175,15 @@ export function BronFormasi({
                 aria-pressed={tanlangan}
                 title={ochiq ? sanaMatn(k) : "Dam olish kuni"}
                 className={cn(
-                  "flex w-14 shrink-0 flex-col items-center rounded-[4px] border py-2 text-sm transition",
+                  "flex w-14 shrink-0 flex-col items-center rounded-xl border py-2 text-sm transition",
                   tanlangan
-                    ? "border-siyoh bg-siyoh text-white"
+                    ? "border-urgu bg-urgu-och text-siyoh"
                     : ochiq
                       ? "border-chiziq bg-sirt hover:border-siyoh/30"
                       : "border-transparent bg-transparent text-xira-2 line-through",
                 )}
               >
-                <span className={cn("text-xs", tanlangan ? "text-signal" : "text-xira")}>
+                <span className={cn("text-xs", tanlangan ? "text-urgu" : "text-xira")}>
                   {k === bugun ? "Bugun" : q.hafta}
                 </span>
                 <span className="text-base font-semibold">{q.kun}</span>
@@ -194,7 +194,7 @@ export function BronFormasi({
 
         <div className="min-h-40 space-y-4 bg-sirt p-3">
           {daraja === "SOROV" && (
-            <p className="flex gap-2 rounded-[4px] bg-sariq-och/60 p-3 text-xs text-sariq">
+            <p className="flex gap-2 rounded-xl bg-sariq-och/60 p-3 text-xs text-sariq">
               <Info size={15} className="mt-0.5 shrink-0" />
               Bu joy jadval yuritmaydi. O&apos;zingizga qulay vaqtni so&apos;rang, joy 15 daqiqa ichida tasdiqlaydi yoki
               boshqa vaqt taklif qiladi.
@@ -203,7 +203,7 @@ export function BronFormasi({
           {yuklanmoqda || vaqtlar === null ? (
             <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
               {Array.from({ length: 8 }).map((_, i) => (
-                <div key={i} className="h-11 animate-pulse rounded-[4px] bg-fon" />
+                <div key={i} className="h-11 animate-pulse rounded-xl bg-fon" />
               ))}
             </div>
           ) : vaqtlar.length === 0 ? (
@@ -227,9 +227,9 @@ export function BronFormasi({
                           aria-pressed={vaqt === v.vaqt}
                           title={v.bosh ? undefined : "Band"}
                           className={cn(
-                            "h-11 rounded-[4px] border text-sm font-medium transition",
+                            "h-11 rounded-xl border text-sm font-medium transition",
                             vaqt === v.vaqt
-                              ? "border-siyoh bg-signal text-siyoh"
+                              ? "border-siyoh bg-siyoh text-white"
                               : v.bosh
                                 ? "border-chiziq bg-sirt hover:border-siyoh/40"
                                 : "border-transparent bg-fon text-xira-2",
@@ -251,18 +251,18 @@ export function BronFormasi({
       </div>
 
       {holat.xato && !vaqt && (
-        <p className="rounded-[4px] bg-qizil-och p-3 text-sm text-qizil">{holat.xato}</p>
+        <p className="rounded-xl bg-qizil-och p-3 text-sm text-qizil">{holat.xato}</p>
       )}
 
       {/* Kontakt ma'lumotlari */}
       {vaqt && xizmat && (
         <div ref={formaRef} className="scroll-mt-24">
-          <form action={amal} className="space-y-3 rounded-[4px] border border-chiziq bg-sirt p-4">
+          <form action={amal} className="space-y-3 rounded-2xl border border-chiziq bg-sirt p-4">
             <input type="hidden" name="joyId" value={joyId} />
             <input type="hidden" name="xizmatId" value={xizmatId} />
             <input type="hidden" name="sana" value={sana} />
             <input type="hidden" name="vaqt" value={vaqt} />
-            <div className="rounded-[4px] bg-fon p-3 text-sm">
+            <div className="rounded-xl bg-fon p-3 text-sm">
               <p className="font-semibold">
                 {sanaMatn(sana)}, {vaqt}
               </p>
@@ -296,9 +296,9 @@ export function BronFormasi({
             <Maydon nom="izoh" label="Izoh (ixtiyoriy)" xato={holat.maydonXatolari?.izoh}>
               <textarea name="izoh" rows={2} maxLength={300} placeholder="Masalan: motor taqillayapti" className={textareaKlass} />
             </Maydon>
-            {holat.xato && <p className="rounded-[4px] bg-qizil-och p-3 text-sm text-qizil">{holat.xato}</p>}
+            {holat.xato && <p className="rounded-xl bg-qizil-och p-3 text-sm text-qizil">{holat.xato}</p>}
             {!mijozRolida && (
-              <p className="rounded-[4px] bg-urgu-och p-3 text-sm text-urgu">
+              <p className="rounded-xl bg-urgu-och p-3 text-sm text-urgu">
                 Bron qilish uchun tepadagi test panelida «Mijoz» rolini tanlang.
               </p>
             )}

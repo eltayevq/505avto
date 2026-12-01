@@ -25,7 +25,7 @@ export function AdminBron({ id }: { id: string }) {
       </Link>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <h1 className="text-3xl font-semibold tracking-tight">{b.kod}</h1>
+          <h1 className="text-3xl font-medium tracking-tight">{b.kod}</h1>
           <HolatBelgisi holat={b.holat} className="px-3 py-1 text-sm" />
         </div>
         <Link href={`/bron/${b.kod}`} className={tugma("ikkilamchi", "sm")}>

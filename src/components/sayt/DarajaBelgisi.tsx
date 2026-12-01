@@ -6,7 +6,7 @@ import type { Daraja } from "@/lib/turlar";
 export function DarajaBelgisi({ daraja }: { daraja: Daraja }) {
   const darhol = daraja !== "SOROV";
   return (
-    <Belgi rang={darhol ? "signal" : "chiziqli"}>
+    <Belgi rang={darhol ? "yashil" : "sariq"}>
       {darhol ? <Zap size={12} className="fill-current" /> : <Clock3 size={12} />}
       {DARAJA_BELGI[daraja]}
     </Belgi>

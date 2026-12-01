@@ -1,33 +1,32 @@
 @import "tailwindcss";
 
 /* Dizayn tokenlari: och kulrang fon, oq kartalar, qora asosiy rang, ko'k urg'u */
-/* Dizayn: yo'l belgisi va ustaxona taxtasi — asfalt qora, signal sariq, oq; tekis, ingichka chiziqlar */
+/* Dizayn: namunalar asosida — och kulrang fon, oq kartalar (20px), qora pill tugmalar, yumshoq havorang urg'u */
 @theme {
-  --color-fon: #f4f4f1;
+  --color-fon: #f2f3f5;
   --color-sirt: #ffffff;
-  --color-siyoh: #121212;
-  --color-asfalt: #1a1a1a;
-  --color-signal: #ffcf00;
-  --color-signal-och: #fff4c2;
-  --color-xira: #5f6066;
-  --color-xira-2: #9a9ba0;
-  --color-chiziq: #dcdcd6;
-  --color-urgu: #1f4fd1;
-  --color-urgu-och: #e8eefc;
-  --color-yashil: #13803d;
-  --color-yashil-och: #e3f3e8;
-  --color-sariq: #9a5b00;
-  --color-sariq-och: #fff1cc;
-  --color-qizil: #c8251d;
-  --color-qizil-och: #fbe7e5;
-  --color-binafsha: #6234c9;
-  --color-binafsha-och: #efe9fc;
+  --color-siyoh: #0b0b0c;
+  --color-xira: #8a8f98;
+  --color-xira-2: #b4b8bf;
+  --color-chiziq: #ececef;
+  --color-urgu: #3d6fd9;
+  --color-urgu-och: #e7eefb;
+  --color-tinch: #eef2fb;
+  --color-slate: #4a5568;
+  --color-yashil: #16a34a;
+  --color-yashil-och: #e7f6ec;
+  --color-sariq: #b45309;
+  --color-sariq-och: #fdf1e1;
+  --color-qizil: #e5484d;
+  --color-qizil-och: #fdecec;
+  --color-binafsha: #7c3aed;
+  --color-binafsha-och: #f1eafe;
 
-  --font-sans: var(--font-archivo), "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --radius-karta: 6px;
+  --radius-karta: 1.25rem;
   --shadow-karta: none;
-  --shadow-suzuvchi: 0 6px 24px -8px rgb(0 0 0 / 0.35);
+  --shadow-suzuvchi: 0 12px 32px -12px rgb(16 24 40 / 0.28), 0 2px 6px rgb(16 24 40 / 0.06);
 }
 
 html {
@@ -49,30 +48,17 @@ body {
   display: none;
 }
 
-/* Sarlavhalar: tor va qalin */
-h1,
-h2 {
-  font-stretch: 78%;
-  font-weight: 800;
-  letter-spacing: -0.01em;
+/* Bosh sahifa tepasidagi yalpiz-ko'k gradient */
+.gradient-tepa {
+  background:
+    radial-gradient(70% 100% at 0% 0%, #d4f3e6 0%, transparent 65%),
+    radial-gradient(70% 110% at 100% 0%, #d5e3ff 0%, transparent 65%),
+    var(--color-fon);
 }
 
-/* Yo'l chizig'i: asfalt ustidagi sariq uzuq chiziq */
-.yol-chizigi {
-  background-image: repeating-linear-gradient(90deg, var(--color-signal) 0 36px, transparent 36px 64px);
-  height: 4px;
-}
-
-/* Ta'mirlash lentasi (test rejimi) */
-.lenta {
-  background-image: repeating-linear-gradient(-45deg, var(--color-siyoh) 0 8px, var(--color-signal) 8px 16px);
-}
-
-/* Davlat raqami ko'rinishidagi bron kodi */
-.raqam {
-  font-stretch: 88%;
-  font-weight: 800;
-  letter-spacing: 0.06em;
+.gradient-fab {
+  background: radial-gradient(circle at 32% 28%, #9af0d2 0%, #4f8df7 52%, #2b59f2 100%);
+  box-shadow: 0 10px 24px -6px rgb(47 91 255 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.4);
 }
 
 input,

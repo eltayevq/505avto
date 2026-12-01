@@ -50,7 +50,7 @@ export default async function AdminJoy({ params, searchParams }: Props) {
           <p className="text-sm text-xira">
             {TUR_NOMI[joy.tur as Tur]} · {joy.tuman}
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight">{joy.nom}</h1>
+          <h1 className="text-3xl font-medium tracking-tight">{joy.nom}</h1>
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <Reyting ortacha={r.ortacha} soni={r.soni} />
             {joy.faol ? <Belgi rang="yashil">Faol</Belgi> : <Belgi rang="qizil">Nofaol</Belgi>}

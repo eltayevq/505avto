@@ -35,7 +35,7 @@ export function HamkorBoshPanel() {
       <AvtoYangilash soniya={20} />
       <div>
         <p className="text-sm text-xira">{sanaMatn(hozir.sana)}</p>
-        <h1 className="text-4xl">Bugungi navbat</h1>
+        <h1 className="text-3xl font-medium tracking-tight">Bugungi navbat</h1>
       </div>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">

@@ -40,17 +40,17 @@ export function AdminStatistika({ d }: { d?: string }) {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight">Statistika</h1>
+          <h1 className="text-3xl font-medium tracking-tight">Statistika</h1>
           <p className="text-sm text-xira">
             {sanaMatn(s.joriy.boshSana, false)} – {sanaMatn(s.joriy.oxirSana, false)} · oldingi {kun} kunga nisbatan
           </p>
         </div>
-        <div className="inline-flex rounded-[4px] bg-sirt p-1 shadow-karta">
+        <div className="inline-flex rounded-full bg-sirt p-1 shadow-karta">
           {DAVRLAR.map((x) => (
             <Link
               key={x.kun}
               href={`/admin?d=${x.kun}`}
-              className={cn("rounded-[4px] px-4 py-1.5 text-sm font-medium", kun === x.kun ? "bg-siyoh text-white" : "text-xira hover:text-siyoh")}
+              className={cn("rounded-full px-4 py-1.5 text-sm font-medium", kun === x.kun ? "bg-siyoh text-white" : "text-xira hover:text-siyoh")}
             >
               {x.nom}
             </Link>

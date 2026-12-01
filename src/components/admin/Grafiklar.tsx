@@ -4,7 +4,7 @@
  */
 import { cn } from "@/lib/cn";
 
-const SERIYA = "#1a1a1a";
+const SERIYA = "#257de0";
 
 function chiroyliMax(v: number) {
   // 4 ta teng oraliq, har biri 1/2/2.5/5 x 10^n — o'qda toza sonlar
@@ -65,7 +65,7 @@ export function UstunGrafik({
                     </span>
                   )}
                   <span
-                    className="pointer-events-none absolute z-20 hidden -translate-x-1/2 whitespace-nowrap rounded-[4px] bg-siyoh px-2.5 py-1.5 text-xs text-white shadow-suzuvchi group-hover:block"
+                    className="pointer-events-none absolute z-20 hidden -translate-x-1/2 whitespace-nowrap rounded-lg bg-siyoh px-2.5 py-1.5 text-xs text-white shadow-suzuvchi group-hover:block"
                     style={{ bottom: `calc(${Math.max(foiz, 4)}% + 10px)`, left: "50%" }}
                   >
                     <span className="block text-white/70">{q.toliq}</span>
@@ -86,7 +86,7 @@ export function UstunGrafik({
       </div>
       <details className="mt-3 text-sm">
         <summary className="cursor-pointer text-xs text-xira hover:text-siyoh">Jadval ko&apos;rinishi</summary>
-        <div className="mt-2 max-h-56 overflow-auto rounded-[4px] border border-chiziq">
+        <div className="mt-2 max-h-56 overflow-auto rounded-xl border border-chiziq">
           <table className="w-full text-left text-xs">
             <thead className="sticky top-0 bg-fon">
               <tr>
@@ -129,9 +129,9 @@ export function GorizontalChiziqlar({
               {q.izoh && <span className="ml-1.5 text-xs text-xira">{q.izoh}</span>}
             </span>
           </div>
-          <div className="h-2.5 rounded-[4px] bg-fon">
+          <div className="h-2.5 rounded-full bg-fon">
             {q.qiymat > 0 && (
-              <div className="h-full rounded-[4px]" style={{ width: `${Math.max(1.5, (q.qiymat / max) * 100)}%`, background: SERIYA }} />
+              <div className="h-full rounded-full" style={{ width: `${Math.max(1.5, (q.qiymat / max) * 100)}%`, background: SERIYA }} />
             )}
           </div>
         </div>

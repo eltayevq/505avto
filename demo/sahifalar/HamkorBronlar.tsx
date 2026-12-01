@@ -43,7 +43,7 @@ export function HamkorBronlar({ sp }: { sp: { tab?: string; sana?: string } }) {
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight">Bronlar</h1>
+        <h1 className="text-2xl font-medium tracking-tight">Bronlar</h1>
         <SanaFiltr qiymat={sp.sana ?? ""} />
       </div>
       <div className="scroll-yashirin -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1">
@@ -52,7 +52,7 @@ export function HamkorBronlar({ sp }: { sp: { tab?: string; sana?: string } }) {
             key={t.k}
             href={`/hamkor/bronlar?tab=${t.k}${sp.sana ? `&sana=${sp.sana}` : ""}`}
             className={cn(
-              "h-9 shrink-0 rounded-[4px] px-4 text-sm font-medium leading-9 transition",
+              "h-9 shrink-0 rounded-full px-4 text-sm font-medium leading-9 transition",
               tab === t.k ? "bg-siyoh text-white" : "bg-sirt text-xira hover:text-siyoh",
             )}
           >

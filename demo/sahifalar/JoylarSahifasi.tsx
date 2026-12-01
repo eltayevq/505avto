@@ -9,7 +9,6 @@ import { TUR_NOMI } from "@/lib/matnlar";
 import { TUMANLAR, TURLAR, isTur } from "@/lib/turlar";
 import { cn } from "@/lib/cn";
 
-
 type SP = Record<string, string | string[] | undefined>;
 const bir = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
 
@@ -35,15 +34,15 @@ export function JoylarSahifasi({ sp }: { sp: SP }) {
 
   const chip = (faol: boolean) =>
     cn(
-      "inline-flex h-10 shrink-0 items-center gap-1.5 rounded-[4px] px-4 text-sm font-medium transition",
-      faol ? "bg-siyoh text-white" : "bg-sirt text-xira hover:text-siyoh",
+      "inline-flex h-9 shrink-0 items-center gap-1 px-1 text-[15px] transition",
+      faol ? "font-semibold text-siyoh" : "text-xira hover:text-siyoh",
     );
 
   return (
     <div className="mx-auto max-w-7xl px-4 pt-6 md:pt-10">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">Joylar</h1>
-        <form action="/joylar" className="flex w-full items-center gap-2 rounded-[4px] bg-sirt p-1 pl-4 shadow-karta md:w-96">
+        <h1 className="text-4xl font-medium tracking-tight">Joylar</h1>
+        <form action="/joylar" className="flex w-full items-center gap-2 rounded-full bg-sirt p-1 pl-4 md:w-96">
           {tur && <input type="hidden" name="tur" value={tur} />}
           {tuman && <input type="hidden" name="tuman" value={tuman} />}
           {darhol && <input type="hidden" name="darhol" value="1" />}
@@ -58,7 +57,7 @@ export function JoylarSahifasi({ sp }: { sp: SP }) {
         </form>
       </div>
 
-      <div className="scroll-yashirin -mx-4 mt-5 flex items-center gap-2 overflow-x-auto px-4 pb-1">
+      <div className="scroll-yashirin -mx-4 mt-5 flex items-center gap-4 overflow-x-auto px-4 pb-1">
         <Link href={havola(sp, { tur: null })} className={chip(!isTur(tur))}>
           Hammasi
         </Link>
@@ -67,9 +66,9 @@ export function JoylarSahifasi({ sp }: { sp: SP }) {
             {TUR_NOMI[t]}
           </Link>
         ))}
-        <span className="mx-1 h-6 w-px shrink-0 bg-chiziq" />
+        <span className="h-5 w-px shrink-0 bg-xira-2" />
         <Link href={havola(sp, { darhol: darhol ? null : "1" })} className={chip(darhol)} aria-pressed={darhol}>
-          <Zap size={14} className={darhol ? "fill-white" : "fill-yashil text-yashil"} /> Darhol tasdiqlanadi
+          <Zap size={14} className={darhol ? "fill-siyoh" : ""} /> Darhol tasdiqlanadi
         </Link>
       </div>
 

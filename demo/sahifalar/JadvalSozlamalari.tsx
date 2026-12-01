@@ -113,7 +113,7 @@ export function JadvalSozlamalari({ joyId, adminmi }: { joyId: string; adminmi?:
                   <span
                     key={v.vaqt}
                     className={cn(
-                      "rounded-[4px] border py-1.5 text-center text-xs font-medium",
+                      "rounded-lg border py-1.5 text-center text-xs font-medium",
                       v.bosh ? "border-chiziq" : "border-transparent bg-fon text-xira-2",
                     )}
                   >

@@ -14,10 +14,10 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     return (
       <div className="mx-auto max-w-md px-4 py-20">
         <Karta className="p-6 text-center">
-          <span className="mx-auto grid size-12 place-items-center rounded-[4px] bg-fon">
+          <span className="mx-auto grid size-12 place-items-center rounded-full bg-fon">
             <ShieldCheck size={22} />
           </span>
-          <h1 className="mt-4 text-xl font-semibold">Admin paneli</h1>
+          <h1 className="mt-4 text-xl font-medium">Admin paneli</h1>
           <p className="mt-1 text-sm text-xira">Bu bo&apos;lim platforma administratori uchun. Test rejimida «Admin» rolini tanlang.</p>
           <form action={rolniTanla} className="mt-5">
             <input type="hidden" name="rol" value="ADMIN" />
@@ -31,10 +31,10 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   return (
     <div className="mx-auto flex max-w-[1400px] flex-col lg:flex-row">
-      <aside className="bg-asfalt px-4 text-white py-4 lg:sticky lg:top-0 lg:h-dvh lg:w-60 lg:shrink-0 lg:border-b-0 lg:border-r lg:py-6">
+      <aside className="border-b border-chiziq bg-sirt px-4 py-4 lg:sticky lg:top-0 lg:h-dvh lg:w-60 lg:shrink-0 lg:border-b-0 lg:border-r lg:py-6">
         <div className="mb-4 flex items-center justify-between lg:mb-8 lg:block">
-          <Logo href="/admin" och />
-          <p className="text-xs text-white/60 lg:mt-2">Admin paneli</p>
+          <Logo href="/admin" />
+          <p className="text-xs text-xira lg:mt-1 lg:pl-10">Admin paneli</p>
         </div>
         <AdminMenyu kechikkan={kechikkan} />
       </aside>

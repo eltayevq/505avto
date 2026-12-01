@@ -70,7 +70,7 @@ export function HamkorBronKartasi({ bron, ixcham, bugun }: { bron: HamkorBronT; 
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="rounded-[4px] bg-fon px-3 py-2 text-center">
+          <div className="rounded-xl bg-fon px-3 py-2 text-center">
             <p className="text-lg font-semibold leading-none">{bron.vaqt}</p>
             <p className="mt-1 text-[11px] text-xira">{nisbiySana(bron.sana, bugun)}</p>
           </div>
@@ -86,12 +86,12 @@ export function HamkorBronKartasi({ bron, ixcham, bugun }: { bron: HamkorBronT; 
         <div className="flex items-center gap-2">
           {holat === "KUTILMOQDA" &&
             (bron.kechikkan ? (
-              <span className="inline-flex items-center gap-1 rounded-[4px] bg-qizil-och px-2.5 py-0.5 text-xs font-medium text-qizil">
+              <span className="inline-flex items-center gap-1 rounded-full bg-qizil-och px-2.5 py-0.5 text-xs font-medium text-qizil">
                 <AlertTriangle size={12} /> Javob kechikdi
               </span>
             ) : (
               bron.javobMuddati && (
-                <span className="inline-flex items-center gap-1 rounded-[4px] bg-sariq-och px-2.5 py-0.5 text-xs font-medium text-sariq">
+                <span className="inline-flex items-center gap-1 rounded-full bg-sariq-och px-2.5 py-0.5 text-xs font-medium text-sariq">
                   Javob uchun <Taymer gacha={bron.javobMuddati} className="font-mono tabular-nums" />
                 </span>
               )
@@ -101,7 +101,7 @@ export function HamkorBronKartasi({ bron, ixcham, bugun }: { bron: HamkorBronT; 
       </div>
 
       {!ixcham && (
-        <div className="mt-3 grid gap-x-6 gap-y-1.5 rounded-[4px] bg-fon/70 p-3 text-sm sm:grid-cols-2">
+        <div className="mt-3 grid gap-x-6 gap-y-1.5 rounded-xl bg-fon/70 p-3 text-sm sm:grid-cols-2">
           <p className="flex items-center gap-2">
             <span className="font-medium">{bron.mijozIsm}</span>
             <a href={`tel:${bron.mijozTelefon.replace(/\s/g, "")}`} className="inline-flex items-center gap-1 text-urgu">
@@ -121,7 +121,7 @@ export function HamkorBronKartasi({ bron, ixcham, bugun }: { bron: HamkorBronT; 
       )}
 
       {holat === "VAQT_TAKLIF_QILINDI" && bron.taklifSana && (
-        <p className="mt-3 flex items-center gap-2 rounded-[4px] bg-binafsha-och p-3 text-sm text-binafsha">
+        <p className="mt-3 flex items-center gap-2 rounded-xl bg-binafsha-och p-3 text-sm text-binafsha">
           <CalendarClock size={15} /> Siz taklif qildingiz: {sanaMatn(bron.taklifSana)}, {bron.taklifVaqt}. Mijoz javobi
           kutilmoqda.
         </p>
@@ -170,11 +170,11 @@ export function HamkorBronKartasi({ bron, ixcham, bugun }: { bron: HamkorBronT; 
       </div>
 
       {rejim === "rad" && (
-        <div className="mt-3 space-y-2 rounded-[4px] border border-chiziq p-3">
+        <div className="mt-3 space-y-2 rounded-xl border border-chiziq p-3">
           <p className="text-sm font-medium">Rad etish sababi (mijoz ko&apos;radi)</p>
           <div className="flex flex-wrap gap-1.5">
             {RAD_SABABLARI.map((s) => (
-              <button key={s} type="button" onClick={() => setSabab(s)} className={cn("rounded-[4px] border px-3 py-1 text-xs", sabab === s ? "border-siyoh bg-siyoh text-white" : "border-chiziq")}>
+              <button key={s} type="button" onClick={() => setSabab(s)} className={cn("rounded-full border px-3 py-1 text-xs", sabab === s ? "border-siyoh bg-siyoh text-white" : "border-chiziq")}>
                 {s}
               </button>
             ))}
@@ -187,7 +187,7 @@ export function HamkorBronKartasi({ bron, ixcham, bugun }: { bron: HamkorBronT; 
       )}
 
       {rejim === "taklif" && (
-        <div className="mt-3 space-y-2 rounded-[4px] border border-chiziq p-3">
+        <div className="mt-3 space-y-2 rounded-xl border border-chiziq p-3">
           <p className="text-sm font-medium">Qaysi vaqtda qabul qila olasiz?</p>
           <div className="grid grid-cols-2 gap-2">
             <input type="date" value={tSana} min={bugun} onChange={(e) => setTSana(e.target.value)} className={inputKlass} />
@@ -201,7 +201,7 @@ export function HamkorBronKartasi({ bron, ixcham, bugun }: { bron: HamkorBronT; 
       )}
 
       {rejim === "bekor" && (
-        <div className="mt-3 space-y-2 rounded-[4px] border border-chiziq p-3">
+        <div className="mt-3 space-y-2 rounded-xl border border-chiziq p-3">
           <p className="text-sm font-medium">Nega bekor qilinmoqda? (mijoz ko&apos;radi)</p>
           <input value={sabab} onChange={(e) => setSabab(e.target.value)} placeholder="Masalan: uskuna buzildi" className={inputKlass} />
           <button disabled={kutish} onClick={() => bajar(() => bronHolatiniYangila(bron.id, "BEKOR_QILINDI", sabab))} className={tugma("xavfli", "sm")}>

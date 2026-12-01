@@ -29,13 +29,13 @@ export default async function AdminMijozlar({ searchParams }: { searchParams: Pr
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight">Mijozlar</h1>
+          <h1 className="text-3xl font-medium tracking-tight">Mijozlar</h1>
           <p className="text-sm text-xira">
             {map.size} ta mijoz (telefon raqami bo&apos;yicha) · {qaytgan} tasi 2+ marta xizmat olgan
           </p>
         </div>
         <form>
-          <input name="q" defaultValue={q} placeholder="Ism yoki telefon" className="h-10 w-56 rounded-[4px] bg-sirt px-4 text-sm shadow-karta outline-none" />
+          <input name="q" defaultValue={q} placeholder="Ism yoki telefon" className="h-10 w-56 rounded-full bg-sirt px-4 text-sm shadow-karta outline-none" />
         </form>
       </div>
       <Karta className="overflow-x-auto">

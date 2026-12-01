@@ -41,7 +41,7 @@ export function JoySahifasi({ slug, sp }: { slug: string; sp: Record<string, str
               <TurBelgisi tur={joy.tur} olcham="lg" />
               <div className="min-w-0 flex-1">
                 <p className="text-sm text-xira">{TUR_NOMI[joy.tur]}</p>
-                <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">{joy.nom}</h1>
+                <h1 className="text-2xl font-medium tracking-tight md:text-3xl">{joy.nom}</h1>
                 <div className="mt-2 flex flex-wrap items-center gap-2">
                   <Reyting ortacha={joy.reyting.ortacha} soni={joy.reyting.soni} />
                   {joy.tekshirilgan ? (
@@ -169,8 +169,8 @@ export function JoySahifasi({ slug, sp }: { slug: string; sp: Record<string, str
                       return (
                         <div key={b} className="flex items-center gap-2 text-sm">
                           <span className="w-3 text-xira">{b}</span>
-                          <div className="h-2 flex-1 overflow-hidden rounded-[4px] bg-fon">
-                            <div className="h-full rounded-[4px] bg-amber-400" style={{ width: `${(n / joy.reyting.soni) * 100}%` }} />
+                          <div className="h-2 flex-1 overflow-hidden rounded-full bg-fon">
+                            <div className="h-full rounded-full bg-amber-400" style={{ width: `${(n / joy.reyting.soni) * 100}%` }} />
                           </div>
                           <span className="w-6 text-right text-xira">{n}</span>
                         </div>
@@ -190,7 +190,7 @@ export function JoySahifasi({ slug, sp }: { slug: string; sp: Record<string, str
                   <Karta key={s.id} className="p-5">
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
-                        <span className="grid size-9 place-items-center rounded-[4px] bg-fon text-sm font-semibold">
+                        <span className="grid size-9 place-items-center rounded-full bg-fon text-sm font-semibold">
                           {s.mijozIsm.slice(0, 1)}
                         </span>
                         <div>
@@ -202,7 +202,7 @@ export function JoySahifasi({ slug, sp }: { slug: string; sp: Record<string, str
                     </div>
                     <p className="mt-3 text-sm leading-relaxed">{s.matn}</p>
                     {s.hamkorJavobi && (
-                      <div className="mt-3 rounded-[4px] bg-fon p-3 text-sm">
+                      <div className="mt-3 rounded-xl bg-fon p-3 text-sm">
                         <p className="text-xs font-medium text-xira">Joy javobi</p>
                         <p className="mt-0.5">{s.hamkorJavobi}</p>
                       </div>
@@ -222,7 +222,7 @@ export function JoySahifasi({ slug, sp }: { slug: string; sp: Record<string, str
                         <Karta key={s.id} className="p-5">
                           <div className="flex items-center justify-between gap-3">
                             <div className="flex items-center gap-3">
-                              <span className="grid size-9 place-items-center rounded-[4px] bg-fon text-sm font-semibold">
+                              <span className="grid size-9 place-items-center rounded-full bg-fon text-sm font-semibold">
                                 {s.mijozIsm.slice(0, 1)}
                               </span>
                               <div>
@@ -234,7 +234,7 @@ export function JoySahifasi({ slug, sp }: { slug: string; sp: Record<string, str
                           </div>
                           <p className="mt-3 text-sm leading-relaxed">{s.matn}</p>
                           {s.hamkorJavobi && (
-                            <div className="mt-3 rounded-[4px] bg-fon p-3 text-sm">
+                            <div className="mt-3 rounded-xl bg-fon p-3 text-sm">
                               <p className="text-xs font-medium text-xira">Joy javobi</p>
                               <p className="mt-0.5">{s.hamkorJavobi}</p>
                             </div>

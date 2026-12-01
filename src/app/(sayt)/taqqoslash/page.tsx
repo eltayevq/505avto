@@ -93,7 +93,7 @@ export default async function TaqqoslashSahifasi({ searchParams }: { searchParam
   return (
     <div className="mx-auto max-w-7xl px-4 pt-6 md:pt-10">
       <TaqqoslashSinxron urlSluglar={sluglar} />
-      <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">Taqqoslash</h1>
+      <h1 className="text-3xl font-medium tracking-tight md:text-4xl">Taqqoslash</h1>
       <p className="mt-1 text-sm text-xira">Joylar kartasidagi ⚖ tugmasi bilan 3 tagacha joy qo&apos;shing.</p>
 
       {joylar.length === 0 ? (
@@ -128,7 +128,7 @@ export default async function TaqqoslashSahifasi({ searchParams }: { searchParam
                   ))}
                   {joylar.length < 3 && (
                     <th className="w-56 min-w-56 border-l border-chiziq p-4 align-middle">
-                      <Link href="/joylar" className="flex h-full flex-col items-center justify-center gap-2 rounded-[4px] border border-dashed border-chiziq p-6 text-sm text-xira hover:text-siyoh">
+                      <Link href="/joylar" className="flex h-full flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-chiziq p-6 text-sm text-xira hover:text-siyoh">
                         <Scale size={20} /> Yana joy qo&apos;shish
                       </Link>
                     </th>
