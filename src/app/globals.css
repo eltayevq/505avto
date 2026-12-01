@@ -1,26 +1,69 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Dizayn tokenlari: och kulrang fon, oq kartalar, qora asosiy rang, ko'k urg'u */
+@theme {
+  --color-fon: #f2f3f5;
+  --color-sirt: #ffffff;
+  --color-siyoh: #0b0b0c;
+  --color-xira: #6b7280;
+  --color-xira-2: #9ca3af;
+  --color-chiziq: #e7e8eb;
+  --color-urgu: #2f6bff;
+  --color-urgu-och: #eaf0ff;
+  --color-yashil: #16a34a;
+  --color-yashil-och: #e7f6ec;
+  --color-sariq: #b45309;
+  --color-sariq-och: #fdf1e1;
+  --color-qizil: #dc2626;
+  --color-qizil-och: #fdecec;
+  --color-binafsha: #7c3aed;
+  --color-binafsha-och: #f1eafe;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-karta: 1.25rem;
+  --shadow-karta: 0 1px 2px rgb(16 24 40 / 0.04), 0 1px 3px rgb(16 24 40 / 0.04);
+  --shadow-suzuvchi: 0 10px 30px -10px rgb(16 24 40 / 0.25), 0 2px 6px rgb(16 24 40 / 0.06);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-fon);
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-fon);
+  color: var(--color-siyoh);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Gorizontal aylanadigan qatorlarda scrollbar ko'rinmasin */
+.scroll-yashirin {
+  scrollbar-width: none;
+}
+.scroll-yashirin::-webkit-scrollbar {
+  display: none;
+}
+
+/* Bosh sahifa tepasidagi yalpiz-ko'k gradient */
+.gradient-tepa {
+  background:
+    radial-gradient(60% 80% at 0% 0%, #d6f5e8 0%, transparent 70%),
+    radial-gradient(60% 90% at 100% 0%, #d9e6ff 0%, transparent 70%),
+    var(--color-fon);
+}
+
+.gradient-fab {
+  background: radial-gradient(circle at 30% 30%, #7ee8c8 0%, #3b82f6 55%, #2f5bff 100%);
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-urgu);
+  outline-offset: 2px;
 }

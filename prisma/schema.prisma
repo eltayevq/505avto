@@ -1,0 +1,177 @@
+// Ma'lumotlar modeli. SQLite enum'larni qo'llamagani uchun turlar String sifatida
+// saqlanadi, ruxsat etilgan qiymatlar src/lib/turlar.ts da belgilangan.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// Servis, moyka yoki detailing joyi
+model Joy {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  nom          String
+  tur          String // SERVIS | MOYKA | DETAILING
+  tuman        String
+  manzil       String
+  moljal       String?
+  telefon      String
+  tavsif       String
+  bronDarajasi String // SOROV | AJRATILGAN | TOLIQ
+  qadamDaqiqa  Int      @default(30) // TOLIQ va SOROV uchun vaqt qadami
+  tekshirilgan Boolean  @default(false)
+  faol         Boolean  @default(true)
+  yaratilgan   DateTime @default(now())
+  yangilangan  DateTime @updatedAt
+
+  xizmatlar         Xizmat[]
+  ishVaqtlari       IshVaqti[]
+  ajratilganVaqtlar AjratilganVaqt[]
+  resurslar         Resurs[]
+  bronlar           Bron[]
+  sharhlar          Sharh[]
+  tashriflar        Tashrif[]
+}
+
+model Xizmat {
+  id         String  @id @default(cuid())
+  joyId      String
+  nom        String
+  narxDan    Int // so'm
+  narxGacha  Int? // bo'lmasa narx qat'iy
+  davomiylik Int // daqiqa
+  faol       Boolean @default(true)
+  tartib     Int     @default(0)
+
+  joy     Joy    @relation(fields: [joyId], references: [id], onDelete: Cascade)
+  bronlar Bron[]
+
+  @@index([joyId])
+}
+
+/// Haftalik ish jadvali. Qatori yo'q kun = dam olish kuni.
+model IshVaqti {
+  id        String @id @default(cuid())
+  joyId     String
+  haftaKuni Int // 1 = Dushanba ... 7 = Yakshanba
+  ochilish  String // "09:00"
+  yopilish  String // "20:00"
+
+  joy Joy @relation(fields: [joyId], references: [id], onDelete: Cascade)
+
+  @@unique([joyId, haftaKuni])
+}
+
+/// AJRATILGAN daraja: har ish kuni takrorlanadigan bo'sh vaqtlar
+model AjratilganVaqt {
+  id    String @id @default(cuid())
+  joyId String
+  vaqt  String // "10:00"
+  sigim Int    @default(1) // shu vaqtda nechta mashina qabul qilinadi
+
+  joy Joy @relation(fields: [joyId], references: [id], onDelete: Cascade)
+
+  @@unique([joyId, vaqt])
+}
+
+/// TOLIQ daraja: boks yoki usta
+model Resurs {
+  id    String  @id @default(cuid())
+  joyId String
+  nom   String
+  tur   String // BOKS | USTA
+  faol  Boolean @default(true)
+
+  joy     Joy    @relation(fields: [joyId], references: [id], onDelete: Cascade)
+  bronlar Bron[]
+
+  @@index([joyId])
+}
+
+model Bron {
+  id       String  @id @default(cuid())
+  kod      String  @unique
+  joyId    String
+  xizmatId String
+  resursId String?
+
+  sana        String // "2026-12-05", Toshkent vaqti
+  vaqt        String // "10:00"
+  tugashVaqti String // xizmat davomiyligi bo'yicha hisoblangan
+
+  mijozIsm     String
+  mijozTelefon String
+  mashina      String
+  davlatRaqami String?
+  izoh         String?
+
+  holat       String // src/lib/turlar.ts dagi HOLATLAR
+  darhol      Boolean @default(false) // darhol tasdiqlangan bron
+  taklifSana  String?
+  taklifVaqt  String?
+  hamkorIzohi String? // rad sababi, taklif izohi va h.k.
+
+  javobMuddati   DateTime? // SOROV: hamkor shu vaqtgacha javob berishi kerak
+  javobBerilgan  DateTime? // hamkor birinchi marta javob bergan vaqt
+  yaratilgan     DateTime  @default(now())
+  yangilangan    DateTime  @updatedAt
+
+  joy    Joy          @relation(fields: [joyId], references: [id], onDelete: Cascade)
+  xizmat Xizmat       @relation(fields: [xizmatId], references: [id])
+  resurs Resurs?      @relation(fields: [resursId], references: [id], onDelete: SetNull)
+  tarix  BronTarixi[]
+  sharh  Sharh?
+
+  @@index([joyId, sana])
+  @@index([mijozTelefon])
+  @@index([holat])
+}
+
+model BronTarixi {
+  id     String   @id @default(cuid())
+  bronId String
+  holat  String
+  kim    String // MIJOZ | HAMKOR | ADMIN | TIZIM
+  izoh   String?
+  vaqt   DateTime @default(now())
+
+  bron Bron @relation(fields: [bronId], references: [id], onDelete: Cascade)
+
+  @@index([bronId])
+}
+
+model Sharh {
+  id           String   @id @default(cuid())
+  bronId       String   @unique
+  joyId        String
+  baho         Int // 1..5
+  matn         String
+  mijozIsm     String
+  korinadi     Boolean  @default(true) // admin yashirishi mumkin
+  hamkorJavobi String?
+  yaratilgan   DateTime @default(now())
+
+  bron Bron @relation(fields: [bronId], references: [id], onDelete: Cascade)
+  joy  Joy  @relation(fields: [joyId], references: [id], onDelete: Cascade)
+
+  @@index([joyId])
+}
+
+/// Sayt sahifasini ko'rish (statistika uchun)
+model Tashrif {
+  id         String   @id @default(cuid())
+  mehmonId   String
+  yol        String
+  joyId      String?
+  yaratilgan DateTime @default(now())
+
+  joy Joy? @relation(fields: [joyId], references: [id], onDelete: SetNull)
+
+  @@index([yaratilgan])
+  @@index([joyId])
+  @@index([mehmonId])
+}

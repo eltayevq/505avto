@@ -1,9 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Ma'lumotlar har so'rovda bazadan o'qiladi (bronlar, holatlar), shuning uchun
+  // Cache Components o'chirilgan va sahifalar dinamik render qilinadi.
+  cacheComponents: false,
   turbopack: {
     rules: {
       "*.css": {

@@ -1,0 +1,149 @@
+import type { Prisma, PrismaClient } from "@prisma/client";
+import { db } from "../db";
+import { BRON_OLDINGA_KUN, MIN_OLDINDAN_DAQIQA } from "@/config/brand";
+import { vaqtVariantlari } from "../bron/vaqtlar";
+import { otishMumkinmi } from "../bron/holat";
+import { BAND_HOLATLAR, type Daraja, type Holat, type Kim } from "../turlar";
+import { HOLAT_NOMI } from "../matnlar";
+import { sanaQosh, toshkentHozir } from "../vaqt";
+
+type Klient = PrismaClient | Prisma.TransactionClient;
+
+export async function joyJadvali(joyId: string, k: Klient = db) {
+  return k.joy.findUnique({
+    where: { id: joyId },
+    include: { ishVaqtlari: true, ajratilganVaqtlar: true, resurslar: true, xizmatlar: true },
+  });
+}
+
+/** Mijozga ko'rsatiladigan vaqtlar (bandlik bilan) */
+export async function boshVaqtlarniHisobla(
+  joyId: string,
+  xizmatId: string,
+  sana: string,
+  k: Klient = db,
+) {
+  const joy = await joyJadvali(joyId, k);
+  if (!joy || !joy.faol) return [];
+  const xizmat = joy.xizmatlar.find((x) => x.id === xizmatId && x.faol);
+  if (!xizmat) return [];
+  const hozir = toshkentHozir();
+  if (sana > sanaQosh(hozir.sana, BRON_OLDINGA_KUN)) return [];
+  const bronlar = await k.bron.findMany({
+    where: { joyId, sana, holat: { in: BAND_HOLATLAR } },
+    select: { vaqt: true, tugashVaqti: true, resursId: true },
+  });
+  return vaqtVariantlari({
+    joy: { ...joy, bronDarajasi: joy.bronDarajasi as Daraja },
+    davomiylik: xizmat.davomiylik,
+    sana,
+    bronlar,
+    hozir,
+    minOldindan: MIN_OLDINDAN_DAQIQA,
+  });
+}
+
+export class AmalXatosi extends Error {
+  constructor(xabar: string) {
+    super(xabar);
+    this.name = "AmalXatosi";
+  }
+}
+
+/** Holatni o'zgartirish: ruxsatni tekshiradi va tarixga yozadi */
+export async function holatniOzgartir(opts: {
+  bronId: string;
+  yangi: Holat;
+  kim: Kim;
+  izoh?: string | null;
+  qoshimcha?: Prisma.BronUncheckedUpdateInput;
+}) {
+  const { bronId, yangi, kim, izoh, qoshimcha } = opts;
+  const bron = await db.bron.findUnique({ where: { id: bronId } });
+  if (!bron) throw new AmalXatosi("Bron topilmadi");
+  const eski = bron.holat as Holat;
+  if (!otishMumkinmi(eski, yangi, kim)) {
+    throw new AmalXatosi(
+      `«${HOLAT_NOMI[eski]}» holatidagi bronni «${HOLAT_NOMI[yangi]}» holatiga o'tkazib bo'lmaydi`,
+    );
+  }
+  const birinchiJavob = kim === "HAMKOR" && eski === "KUTILMOQDA" && !bron.javobBerilgan;
+  await db.$transaction([
+    db.bron.update({
+      where: { id: bronId },
+      data: { holat: yangi, ...(birinchiJavob ? { javobBerilgan: new Date() } : {}), ...qoshimcha },
+    }),
+    db.bronTarixi.create({ data: { bronId, holat: yangi, kim, izoh: izoh || null } }),
+  ]);
+  return bron;
+}
+
+export function xatoMatni(e: unknown): string {
+  if (e instanceof AmalXatosi) return e.message;
+  if (e instanceof Error && e.name === "RuxsatXatosi") return e.message;
+  console.error(e);
+  return "Kutilmagan xatolik yuz berdi. Qayta urinib ko'ring.";
+}
+
+export async function mijozBronlari(telefon: string) {
+  return db.bron.findMany({
+    where: { mijozTelefon: telefon },
+    include: { joy: { select: { nom: true, slug: true, tur: true, manzil: true, tuman: true } }, xizmat: true, sharh: { select: { id: true } } },
+    orderBy: [{ sana: "desc" }, { vaqt: "desc" }],
+  });
+}
+
+export async function bronKodBoyicha(kod: string) {
+  return db.bron.findUnique({
+    where: { kod },
+    include: {
+      joy: true,
+      xizmat: true,
+      resurs: true,
+      tarix: { orderBy: { vaqt: "asc" } },
+      sharh: true,
+    },
+  });
+}
+
+type BronXizmatResurs = Prisma.BronGetPayload<{ include: { xizmat: true; resurs: true; joy: { select: { nom: true } } } }>;
+
+/** Client komponentlarga uzatish uchun (Date -> string) */
+export function hamkorBronT(b: BronXizmatResurs, joyNomiBilan = false) {
+  return {
+    id: b.id,
+    kod: b.kod,
+    sana: b.sana,
+    vaqt: b.vaqt,
+    tugashVaqti: b.tugashVaqti,
+    holat: b.holat,
+    darhol: b.darhol,
+    mijozIsm: b.mijozIsm,
+    mijozTelefon: b.mijozTelefon,
+    mashina: b.mashina,
+    davlatRaqami: b.davlatRaqami,
+    izoh: b.izoh,
+    taklifSana: b.taklifSana,
+    taklifVaqt: b.taklifVaqt,
+    hamkorIzohi: b.hamkorIzohi,
+    javobMuddati: b.javobMuddati?.toISOString() ?? null,
+    kechikkan: b.holat === "KUTILMOQDA" && !!b.javobMuddati && b.javobMuddati < new Date(),
+    xizmat: { nom: b.xizmat.nom, davomiylik: b.xizmat.davomiylik },
+    resurs: b.resurs ? { nom: b.resurs.nom } : null,
+    joyNomi: joyNomiBilan ? b.joy.nom : undefined,
+  };
+}
+
+export const BRON_INCLUDE = { xizmat: true, resurs: true, joy: { select: { nom: true } } } as const;
+
+/** O'rtacha javob vaqti (daqiqa) — SOROV bronlar bo'yicha */
+export async function ortachaJavobDaqiqa(joyId?: string, kundan = 30) {
+  const dan = new Date(Date.now() - kundan * 86400_000);
+  const r = await db.bron.findMany({
+    where: { javobBerilgan: { not: null }, yaratilgan: { gte: dan }, ...(joyId ? { joyId } : {}) },
+    select: { yaratilgan: true, javobBerilgan: true },
+  });
+  if (!r.length) return null;
+  const jami = r.reduce((s, b) => s + (b.javobBerilgan!.getTime() - b.yaratilgan.getTime()), 0);
+  return Math.round(jami / r.length / 60000);
+}
