@@ -1,5 +1,5 @@
 /** Brend nomi. Nom tanlangach faqat shu qatorni o'zgartirish kifoya. */
-export const BRAND_NAME = "LOGO";
+export const BRAND_NAME = "505 Avto";
 
 /** SOROV darajasida hamkor javob berishi kerak bo'lgan vaqt (daqiqa) */
 export const SOROV_JAVOB_DAQIQA = 15;
